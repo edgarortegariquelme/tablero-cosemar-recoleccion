@@ -123,14 +123,14 @@
    "hilo": "1a20941754a80338"
   },
   "1a20e4a7bb56813a": {
-   "fecha": "2026-11-27",
-   "contacto": "Jesús Maria Chinchayan",
-   "empresa": "Cosemar",
+   "fecha": "2026-11-28",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
    "tema": "Solicitud de investigación y determinación de responsabilidades – Providencia N.º 12010 – Condominio Doña Olga",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Responder",
-   "nota": "Hernan Se envía el informe correspondiente. Saludos",
+   "estado": "En curso",
+   "nota": "Estimado Jesús: Junto con saludar, en relación con la Providencia N.º 12010 (Condominio Doña Olga, contenedor de 660 L), la ITS informó el 27-11-2026 que el plazo para el informe definitivo vence el 1 de diciembre de 202",
    "hilo": "1a20e4a7bb56813a"
   },
   "1a21368042d42f0c": {
@@ -253,6 +253,17 @@
    "estado": "En curso",
    "nota": "Edgar, informe de la ejecución programada del 28-11-2026 (10:24 UTC). URGENTE HOY - Requerimiento de la ITS (Hernán Gómez, 27-11-2026, 09:59): investigar el camión compactador PPU TCXV-47 (móvil 938) por velocidad excesi",
    "hilo": "1a221afa2fe277b5"
+  },
+  "1a223d523f63f17b": {
+   "fecha": "2026-11-28",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Agente Cosemar · 28-11 · 2.ª ejecución: Providencia 12010 vence 01-12 y garantía sin resolver",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Edgar, informe de la ejecución programada del 28-11-2026 (tarde, hora de Chile). MANTENIMIENTO - No pude subir nada al repositorio. La sesión no tiene add_repo y GitHub responde 403 también a la API. Por eso no revisé da",
+   "hilo": "1a223d523f63f17b"
   }
  },
  "manifolds": {
@@ -409,7 +420,9 @@
   "1a21ee4bc7859f74",
   "1a221af880b513f8",
   "1a221afa2fe277b5",
-  "1a222b6e1c503025"
+  "1a222b6e1c503025",
+  "1a223d4fc3e5d1d2",
+  "1a223d523f63f17b"
  ],
- "leido": "2026-11-28T20:14:40.685Z"
+ "leido": "2026-11-28T20:36:26.167Z"
 }
