@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-X5f7c",
+   "fecha": "2026-11-30",
+   "pagina": "?",
+   "motivo": "Solicitud de inicio de procedimiento de multa – Cosemar SpA – Resolución sanitaria y RILes",
+   "tipo": "Proceso sancionatorio",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Estimado Edgar: Junto con saludar, adjunto informe técnico de respaldo para solicitar el inicio del procedimiento de multa a Cosemar SpA, debido a la falta de a",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a22de66e1af5f7c"
+  },
+  {
    "id": "MF-2026-X1e12",
    "fecha": "2026-11-27",
    "pagina": "?",
