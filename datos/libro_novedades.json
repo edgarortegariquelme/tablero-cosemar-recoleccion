@@ -668,5 +668,23 @@
   "vigente": true,
   "version": 1,
   "huella": "a5b2a1f3"
+ },
+ {
+  "verificacion": "Reportado",
+  "fechaTipo": "Fecha de archivo",
+  "documento": "1. Gmail - Solicitud de inicio de procedimiento de multa – Cosemar SpA – Resolución sanitaria y RILes.pdf",
+  "respaldo": "https://drive.google.com/file/d/18GSz8FCy9CFY3V382Qf7xbDbv4zMZn0b/view?usp=drivesdk",
+  "origen": "GitHub · drive:18GSz8FCy9CFY3V382Qf7xbDbv4zMZn0b · mod:2026-11-30T19:54:52.531Z",
+  "fecha": "2026-11-30",
+  "idFuente": "18GSz8FCy9CFY3V382Qf7xbDbv4zMZn0b",
+  "modulo": "Sanción",
+  "entidad": "PS07",
+  "hito": "comunicacion_empresa",
+  "numero": null,
+  "clave": "SAN|PS07|comunicacion_empresa|21bcd909",
+  "detalle": "Ruta: 1. LICITACION RECOLECCION RSD 3447-86-LR23/6. FISCALIZACION AL CONTRATO/1. MULTAS (PROCESOS SANCIONATORIOS)/7. RESOLUCION SANITARIA INSTALACIONES",
+  "huella": "d97e47b5",
+  "vigente": true,
+  "version": 1
  }
 ]

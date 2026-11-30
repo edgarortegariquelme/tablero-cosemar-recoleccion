@@ -1,7 +1,7 @@
 {
- "corrida": "2026-11-30T19:35:01.194Z",
- "gmail": "ok: 15 mensajes leídos",
- "drive": "ok: {\"leidos\":2,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":2,\"errores\":0}",
+ "corrida": "2026-11-30T19:56:37.010Z",
+ "gmail": "ok: 17 mensajes leídos",
+ "drive": "ok: {\"leidos\":3,\"crear\":1,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":2,\"errores\":0}",
  "novedades": 1,
  "alertas": {
   "total": 20,
