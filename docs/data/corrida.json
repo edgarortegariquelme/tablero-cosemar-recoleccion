@@ -1,7 +1,7 @@
 {
- "corrida": "2026-11-30T13:17:22.626Z",
- "gmail": "ok: 12 mensajes leídos",
- "drive": "ok: {\"leidos\":3,\"crear\":0,\"rectificar\":0,\"revision\":1,\"duplicado\":1,\"omitidos\":1,\"errores\":0}",
+ "corrida": "2026-11-30T13:39:30.159Z",
+ "gmail": "ok: 13 mensajes leídos · ATENCIÓN: el script de Google «Puente Cosemar» desplegado es la versión 1 (se necesita la 2): entrega los borradores de Gmail como si fueran correos enviados",
+ "drive": "ok: {\"leidos\":2,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":1,\"omitidos\":1,\"errores\":0}",
  "novedades": 1,
  "alertas": {
   "total": 20,
