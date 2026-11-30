@@ -3,10 +3,14 @@
    lectura, los clasifica en correos, manifolds y revisiones técnicas, y guarda el estado en datos/auto/gmail.json.
    datos/operacion.js mezcla ese estado con los datos curados a mano. Modo de prueba: GMAIL_PRUEBA=<archivo.json con mensajes>. */
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
-const RAIZ = path.join(__dirname, '..'), ESTADO = path.join(RAIZ, 'datos/auto/gmail.json');
+const RAIZ = path.join(__dirname, '..'), ESTADO = process.env.GMAIL_ESTADO || path.join(RAIZ, 'datos/auto/gmail.json');   // GMAIL_ESTADO: solo para pruebas
 
 // Qué correos son del contrato: Cosemar (grupo EBI), la ITS y asuntos con los ID de las licitaciones.
 const BUSQUEDA = '(from:grupoebi.cl OR to:grupoebi.cl OR cc:grupoebi.cl OR from:hgomez@maho.cl OR subject:cosemar OR "3447-86-LR23" OR "3447-187-LR24" OR subject:manifold)';
+// Informes de las tareas programadas de Claude a Edgar: «Agente Cosemar · 28-11 · …», «Mantenimiento tablero Cosemar · …».
+const INFORME_PROPIO = /^(agente|mantenimiento|resumen semanal)\b[^·]{0,40}\bcosemar\s*·/i;
+// Versión mínima del puente de Apps Script: las anteriores entregan los borradores de Gmail como si fueran correos enviados.
+const PUENTE_VERSION = 2;
 const RUTINA = /Ingresos I\.?\s*M\.? de Alto Hospicio y Ticket/i;            // tickets diarios del relleno: se registran sin aviso
 const DF = /disposici[oó]n final|relleno|santa in[eé]s|3447-187|rbarril/i;
 const SANCION = /sancion|multa|incumplimiento|descargo|apelaci/i;
@@ -78,6 +82,7 @@ function clasificar(m, st, novedades) {
   // Solo cuentan Cosemar/Grupo EBI y la municipalidad (fuera avisos automáticos, p. ej. notificaciones de GitHub).
   if (empresaDe(m.de.correo) === 'Otro' || /noreply|no-reply|notifications@/i.test(m.de.correo)) return;
   if (/^Control Cosemar$/i.test(m.de.nombre || '') || /^Cosemar · \d/.test(m.asunto || '')) return;   // los propios avisos del sistema
+  if (empresaDe(m.de.correo) === 'DMAO' && INFORME_PROPIO.test(limpiarAsunto(m.asunto))) return;   // informes que las tareas de Claude se envían a Edgar (no son correos del contrato)
   const hoy = fechaCL(m.fecha), asunto = limpiarAsunto(m.asunto), emp = empresaDe(m.de.correo), contrato = DF.test(asunto + ' ' + m.de.correo) ? 'Disposición final' : 'Recolección';
   const enlace = 'https://mail.google.com/mail/u/0/#all/' + m.hilo;
   // 1) Revisión técnica: «Revisión Técnica M-922»
@@ -123,7 +128,9 @@ function clasificar(m, st, novedades) {
   const prev = st.correos[m.hilo];
   if (prev && prev.fecha > hoy) return;
   const deMuni = emp === 'DMAO', rutina = RUTINA.test(asunto);
-  const estado = rutina ? 'Informativo' : deMuni ? (CIERRA.test(cuerpo) ? 'Cerrado' : 'En curso') : PIDE.test(asunto + ' ' + resumen(m.texto)) ? 'Responder' : 'Revisar';
+  // En una respuesta («RE: Solicitud de …») el asunto es de quien escribió primero: lo que pide Cosemar se lee solo en su texto propio.
+  const respuesta = /^\s*(re|rv|resp)\s*:/i.test(m.asunto || '');
+  const estado = rutina ? 'Informativo' : deMuni ? (CIERRA.test(cuerpo) ? 'Cerrado' : 'En curso') : PIDE.test((respuesta ? '' : asunto + ' ') + resumen(m.texto)) ? 'Responder' : 'Revisar';
   const urgencia = rutina ? 'Baja' : SANCION.test(asunto) || /orden de compra|\bOC\b|factura|pago/i.test(asunto) ? 'Alta' : 'Media';
   st.correos[m.hilo] = { fecha: hoy, contacto: nombreDe(m.de), empresa: emp, tema: asunto, contrato, urgencia, estado, nota: resumen(m.texto), hilo: m.hilo };
   if (!rutina && !deMuni && (!prev || prev.fecha < hoy || prev.estado !== estado)) novedades.push({ tipo: 'Correo', texto: nombreDe(m.de) + ' (' + emp + '): ' + asunto + ' — ' + resumen(m.texto).slice(0, 140), enlace });
@@ -164,14 +171,23 @@ async function mensajesPuente(desde) {
   const u = puenteURL(); u.searchParams.set('desde', desde);
   const r = await fetch(u, { redirect: 'follow' }); if (!r.ok) throw new Error('Puente Gmail respondió ' + r.status);
   const j = await r.json(); if (j.error) throw new Error('Puente Gmail: ' + j.error);
-  return (j.mensajes || []).map(m => Object.assign(m, { adjuntos: (m.adjuntos || []).map(a => ({ nombre: a.nombre, tipo: a.tipo, contenido: Buffer.from(a.b64 || '', 'base64') })) }));
+  const mensajes = (j.mensajes || []).map(m => Object.assign(m, { adjuntos: (m.adjuntos || []).map(a => ({ nombre: a.nombre, tipo: a.tipo, contenido: Buffer.from(a.b64 || '', 'base64') })) }));
+  return { mensajes, version: +j.version || 1 };
 }
 
 async function ingestar() {
   const st = leerEstado(), novedades = [];
-  let msgs;
+  let msgs, aviso = null;
   if (process.env.GMAIL_PRUEBA) msgs = JSON.parse(fs.readFileSync(process.env.GMAIL_PRUEBA, 'utf8')).map(m => Object.assign(m, { adjuntos: (m.adjuntos || []).map(a => Object.assign(a, { contenido: a.ruta ? fs.readFileSync(a.ruta) : Buffer.from(a.texto || '') })) }));
-  else if (process.env.GMAIL_PUENTE_URL) msgs = await mensajesPuente(st.desde);
+  else if (process.env.GMAIL_PUENTE_URL) {
+    const r = await mensajesPuente(st.desde); msgs = r.mensajes;
+    if (r.version < PUENTE_VERSION) {
+      aviso = 'el script de Google «Puente Cosemar» desplegado es la versión ' + r.version + ' (se necesita la ' + PUENTE_VERSION + '): entrega los borradores de Gmail como si fueran correos enviados';
+      // Se avisa por correo una sola vez; después queda en ultima_corrida.json hasta que se actualice.
+      if (!st.avisoPuente) novedades.push({ tipo: 'Sistema', texto: 'Hay que actualizar el script de Google «Puente Cosemar»: ' + aviso + '. Pega el código de acciones/puente_gmail.gs del repositorio y publica una nueva versión de la implementación (Implementar → Gestionar implementaciones → editar → Versión: nueva). El enlace no cambia.' });
+      st.avisoPuente = st.avisoPuente || new Date().toISOString().slice(0, 10);
+    } else delete st.avisoPuente;
+  }
   else if (process.env.GMAIL_USUARIO && process.env.GMAIL_CLAVE_APP) msgs = await mensajesIMAP(st.desde);
   else return { omitido: 'falta el secreto GMAIL_PUENTE_URL (o GMAIL_USUARIO y GMAIL_CLAVE_APP)', novedades };
   const vistos = new Set(st.vistos);
@@ -182,7 +198,7 @@ async function ingestar() {
   const hoy = fechaCL(Date.now()), d = new Date(hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 2);
   st.desde = d.toISOString().slice(0, 10); st.vistos = [...vistos].slice(-3000); st.leido = new Date().toISOString();
   fs.mkdirSync(path.dirname(ESTADO), { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1) + '\n');
-  return { mensajes: msgs.length, novedades };
+  return { mensajes: msgs.length, novedades, aviso };
 }
 
 module.exports = { puenteURL, ingestar, clasificar, vigenciaRT, limpiarAsunto };

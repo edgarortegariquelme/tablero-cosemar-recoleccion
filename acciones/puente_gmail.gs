@@ -8,6 +8,9 @@
  */
 var BUSQUEDA = '(from:grupoebi.cl OR to:grupoebi.cl OR cc:grupoebi.cl OR from:hgomez@maho.cl OR subject:cosemar OR "3447-86-LR23" OR "3447-187-LR24" OR subject:manifold)';
 var CON_ADJUNTOS = /revisi[oó]n\s+t[eé]cnica|manifold/i;
+// Versión del puente: el vigilante avisa si el script desplegado en Google es anterior a la del repositorio.
+// 2 (30-11-2026): descarta borradores (isDraft) e informa su versión.
+var VERSION_PUENTE = 2;
 
 function clave_() {
   var p = PropertiesService.getScriptProperties(), k = p.getProperty('CLAVE');
@@ -49,7 +52,7 @@ function doGet(e) {
         asunto: asunto, texto: (m.getPlainBody() || '').slice(0, 6000), adjuntos: adj });
     });
   });
-  return salida_({ desde: desde, mensajes: out });
+  return salida_({ version: VERSION_PUENTE, desde: desde, mensajes: out });
 }
 
 /** Archivos modificados desde una fecha dentro de las carpetas del expediente (incluidas subcarpetas), con su ruta. */

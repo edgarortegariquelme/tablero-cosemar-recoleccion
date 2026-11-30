@@ -39,6 +39,12 @@ clasificar({ id: 't1', hilo: h4, fecha: '2026-11-27T12:58:53Z', de: ITS, asunto:
 clasificar({ id: 't2', hilo: h4, fecha: '2026-11-27T15:23:18Z', de: COS, asunto: 'RE: Solicitud de investigación – Camión compactador PPU TCXV-47', adjuntos: [],
   texto: 'Hernan\n\nSe realizará la investigación de los hechos y se informará por esta vía.\n\n-----Mensaje original-----\nDe: hgomez@maho.cl\nSe deja constancia del presente requerimiento en el libro Manifold' }, st4, []);
 const mf4 = Object.values(st4.manifolds);
+caso('la respuesta de Cosemar «se informará por esta vía» queda en Revisar, no en Responder', () => { assert.strictEqual(st4.correos[h4].estado, 'Revisar'); });
+const st7 = { correos: {}, manifolds: {}, rt: {}, vistos: [] };
+clasificar({ id: 'q1', hilo: 'q', fecha: '2026-11-27T15:00:00Z', de: COS, asunto: 'RE: Informe mensual', adjuntos: [], texto: 'Hernan\n\n¿Pueden confirmar la recepción?\n\n-----Mensaje original-----\nSe solicita informe' }, st7, []);
+caso('una respuesta de Cosemar que pregunta algo sí queda en Responder', () => { assert.strictEqual(st7.correos.q.estado, 'Responder'); });
+clasificar({ id: 'q2', hilo: 'q2', fecha: '2026-11-27T15:00:00Z', de: COS, asunto: 'Solicitud de reunión', adjuntos: [], texto: 'Hernan, adjunto antecedentes.' }, st7, []);
+caso('un correo nuevo de Cosemar con asunto «Solicitud» sigue en Responder', () => { assert.strictEqual(st7.correos.q2.estado, 'Responder'); });
 caso('constancia en el libro Manifold sin página crea el manifold', () => { assert.strictEqual(mf4.length, 1); assert.strictEqual(mf4[0].estado, 'Abierto'); });
 caso('toma el plazo de 5 días corridos (BA 7)', () => { assert.strictEqual(mf4[0].plazoDias, 5); assert.strictEqual(mf4[0].plazoUnidad, 'corridos'); });
 // Providencia 12010 (manifold pág. 25): plazo en días hábiles; el seguimiento de la ITS no lo cierra ni lo duplica.
@@ -49,4 +55,35 @@ clasificar({ id: 'p2', hilo: h5, fecha: '2026-11-27T13:37:52Z', de: ITS, asunto:
   texto: 'Se mantiene el plazo originalmente otorgado, cuyo vencimiento\ncorresponde al 1 de diciembre de 2026.\nMientras no se cuente con dichos antecedentes, la observación\npermanecerá abierta.\nSe deja respaldo en Manifold para su control y seguimiento.' }, st5, []);
 caso('manifold 25 con plazo de 5 días hábiles', () => { assert.strictEqual(st5.manifolds['2026-25'].plazoDias, 5); assert.strictEqual(st5.manifolds['2026-25'].plazoUnidad, 'hábiles'); });
 caso('el seguimiento «permanecerá abierta» no cierra ni duplica', () => { assert.deepStrictEqual(Object.keys(st5.manifolds), ['2026-25']); assert.strictEqual(st5.manifolds['2026-25'].estado, 'Abierto'); });
+// Informes que las tareas de Claude envían a Edgar (27 y 28-11-2026) no son correos del contrato.
+const st6 = { correos: {}, manifolds: {}, rt: {}, vistos: [] }, YO = { nombre: 'edgar ortega riquelme', correo: 'edgar.ortega.riquelme@gmail.com' };
+['Agente Cosemar · 27-11-2026', 'Agente Cosemar · 28-11 · plazo ITS por el TCXV-47 (vence 02-12)', 'Mantenimiento tablero Cosemar · 30-11'].forEach((a, i) =>
+  clasificar({ id: 'i' + i, hilo: 'inf' + i, fecha: '2026-11-28T10:24:00Z', de: YO, asunto: a, adjuntos: [], texto: 'Edgar, informe de la ejecución programada. Manifold pág. 28 ... plazo de 5 días' }, st6, []));
+caso('los informes del agente no se registran como correos ni manifolds', () => { assert.deepStrictEqual(st6.correos, {}); assert.deepStrictEqual(st6.manifolds, {}); });
+clasificar({ id: 'i9', hilo: 'inf9', fecha: '2026-11-28T10:24:00Z', de: COS, asunto: 'Agente Cosemar · consulta', adjuntos: [], texto: 'Hernan, consulta' }, st6, []);
+caso('un correo de Cosemar con asunto parecido sí se registra', () => { assert.ok(st6.correos.inf9); });
+
+// Puente de Apps Script desactualizado (versión 1, sin filtro de borradores): se avisa una sola vez y queda en el informe.
+(async () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'puente-')), estado = path.join(tmp, 'gmail.json');
+  fs.writeFileSync(estado, JSON.stringify({ desde: '2026-11-28', correos: {}, manifolds: {}, rt: {}, vistos: [] }));
+  const env = { GMAIL_PUENTE_URL: process.env.GMAIL_PUENTE_URL, GMAIL_ESTADO: process.env.GMAIL_ESTADO, GMAIL_PRUEBA: process.env.GMAIL_PRUEBA };
+  process.env.GMAIL_PUENTE_URL = 'https://script.google.com/macros/s/ABC_def-123/exec?k=' + 'a'.repeat(64); process.env.GMAIL_ESTADO = estado; delete process.env.GMAIL_PRUEBA;
+  delete require.cache[require.resolve('../acciones/gmail.js')];
+  const G = require('../acciones/gmail.js'), fetch0 = global.fetch; let version;
+  global.fetch = async () => ({ ok: true, json: async () => Object.assign({ mensajes: [] }, version ? { version } : {}) });
+  try {
+    version = undefined; const r1 = await G.ingestar(), r2 = await G.ingestar();
+    caso('puente v1: aviso en el informe de la corrida', () => { assert.ok(/versión 1/.test(r1.aviso)); assert.ok(r2.aviso); });
+    caso('puente v1: la novedad por correo sale una sola vez', () => { assert.strictEqual(r1.novedades.filter(n => n.tipo === 'Sistema').length, 1); assert.strictEqual(r2.novedades.length, 0); });
+    version = 2; const r3 = await G.ingestar();
+    caso('puente v2: sin aviso y se limpia la marca', () => { assert.strictEqual(r3.aviso, null); assert.ok(!JSON.parse(fs.readFileSync(estado, 'utf8')).avisoPuente); });
+  } finally {
+    global.fetch = fetch0; Object.keys(env).forEach(k => env[k] === undefined ? delete process.env[k] : process.env[k] = env[k]); fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  fin();
+})();
+function fin() {
 if (fallas) { console.log(fallas + ' falla(s)'); process.exit(1); } else console.log('todas las pruebas del lector de Gmail pasan');
+}
