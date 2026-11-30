@@ -614,5 +614,41 @@
   "vigente": true,
   "version": 1,
   "huella": "1b84b1ff"
+ },
+ {
+  "documento": "2344.2026 MEMO_Cierre_Rendicion_Bono_SUBDERE_2026_COSEMAR.docx",
+  "respaldo": "https://docs.google.com/document/d/18MKKrTWt7pUkA5ynayDLMQZsozjf9Vcv/edit?usp=drivesdk&ouid=110417879810786468511&rtpof=true&sd=true",
+  "origen": "GitHub · drive:18MKKrTWt7pUkA5ynayDLMQZsozjf9Vcv · mod:2026-11-30T12:27:25.480Z",
+  "fecha": "2026-11-30",
+  "fechaTipo": "Fecha de archivo",
+  "verificacion": "En revisión",
+  "idFuente": "18MKKrTWt7pUkA5ynayDLMQZsozjf9Vcv",
+  "modulo": "Revisión",
+  "entidad": "por_clasificar",
+  "hito": "por_clasificar",
+  "numero": "2344",
+  "clave": "REV|DOC|?|?|2344",
+  "detalle": "N° 2344 · Ruta: 1. LICITACION RECOLECCION RSD 3447-86-LR23/3. BONO SUBDERE 2026 · Motivo: no se pudo determinar la entidad (proceso, período o patente); no se pudo determinar el hito · Módulo sugerido: Revisión",
+  "vigente": true,
+  "version": 1,
+  "huella": "ad28ce6a"
+ },
+ {
+  "documento": "2026-11 - rendicion final bono subdere 2026 cosemar.pdf",
+  "respaldo": "https://drive.google.com/file/d/10aHDUnO8Ybn9votEFThKpgTVp7QJVopW/view?usp=drivesdk",
+  "origen": "GitHub · drive:10aHDUnO8Ybn9votEFThKpgTVp7QJVopW · mod:2026-11-30T12:14:25.312Z",
+  "fecha": "2026-11-30",
+  "fechaTipo": "Fecha de archivo",
+  "verificacion": "En revisión",
+  "idFuente": "10aHDUnO8Ybn9votEFThKpgTVp7QJVopW",
+  "modulo": "Revisión",
+  "entidad": "por_clasificar",
+  "hito": "por_clasificar",
+  "numero": null,
+  "clave": "REV|DOC|?|?|f4c657a4",
+  "detalle": "Ruta: 1. LICITACION RECOLECCION RSD 3447-86-LR23/3. BONO SUBDERE 2026/RENDICION PAGO · Motivo: no se pudo determinar la entidad (proceso, período o patente); no se pudo determinar el hito · Módulo sugerido: Revisión",
+  "vigente": true,
+  "version": 1,
+  "huella": "26828cf0"
  }
 ]
