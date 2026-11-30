@@ -264,6 +264,17 @@
    "estado": "En curso",
    "nota": "Edgar, informe de la ejecución programada del 28-11-2026 (tarde, hora de Chile). MANTENIMIENTO - No pude subir nada al repositorio. La sesión no tiene add_repo y GitHub responde 403 también a la API. Por eso no revisé da",
    "hilo": "1a223d523f63f17b"
+  },
+  "1a22c50a35316c9a": {
+   "fecha": "2026-11-30",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "REVISIÓN TECNICA M-940",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Hernan Se envía la revisión técnica del M-940. Saludos [cid:image001.png@01DD80A8.932F3AF0]",
+   "hilo": "1a22c50a35316c9a"
   }
  },
  "manifolds": {
@@ -343,6 +354,12 @@
    "recibido": "2026-11-19",
    "vence": "2027-05-19",
    "hilo": "1a1f3dfaa55b7bdd",
+   "imagen": true
+  },
+  "940": {
+   "recibido": "2026-11-30",
+   "vence": "2027-05-28",
+   "hilo": "1a22c50a35316c9a",
    "imagen": true
   }
  },
@@ -424,7 +441,8 @@
   "1a223d4fc3e5d1d2",
   "1a223d523f63f17b",
   "1a223e23c3355874",
-  "1a22c441bebb3151"
+  "1a22c441bebb3151",
+  "1a22c50a35316c9a"
  ],
- "leido": "2026-11-30T11:47:02.101Z"
+ "leido": "2026-11-30T12:09:27.778Z"
 }
