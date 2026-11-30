@@ -209,6 +209,17 @@
    "estado": "Revisar",
    "nota": "Hernan Se envía el informe correspondiente. Saludos",
    "hilo": "1a20e4a7bb56813a"
+  },
+  "1a22cfdc4fb64370": {
+   "fecha": "2026-11-30",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Consulta sobre autorización de acceso a datos del sistema GPS de la flota (Contrato ID 3447-86-LR23)",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Estimado Sr. Chinchayan: Junto con saludar, solicitamos confirmar si Cosemar autoriza al Municipio de Alto Hospicio el acceso a la información del sistema GPS de la flota asignada al contrato (rutas, geocercas, estado de",
+   "hilo": "1a22cfdc4fb64370"
   }
  },
  "manifolds": {
@@ -371,7 +382,8 @@
   "1a22c752ffac5cbf",
   "1a22c8610123d3e4",
   "1a22c9a5939b6eb1",
-  "1a22cae982aae908"
+  "1a22cae982aae908",
+  "1a22cfdc4fb64370"
  ],
- "leido": "2026-11-30T14:44:33.144Z"
+ "leido": "2026-11-30T15:07:05.999Z"
 }
