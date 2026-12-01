@@ -3,6 +3,18 @@
  "rows": [
   {
    "id": "C01",
+   "fecha": "2026-12-01",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "Solicitud de investigación – Camión compactador PPU TCXV-47",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Hernan Se adjunta informe. Saludos",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a21d16679be1e12"
+  },
+  {
+   "id": "C02",
    "fecha": "2026-11-30",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -14,7 +26,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1a249c786ce155"
   },
   {
-   "id": "C02",
+   "id": "C03",
    "fecha": "2026-11-30",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -26,7 +38,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22c50a35316c9a"
   },
   {
-   "id": "C03",
+   "id": "C04",
    "fecha": "2026-11-30",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
@@ -38,7 +50,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22c752ffac5cbf"
   },
   {
-   "id": "C04",
+   "id": "C05",
    "fecha": "2026-11-30",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -50,7 +62,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22cfdc4fb64370"
   },
   {
-   "id": "C05",
+   "id": "C06",
    "fecha": "2026-11-30",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -62,7 +74,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22de66e1af5f7c"
   },
   {
-   "id": "C06",
+   "id": "C07",
    "fecha": "2026-11-27",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -74,7 +86,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1357856a344bcb"
   },
   {
-   "id": "C07",
+   "id": "C08",
    "fecha": "2026-11-27",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -84,18 +96,6 @@
    "estado": "En curso",
    "nota": "*Estimados:* Complementando lo señalado por la ITS, cabe precisar que los servicios de retiro de escombros y residuos voluminosos se encuentran expresamente contemplados en los ítems N°2 y N°3 de la Propuesta Pública N°0",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2191c0de08a2d3"
-  },
-  {
-   "id": "C08",
-   "fecha": "2026-11-27",
-   "contacto": "Jesús Maria Chinchayan",
-   "empresa": "Cosemar",
-   "tema": "Solicitud de investigación – Camión compactador PPU TCXV-47",
-   "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "Hernan Se realizará la investigación de los hechos y se informará por esta vía. Saludos",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a21d16679be1e12"
   },
   {
    "id": "C09",
