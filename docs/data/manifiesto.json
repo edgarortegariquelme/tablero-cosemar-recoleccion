@@ -1,6 +1,6 @@
 {
- "construido": "2026-12-01T21:49:29.798Z",
- "huella": "dba8b0872588823b95bc9f2ffc32a9befb8c564c",
+ "construido": "2026-12-01T22:11:11.525Z",
+ "huella": "c256f1740326021e64a81b819b87d2cc2e44fdc6",
  "libro": "Semilla del repositorio + pagos confirmados + novedades del libro",
  "archivos": {
   "corrida": "data/corrida.json",
