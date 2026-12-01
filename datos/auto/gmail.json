@@ -231,6 +231,17 @@
    "estado": "En curso",
    "nota": "Se procederá conforme indica, sldos *EDGAR ORTEGA RIQUELME* Profesional de la Dirección de Medio Ambiente, Aseo y Ornato. Encargado Medio Ambiente / Encargado de contratos Cosemar / Sanitizacion Ambiental Municipalidad d",
    "hilo": "1a22de66e1af5f7c"
+  },
+  "1a23209e1beae862": {
+   "fecha": "2026-12-01",
+   "contacto": "Rodrigo Barril",
+   "empresa": "Cosemar",
+   "tema": "Detalle de Ingresos I. M. de Alto Hospicio, NOVIEMBRE 2026 Relleno Sanitario Santa Ines",
+   "contrato": "Disposición final",
+   "urgencia": "Media",
+   "estado": "Responder",
+   "nota": "Buenos días Edgar, les envío el detalle de ingresos a disponer residuos en Relleno Sanitario Santa Ines, en el mes de NOVIEMBRE 2026, por favor revisar, aprobar y enviar O.C. para proceder con la facturación, muchas grac",
+   "hilo": "1a23209e1beae862"
   }
  },
  "manifolds": {
@@ -416,7 +427,8 @@
   "1a22e2125d4496c2",
   "1a231224094296fc",
   "1a23185215e05ce8",
-  "1a23191284c213f9"
+  "1a23191284c213f9",
+  "1a23209e1beae862"
  ],
- "leido": "2026-12-01T14:33:27.737Z"
+ "leido": "2026-12-01T14:54:49.931Z"
 }
