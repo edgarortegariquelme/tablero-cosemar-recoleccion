@@ -242,6 +242,17 @@
    "estado": "En curso",
    "nota": "Rodrigo revisado conforme el excel, respecto de la OC es preciso comunicar, que Gerenica EBI debe comunicarse con Alcalde para resolver falta presupuestaria para finiquitar pagos adeudados. sldos *EDGAR ORTEGA RIQUELME* ",
    "hilo": "1a23209e1beae862"
+  },
+  "1a23771d106373f0": {
+   "fecha": "2026-12-02",
+   "contacto": "Administrativo RSI",
+   "empresa": "Cosemar",
+   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
+   "contrato": "Disposición final",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 01-12-2026 Saludos. [cid:image001.png@01DD8253.AAE406B",
+   "hilo": "1a23771d106373f0"
   }
  },
  "manifolds": {
@@ -436,7 +447,8 @@
   "1a234baa941e77eb",
   "1a23648a44ff7d27",
   "1a236b77ca42dd27",
-  "1a23702ad7245069"
+  "1a23702ad7245069",
+  "1a23771d106373f0"
  ],
- "leido": "2026-12-02T15:46:10.131Z"
+ "leido": "2026-12-02T16:07:42.254Z"
 }
