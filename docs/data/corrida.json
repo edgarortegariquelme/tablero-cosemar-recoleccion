@@ -1,11 +1,11 @@
 {
- "corrida": "2026-12-02T02:47:45.779Z",
+ "corrida": "2026-12-02T03:08:54.848Z",
  "gmail": "ok: 22 mensajes leídos",
  "drive": "ok: {\"leidos\":3,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":3,\"errores\":0}",
  "novedades": 0,
  "alertas": {
   "total": 20,
-  "nuevas": 0
+  "nuevas": 1
  },
- "correo": "sin novedades: no se envía nada"
+ "correo": "enviado: Cosemar · 1 alerta nueva"
 }
