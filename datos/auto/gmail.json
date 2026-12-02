@@ -253,6 +253,17 @@
    "estado": "Informativo",
    "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 01-12-2026 Saludos. [cid:image001.png@01DD8253.AAE406B",
    "hilo": "1a23771d106373f0"
+  },
+  "1a2385f6d67acaed": {
+   "fecha": "2026-12-02",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Constancia en Libro Manifold y solicitud de instrucciones",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Yoshimi, Te solicito realizar, a partir del próximo turno, una fiscalización en la romana del relleno sanitario Santa Inés, conforme a los artículos 20 y 21 de las Bases Técnicas del contrato de disposición final. Verifi",
+   "hilo": "1a2385f6d67acaed"
   }
  },
  "manifolds": {
@@ -327,6 +338,19 @@
    "cierre": null,
    "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Estimado Edgar: Junto con saludar, adjunto informe técnico de respaldo para solicitar el inicio del procedimiento de multa a Cosemar SpA, debido a la falta de a",
    "respaldo": "https://mail.google.com/mail/u/0/#all/1a22de66e1af5f7c"
+  },
+  "2026-1a2385f6d67acaed": {
+   "id": "MF-2026-Xcaed",
+   "fecha": "2026-12-02",
+   "pagina": "?",
+   "motivo": "Constancia en Libro Manifold y solicitud de instrucciones",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "tipo": "Proceso sancionatorio",
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (yvelasquez@maho.cl). Estimado, Junto con saludar, informo a usted que con fecha de hoy,2 de diciembre de 2026, se dejó constancia en el Libro Manifold del requerimiento formal a la ",
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a2385f6d67acaed"
   }
  },
  "rt": {
@@ -448,7 +472,9 @@
   "1a23648a44ff7d27",
   "1a236b77ca42dd27",
   "1a23702ad7245069",
-  "1a23771d106373f0"
+  "1a23771d106373f0",
+  "1a2385f6d67acaed",
+  "1a23868103954912"
  ],
- "leido": "2026-12-02T20:08:08.453Z"
+ "leido": "2026-12-02T20:30:01.150Z"
 }

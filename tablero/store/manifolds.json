@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-Xcaed",
+   "fecha": "2026-12-02",
+   "pagina": "?",
+   "motivo": "Constancia en Libro Manifold y solicitud de instrucciones",
+   "tipo": "Proceso sancionatorio",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (yvelasquez@maho.cl). Estimado, Junto con saludar, informo a usted que con fecha de hoy,2 de diciembre de 2026, se dejó constancia en el Libro Manifold del requerimiento formal a la ",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a2385f6d67acaed"
+  },
+  {
    "id": "MF-2026-X5f7c",
    "fecha": "2026-11-30",
    "pagina": "?",
