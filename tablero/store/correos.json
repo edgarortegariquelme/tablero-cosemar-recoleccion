@@ -3,6 +3,18 @@
  "rows": [
   {
    "id": "C01",
+   "fecha": "2026-12-02",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Detalle de Ingresos I. M. de Alto Hospicio, NOVIEMBRE 2026 Relleno Sanitario Santa Ines",
+   "contrato": "Disposición final",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Rodrigo revisado conforme el excel, respecto de la OC es preciso comunicar, que Gerenica EBI debe comunicarse con Alcalde para resolver falta presupuestaria para finiquitar pagos adeudados. sldos *EDGAR ORTEGA RIQUELME* ",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23209e1beae862"
+  },
+  {
+   "id": "C02",
    "fecha": "2026-12-01",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -14,7 +26,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1a249c786ce155"
   },
   {
-   "id": "C02",
+   "id": "C03",
    "fecha": "2026-12-01",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -24,18 +36,6 @@
    "estado": "Revisar",
    "nota": "Hernan Se adjunta informe. Saludos",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a21d16679be1e12"
-  },
-  {
-   "id": "C03",
-   "fecha": "2026-12-01",
-   "contacto": "Rodrigo Barril",
-   "empresa": "Cosemar",
-   "tema": "Detalle de Ingresos I. M. de Alto Hospicio, NOVIEMBRE 2026 Relleno Sanitario Santa Ines",
-   "contrato": "Disposición final",
-   "urgencia": "Media",
-   "estado": "Responder",
-   "nota": "Buenos días Edgar, les envío el detalle de ingresos a disponer residuos en Relleno Sanitario Santa Ines, en el mes de NOVIEMBRE 2026, por favor revisar, aprobar y enviar O.C. para proceder con la facturación, muchas grac",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23209e1beae862"
   },
   {
    "id": "C04",
