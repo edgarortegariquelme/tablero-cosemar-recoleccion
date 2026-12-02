@@ -1,7 +1,7 @@
 {
- "corrida": "2026-12-02T22:18:50.418Z",
+ "corrida": "2026-12-02T22:46:24.711Z",
  "gmail": "ok: 29 mensajes leídos",
- "drive": "ok: {\"leidos\":3,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":3,\"errores\":0}",
+ "drive": "error: fetch failed",
  "novedades": 0,
  "alertas": {
   "total": 20,
