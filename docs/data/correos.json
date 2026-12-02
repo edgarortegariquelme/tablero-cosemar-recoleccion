@@ -4,6 +4,18 @@
   {
    "id": "C01",
    "fecha": "2026-12-02",
+   "contacto": "Hernán Gómez (ITS)",
+   "empresa": "DMAO",
+   "tema": "Solicitud de investigación – Camión compactador PPU TCXV-47",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Jesús: Junto con saludar, y tras revisar el informe técnico de fecha 01 de diciembre de 2026, esta ITS acoge las medidas correctivas y preventivas implementadas por la empresa, dando por cerrada la observación asociada a",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a21d16679be1e12"
+  },
+  {
+   "id": "C02",
+   "fecha": "2026-12-02",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
    "tema": "Detalle de Ingresos I. M. de Alto Hospicio, NOVIEMBRE 2026 Relleno Sanitario Santa Ines",
@@ -14,7 +26,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23209e1beae862"
   },
   {
-   "id": "C02",
+   "id": "C03",
    "fecha": "2026-12-01",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -24,18 +36,6 @@
    "estado": "Informativo",
    "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 30-11-2026 Saludos. [cid:image001.png@01DD818E.64AB740",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1a249c786ce155"
-  },
-  {
-   "id": "C03",
-   "fecha": "2026-12-01",
-   "contacto": "Jesús Maria Chinchayan",
-   "empresa": "Cosemar",
-   "tema": "Solicitud de investigación – Camión compactador PPU TCXV-47",
-   "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "Hernan Se adjunta informe. Saludos",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a21d16679be1e12"
   },
   {
    "id": "C04",
