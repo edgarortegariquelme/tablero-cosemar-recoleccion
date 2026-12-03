@@ -267,14 +267,25 @@
   },
   "1a23ce41f95b738e": {
    "fecha": "2026-12-03",
-   "contacto": "Rodrigo Barril",
-   "empresa": "Cosemar",
+   "contacto": "sramirez@maho.cl",
+   "empresa": "DMAO",
    "tema": "Notificación anotación Libro Manifold (Folio N°4) - Requerimiento Peso Control",
-   "contrato": "Disposición final",
+   "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Responder",
-   "nota": "Buenas tardes, por favor confirmar la hora del control de la Romana, para poder coordinar la operación de la Excavadora ya que se encuentra trabajando en el sector Oriente de la trinchera demorando 30 minutos aproximados",
+   "estado": "En curso",
+   "nota": "Estimado, Para evitar interrupciones en la jornada y pérdidas de tiempo en traslados, lo ideal es realizar la medición en romana a las 09:00 hrs., antes de que la maquinaria salga hacia el frente de trabajo. Saludos. Sam",
    "hilo": "1a23ce41f95b738e"
+  },
+  "1a23d39ccd1cd89e": {
+   "fecha": "2026-12-03",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "PROGRAMA DE RECOLECCIÓN POR FIESTA DE FIN DE AÑO",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Hernan Se envía programa de recolección para Navidad y Año Nuevo 2027. Saludos [cid:ce6323cf-5c77-4417-a1af-709107e497b8]",
+   "hilo": "1a23d39ccd1cd89e"
   }
  },
  "manifolds": {
@@ -505,7 +516,9 @@
   "1a23ce41f95b738e",
   "1a23cebcfaca6e68",
   "1a23cf78e1d988b4",
-  "1a23cff96b2e8fe5"
+  "1a23cff96b2e8fe5",
+  "1a23d39ccd1cd89e",
+  "1a23d3ac93c2f0db"
  ],
- "leido": "2026-12-03T18:23:59.551Z"
+ "leido": "2026-12-03T18:48:16.013Z"
 }
