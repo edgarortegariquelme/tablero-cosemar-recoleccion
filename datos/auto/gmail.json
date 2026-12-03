@@ -267,13 +267,13 @@
   },
   "1a23ce41f95b738e": {
    "fecha": "2026-12-03",
-   "contacto": "sramirez@maho.cl",
-   "empresa": "DMAO",
+   "contacto": "Rodrigo Barril",
+   "empresa": "Cosemar",
    "tema": "Notificación anotación Libro Manifold (Folio N°4) - Requerimiento Peso Control",
-   "contrato": "Recolección",
+   "contrato": "Disposición final",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Estimado Rodrigo, Junto con saludar, y conforme a lo establecido en el Título XXII de las Bases Administrativas y en el Título VI de las Bases Técnicas de la Propuesta Pública N° 104/2024 (\"Servicios de Disposición Final",
+   "estado": "Responder",
+   "nota": "Buenas tardes, por favor confirmar la hora del control de la Romana, para poder coordinar la operación de la Excavadora ya que se encuentra trabajando en el sector Oriente de la trinchera demorando 30 minutos aproximados",
    "hilo": "1a23ce41f95b738e"
   }
  },
@@ -502,7 +502,9 @@
   "1a2387418bd35ac5",
   "1a239ddf305b45b4",
   "1a23c7c4b427d9fb",
-  "1a23ce41f95b738e"
+  "1a23ce41f95b738e",
+  "1a23cebcfaca6e68",
+  "1a23cf78e1d988b4"
  ],
- "leido": "2026-12-03T17:19:22.516Z"
+ "leido": "2026-12-03T17:40:53.030Z"
 }
