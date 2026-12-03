@@ -264,6 +264,17 @@
    "estado": "En curso",
    "nota": "Yoshimi, Te solicito realizar, a partir del próximo turno, una fiscalización en la romana del relleno sanitario Santa Inés, conforme a los artículos 20 y 21 de las Bases Técnicas del contrato de disposición final. Verifi",
    "hilo": "1a2385f6d67acaed"
+  },
+  "1a23ce41f95b738e": {
+   "fecha": "2026-12-03",
+   "contacto": "sramirez@maho.cl",
+   "empresa": "DMAO",
+   "tema": "Notificación anotación Libro Manifold (Folio N°4) - Requerimiento Peso Control",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Estimado Rodrigo, Junto con saludar, y conforme a lo establecido en el Título XXII de las Bases Administrativas y en el Título VI de las Bases Técnicas de la Propuesta Pública N° 104/2024 (\"Servicios de Disposición Final",
+   "hilo": "1a23ce41f95b738e"
   }
  },
  "manifolds": {
@@ -351,6 +362,19 @@
    "cierre": null,
    "nota": "Ingresado automáticamente desde Gmail (yvelasquez@maho.cl). Estimado, Junto con saludar, informo a usted que con fecha de hoy,2 de diciembre de 2026, se dejó constancia en el Libro Manifold del requerimiento formal a la ",
    "respaldo": "https://mail.google.com/mail/u/0/#all/1a2385f6d67acaed"
+  },
+  "2026-1a23ce41f95b738e": {
+   "id": "MF-2026-X738e",
+   "fecha": "2026-12-03",
+   "pagina": "?",
+   "motivo": "Notificación anotación Libro Manifold (Folio N°4) - Requerimiento Peso Control",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "tipo": "Proceso sancionatorio",
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (sramirez@maho.cl). Estimado Rodrigo, Junto con saludar, y conforme a lo establecido en el Título XXII de las Bases Administrativas y en el Título VI de las Bases Técnicas de la Pr",
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a23ce41f95b738e"
   }
  },
  "rt": {
@@ -477,7 +501,8 @@
   "1a23868103954912",
   "1a2387418bd35ac5",
   "1a239ddf305b45b4",
-  "1a23c7c4b427d9fb"
+  "1a23c7c4b427d9fb",
+  "1a23ce41f95b738e"
  ],
- "leido": "2026-12-03T16:58:00.852Z"
+ "leido": "2026-12-03T17:19:22.516Z"
 }

@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-X738e",
+   "fecha": "2026-12-03",
+   "pagina": "?",
+   "motivo": "Notificación anotación Libro Manifold (Folio N°4) - Requerimiento Peso Control",
+   "tipo": "Proceso sancionatorio",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (sramirez@maho.cl). Estimado Rodrigo, Junto con saludar, y conforme a lo establecido en el Título XXII de las Bases Administrativas y en el Título VI de las Bases Técnicas de la Pr",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a23ce41f95b738e"
+  },
+  {
    "id": "MF-2026-Xcaed",
    "fecha": "2026-12-02",
    "pagina": "?",
