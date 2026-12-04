@@ -297,6 +297,17 @@
    "estado": "Responder",
    "nota": "Buenos días Edgar, por favor nos pueden responder encuesta de satisfacción al Cliente, muchas gracias. Saludos. [cid:image001.png@01DD8188.4C644D00]",
    "hilo": "1a2415008ae89c0c"
+  },
+  "1a2394f05935bec9": {
+   "fecha": "2026-12-04",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Antecedentes para revisar mi no renovación de contrata — Decreto N.º 7.155/26",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Hola, Rodrigo: Te envío los antecedentes para que los tengas a la vista. Desde el lunes te confirmo si seguimos adelante o no; mientras tanto, te los hago llegar para que los tengas en antecedentes. Hoy presenté el recur",
+   "hilo": "1a2394f05935bec9"
   }
  },
  "manifolds": {
@@ -532,7 +543,10 @@
   "1a23d3ac93c2f0db",
   "1a23d3d22a6e2b2a",
   "1a240956b13e4c96",
-  "1a2415008ae89c0c"
+  "1a2415008ae89c0c",
+  "1a2395f433e0c998",
+  "1a241620a772cd5c",
+  "1a241625a5738536"
  ],
- "leido": "2026-12-04T14:07:35.275Z"
+ "leido": "2026-12-04T14:29:28.850Z"
 }
