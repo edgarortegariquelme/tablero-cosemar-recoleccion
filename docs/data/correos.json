@@ -4,6 +4,18 @@
   {
    "id": "C01",
    "fecha": "2026-12-04",
+   "contacto": "Administrativo RSI",
+   "empresa": "Cosemar",
+   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
+   "contrato": "Disposición final",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 03-12-2026 Saludos. [cid:image001.png@01DD83E5.8039BD4",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
+  },
+  {
+   "id": "C02",
+   "fecha": "2026-12-04",
    "contacto": "Rodrigo Barril",
    "empresa": "Cosemar",
    "tema": "Encuesta de Satisfacción al Cliente, Relleno Sanitario Santa Ines",
@@ -14,7 +26,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2415008ae89c0c"
   },
   {
-   "id": "C02",
+   "id": "C03",
    "fecha": "2026-12-04",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -24,18 +36,6 @@
    "estado": "En curso",
    "nota": "Hola, Rodrigo: Te envío los antecedentes para que los tengas a la vista. Desde el lunes te confirmo si seguimos adelante o no; mientras tanto, te los hago llegar para que los tengas en antecedentes. Hoy presenté el recur",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2394f05935bec9"
-  },
-  {
-   "id": "C03",
-   "fecha": "2026-12-03",
-   "contacto": "Administrativo RSI",
-   "empresa": "Cosemar",
-   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
-   "contrato": "Disposición final",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 02-12-2026 Saludos. [cid:image001.png@01DD831E.793AD82",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
    "id": "C04",
