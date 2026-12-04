@@ -330,6 +330,17 @@
    "estado": "En curso",
    "nota": "Estimado Edgar, junto con saludar adjunto: Informe Actividad 11: Elaboración de Macetas Reutilizando Envases Plásticos para Trasplante de Cilantro y Ensayo de Construcción Mini-Batea Hidropónica “Colegio Reina del Desier",
    "hilo": "1a241e01c13f7b7d"
+  },
+  "1a242096e76fb396": {
+   "fecha": "2026-12-04",
+   "contacto": "Jorge Seguel Bachler",
+   "empresa": "DMAO",
+   "tema": "Informes 6, 7, 8 y 9 Taller Huerto Urbano y Gestión de Residuos \"Grupo Alto Hospicio\"",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Estimado Edgar, junto con saludar adjunto informes de actividades: Informe Actividad 06: Terminó de Fabricación de Batea para Cultivo Hidropónico Reutilizando Residuos de Madera de Pallets y Cartón “Grupo Alto Hospicio”.",
+   "hilo": "1a242096e76fb396"
   }
  },
  "manifolds": {
@@ -575,7 +586,8 @@
   "1a241da83d581818",
   "1a241e407d85c393",
   "1a241e01c13f7b7d",
-  "1a241ee30209e474"
+  "1a241ee30209e474",
+  "1a242096e76fb396"
  ],
- "leido": "2026-12-04T17:01:43.219Z"
+ "leido": "2026-12-04T17:23:21.701Z"
 }
