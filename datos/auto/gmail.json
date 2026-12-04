@@ -286,6 +286,17 @@
    "estado": "Revisar",
    "nota": "Hernan Se envía programa de recolección para Navidad y Año Nuevo 2027. Saludos [cid:ce6323cf-5c77-4417-a1af-709107e497b8]",
    "hilo": "1a23d39ccd1cd89e"
+  },
+  "1a2415008ae89c0c": {
+   "fecha": "2026-12-04",
+   "contacto": "Rodrigo Barril",
+   "empresa": "Cosemar",
+   "tema": "Encuesta de Satisfacción al Cliente, Relleno Sanitario Santa Ines",
+   "contrato": "Disposición final",
+   "urgencia": "Media",
+   "estado": "Responder",
+   "nota": "Buenos días Edgar, por favor nos pueden responder encuesta de satisfacción al Cliente, muchas gracias. Saludos. [cid:image001.png@01DD8188.4C644D00]",
+   "hilo": "1a2415008ae89c0c"
   }
  },
  "manifolds": {
@@ -520,7 +531,8 @@
   "1a23d39ccd1cd89e",
   "1a23d3ac93c2f0db",
   "1a23d3d22a6e2b2a",
-  "1a240956b13e4c96"
+  "1a240956b13e4c96",
+  "1a2415008ae89c0c"
  ],
- "leido": "2026-12-04T13:45:45.203Z"
+ "leido": "2026-12-04T14:07:35.275Z"
 }
