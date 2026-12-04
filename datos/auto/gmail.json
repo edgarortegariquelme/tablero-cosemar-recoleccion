@@ -341,6 +341,17 @@
    "estado": "En curso",
    "nota": "Estimado Edgar, junto con saludar adjunto informes de actividades: Informe Actividad 06: Terminó de Fabricación de Batea para Cultivo Hidropónico Reutilizando Residuos de Madera de Pallets y Cartón “Grupo Alto Hospicio”.",
    "hilo": "1a242096e76fb396"
+  },
+  "1a242bb8b1386231": {
+   "fecha": "2026-12-04",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Informe agente Cosemar · 04-12-2026 · medición del 09-12 y Providencia 12010",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Edgar: URGENTE (antes del miércoles 09-12) 1. Medición con peso control, miércoles 09-12 09:00 (Folio N° 04, instrucción de la ITS del 02-12, P.P. 104/2024). Rodrigo Barril (Cosemar) pidió confirmar la hora el 03-12 y la",
+   "hilo": "1a242bb8b1386231"
   }
  },
  "manifolds": {
@@ -587,7 +598,8 @@
   "1a241e407d85c393",
   "1a241e01c13f7b7d",
   "1a241ee30209e474",
-  "1a242096e76fb396"
+  "1a242096e76fb396",
+  "1a242bb8b1386231"
  ],
- "leido": "2026-12-04T20:15:43.018Z"
+ "leido": "2026-12-04T20:37:04.639Z"
 }
