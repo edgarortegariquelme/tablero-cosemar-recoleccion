@@ -1,11 +1,11 @@
 {
- "corrida": "2026-12-07T12:49:16.888Z",
+ "corrida": "2026-12-07T13:10:13.320Z",
  "gmail": "ok: 5 mensajes leídos",
- "drive": "ok: {\"leidos\":1,\"crear\":0,\"rectificar\":0,\"revision\":1,\"duplicado\":0,\"omitidos\":0,\"errores\":0}",
- "novedades": 1,
+ "drive": "ok: {\"leidos\":5,\"crear\":0,\"rectificar\":0,\"revision\":4,\"duplicado\":0,\"omitidos\":1,\"errores\":0}",
+ "novedades": 4,
  "alertas": {
   "total": 21,
   "nuevas": 0
  },
- "correo": "enviado: Cosemar · 1 novedad"
+ "correo": "enviado: Cosemar · 4 novedades"
 }

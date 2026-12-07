@@ -15,6 +15,18 @@
   },
   {
    "id": "C02",
+   "fecha": "2026-12-07",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Informes 6, 7, 8 y 9 Taller Huerto Urbano y Gestión de Residuos \"Grupo Alto Hospicio\"",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Acuso recibo. *EDGAR ORTEGA RIQUELME* Profesional de la Dirección de Medio Ambiente, Aseo y Ornato. Encargado Medio Ambiente / Encargado de contratos Cosemar / Sanitizacion Ambiental Municipalidad de Alto Hospicio. Fono:",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a242096e76fb396"
+  },
+  {
+   "id": "C03",
    "fecha": "2026-12-06",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -26,7 +38,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
-   "id": "C03",
+   "id": "C04",
    "fecha": "2026-12-04",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -38,7 +50,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a20e4a7bb56813a"
   },
   {
-   "id": "C04",
+   "id": "C05",
    "fecha": "2026-12-04",
    "contacto": "Rodrigo Barril",
    "empresa": "Cosemar",
@@ -50,7 +62,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2415008ae89c0c"
   },
   {
-   "id": "C05",
+   "id": "C06",
    "fecha": "2026-12-04",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -62,7 +74,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2394f05935bec9"
   },
   {
-   "id": "C06",
+   "id": "C07",
    "fecha": "2026-12-04",
    "contacto": "Jorge Seguel Bachler",
    "empresa": "DMAO",
@@ -72,18 +84,6 @@
    "estado": "En curso",
    "nota": "Estimado Edgar, junto con saludar adjunto: Informe Actividad 11: Elaboración de Macetas Reutilizando Envases Plásticos para Trasplante de Cilantro y Ensayo de Construcción Mini-Batea Hidropónica “Colegio Reina del Desier",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a241e01c13f7b7d"
-  },
-  {
-   "id": "C07",
-   "fecha": "2026-12-04",
-   "contacto": "Jorge Seguel Bachler",
-   "empresa": "DMAO",
-   "tema": "Informes 6, 7, 8 y 9 Taller Huerto Urbano y Gestión de Residuos \"Grupo Alto Hospicio\"",
-   "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Estimado Edgar, junto con saludar adjunto informes de actividades: Informe Actividad 06: Terminó de Fabricación de Batea para Cultivo Hidropónico Reutilizando Residuos de Madera de Pallets y Cartón “Grupo Alto Hospicio”.",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a242096e76fb396"
   },
   {
    "id": "C08",
