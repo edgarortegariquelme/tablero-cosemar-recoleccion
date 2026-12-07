@@ -686,5 +686,23 @@
   "huella": "d97e47b5",
   "vigente": true,
   "version": 1
+ },
+ {
+  "documento": "COSEMAR INFORME NOVIEMBRE 2026.pdf",
+  "respaldo": "https://drive.google.com/file/d/15mIvCBZQedFHXfU9ekPJ0bownEBpyyUf/view?usp=drivesdk",
+  "origen": "GitHub · drive:15mIvCBZQedFHXfU9ekPJ0bownEBpyyUf · mod:2026-12-07T12:48:17.243Z",
+  "fecha": "2026-12-07",
+  "fechaTipo": "Fecha de archivo",
+  "verificacion": "En revisión",
+  "idFuente": "15mIvCBZQedFHXfU9ekPJ0bownEBpyyUf",
+  "modulo": "Revisión",
+  "entidad": "por_clasificar",
+  "hito": "por_clasificar",
+  "numero": null,
+  "clave": "REV|DOC|?|?|a9636a98",
+  "detalle": "Ruta: 2. PAGOS SERVICIOS 2026/11. NOVIEMBRE 2026 · Motivo: no se pudo determinar la entidad (proceso, período o patente); no se pudo determinar el hito · Módulo sugerido: Revisión",
+  "vigente": true,
+  "version": 1,
+  "huella": "d37d1563"
  }
 ]
