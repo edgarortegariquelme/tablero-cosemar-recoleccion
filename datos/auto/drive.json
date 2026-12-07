@@ -11,14 +11,14 @@
   "1i3HYeYw1yOxi4AhO5zjTEOeD2eWhmrhV": "2026-12-07T12:49:10.667Z",
   "1HCioQCbuT6xodtj_kyFCrfwhAHp5HSDj": "2026-12-07T12:48:56.509Z"
  },
- "leido": "2026-12-07T13:10:11.714Z",
+ "leido": "2026-12-07T13:31:15.928Z",
  "resumen": {
   "leidos": 5,
   "crear": 0,
   "rectificar": 0,
-  "revision": 4,
+  "revision": 0,
   "duplicado": 0,
-  "omitidos": 1,
+  "omitidos": 5,
   "errores": 0
  }
 }
