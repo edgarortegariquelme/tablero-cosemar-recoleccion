@@ -352,6 +352,17 @@
    "estado": "En curso",
    "nota": "Edgar: URGENTE (antes del miércoles 09-12) 1. Medición con peso control, miércoles 09-12 09:00 (Folio N° 04, instrucción de la ITS del 02-12, P.P. 104/2024). Rodrigo Barril (Cosemar) pidió confirmar la hora el 03-12 y la",
    "hilo": "1a242bb8b1386231"
+  },
+  "1a2514d3c9094687": {
+   "fecha": "2026-12-07",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "PROGRAMA DE RECOLECCIÓN DE MARTES 08 DE DICIEMBRE",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Hernan Se envía programación del día de mañana martes 08 de diciembre 2026. Saludos cordiales [cid:image001.png@01DD864D.5DE7A990]",
+   "hilo": "1a2514d3c9094687"
   }
  },
  "manifolds": {
@@ -607,7 +618,8 @@
   "1a250505ec8d994a",
   "1a2508c5458a6c25",
   "1a2508d44f0bfb04",
-  "1a250a04f835d5e3"
+  "1a250a04f835d5e3",
+  "1a2514d3c9094687"
  ],
- "leido": "2026-12-07T16:00:23.163Z"
+ "leido": "2026-12-07T16:21:40.058Z"
 }
