@@ -16,6 +16,18 @@
   {
    "id": "C02",
    "fecha": "2026-12-09",
+   "contacto": "Administrativo RSI",
+   "empresa": "Cosemar",
+   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
+   "contrato": "Disposición final",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Iquique, en Relleno Sanitario Santa Inés, del día 08-12-2026 Saludos. [cid:image001.png@01DD87D7.B9D511D0]",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
+  },
+  {
+   "id": "C03",
+   "fecha": "2026-12-09",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
    "tema": "SERVICIO DE AMPLIROLL DÍA 09-12-2026",
@@ -24,18 +36,6 @@
    "estado": "Revisar",
    "nota": "Hernan Junto con saludar, se informa que el móvil 940, se encuentra en taller por mantención mensual, por lo que le recorrido de este servicio será realizado por el camión tolva 979 Saludos cordiales [cid:image001.png@01",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a25a5e34b9cf573"
-  },
-  {
-   "id": "C03",
-   "fecha": "2026-12-08",
-   "contacto": "Administrativo RSI",
-   "empresa": "Cosemar",
-   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
-   "contrato": "Disposición final",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Iquique, en Relleno Sanitario Santa Inés, del día 07-12-2026 Saludos. [cid:image001.png@01DD8700.091F9F40]",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
    "id": "C04",
