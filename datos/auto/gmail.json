@@ -374,6 +374,17 @@
    "estado": "Revisar",
    "nota": "Hernan Junto con saludar, se informa que el móvil 940, se encuentra en taller por mantención mensual, por lo que le recorrido de este servicio será realizado por el camión tolva 979 Saludos cordiales [cid:image001.png@01",
    "hilo": "1a25a5e34b9cf573"
+  },
+  "1a25c5180bff8a74": {
+   "fecha": "2026-12-09",
+   "contacto": "Hernán Gómez (ITS)",
+   "empresa": "DMAO",
+   "tema": "operativo de rucos jeves 09-12-2026",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Estimada Jesús: Junto con saludar, adjunto listado y registro fotográfico de los sectores donde se ha identificado la presencia de rucos y acumulación de residuos en distintos puntos de la comuna. Al respecto, se solicit",
+   "hilo": "1a25c5180bff8a74"
   }
  },
  "manifolds": {
@@ -642,7 +653,8 @@
   "1a25a5e34b9cf573",
   "1a25a6635c50adca",
   "1a25a9c276ab2b8e",
-  "1a25b63c383dcb57"
+  "1a25b63c383dcb57",
+  "1a25c5180bff8a74"
  ],
- "leido": "2026-12-09T19:20:09.549Z"
+ "leido": "2026-12-09T19:41:50.723Z"
 }
