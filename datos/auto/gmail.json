@@ -363,6 +363,17 @@
    "estado": "Revisar",
    "nota": "Hernan Se envía programación del día de mañana martes 08 de diciembre 2026. Saludos cordiales [cid:image001.png@01DD864D.5DE7A990]",
    "hilo": "1a2514d3c9094687"
+  },
+  "1a25a5e34b9cf573": {
+   "fecha": "2026-12-09",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "SERVICIO DE AMPLIROLL DÍA 09-12-2026",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Hernan Junto con saludar, se informa que el móvil 940, se encuentra en taller por mantención mensual, por lo que le recorrido de este servicio será realizado por el camión tolva 979 Saludos cordiales [cid:image001.png@01",
+   "hilo": "1a25a5e34b9cf573"
   }
  },
  "manifolds": {
@@ -626,7 +637,9 @@
   "1a255f1f52fee044",
   "1a2571423f2997c5",
   "1a25754179a1c1d2",
-  "1a258cef6e94f9ed"
+  "1a258cef6e94f9ed",
+  "1a25a5505d26e08c",
+  "1a25a5e34b9cf573"
  ],
- "leido": "2026-12-09T10:21:05.909Z"
+ "leido": "2026-12-09T10:42:18.528Z"
 }
