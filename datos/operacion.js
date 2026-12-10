@@ -114,6 +114,8 @@ const CIERRES = {
   '1a13bf9c3c672a53': ['2026-10-14', 'Cerrado', 'Estado de pago de septiembre: el mes ya fue pagado.'],
   '1a241d633b9ca9fd': ['2026-12-07', 'Cerrado', 'Informe de noviembre recibido; Edgar acusó recibo el 07-12. La OC de noviembre está en espera presupuestaria hasta enero de 2027.'],
   '1a22de66e1af5f7c': ['2026-11-30', 'En curso', 'La ITS pidió iniciar el proceso de multa por la resolución sanitaria (manifold 28); Edgar respondió «se procederá». Borradores del informe, cálculo y oficio en Drive (REQ-07).'],
+  '1a2415008ae89c0c': ['2026-12-10', 'Cerrado', 'Encuesta de satisfacción del relleno Santa Inés respondida (confirmado por Edgar el 10-12-2026).'],
+  '1a13c43cc48e7b29': ['2026-12-10', 'Cerrado', 'Informe comparativo de sueldos base revisado por Edgar (confirmado el 10-12-2026).'],
   '1a2385f6d67acaed': ['2026-12-02', 'Cerrado', 'Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.']
 };
 // Temas que no son del contrato o son informes del propio sistema: no van a Correos.
