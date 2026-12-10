@@ -15,6 +15,7 @@ function w(nombre, rows, extra) { fs.writeFileSync(path.join(OUT, nombre), JSON.
 // ---------- Manifolds (recolección; los anteriores a jul-2024 son del contratista anterior y se excluyen) ----------
 const MF = [
   // Cierres verificados en Gmail el 10-12-2026
+  ['MF-2026-X738e', '2026-12-03', '4 (DF)', 'Disposición final · folio 4: requerimiento de peso de control en la romana del relleno Santa Inés', 'Requerimiento', null, null, 'Abierto', null, 'Medición realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12. Se mantiene abierto hasta el informe.', null, 'https://mail.google.com/mail/u/0/#all/1a23ce41f95b738e', null],
   ['MF-2026-25', '2026-11-24', '25', 'Providencia 12010 (Condominio Doña Olga): investigar el daño del contenedor de 660 L y reponerlo (BA 129 y 130)', 'Requerimiento', 5, 'hábiles', 'Cerrado', '2026-12-09', 'Cosemar repuso el contenedor el 04-12 (acta y fotos); la ITS dio por atendida la solicitud el 09-12.', null, 'https://mail.google.com/mail/u/0/#all/1a20e4a7bb56813a', null],
   ['MF-2026-X1e12', '2026-11-27', '?', 'Investigación del camión TCXV-47 (móvil 938): velocidad, residuos dispersos, puntos omitidos y seguridad de los peonetas', 'Requerimiento', 5, 'corridos', 'Cerrado', '2026-12-02', 'Informe técnico de Cosemar del 01-12; la ITS acogió las medidas correctivas y cerró la solicitud el 02-12.', null, 'https://mail.google.com/mail/u/0/#all/1a21d16679be1e12', null],
   ['MF-2026-Xcaed', '2026-12-02', '?', 'Constancia interna del inspector del relleno (folio 4 de disposición final)', 'Gestión interna', null, null, 'Cerrado', '2026-12-02', 'No es un manifold aparte: es el folio 4 de disposición final (requerimiento de peso de control). Edgar instruyó la fiscalización en la romana el 02-12.', null, 'https://mail.google.com/mail/u/0/#all/1a2385f6d67acaed', null],
@@ -114,6 +115,7 @@ const CIERRES = {
   '1a13bf9c3c672a53': ['2026-10-14', 'Cerrado', 'Estado de pago de septiembre: el mes ya fue pagado.'],
   '1a241d633b9ca9fd': ['2026-12-07', 'Cerrado', 'Informe de noviembre recibido; Edgar acusó recibo el 07-12. La OC de noviembre está en espera presupuestaria hasta enero de 2027.'],
   '1a22de66e1af5f7c': ['2026-11-30', 'En curso', 'La ITS pidió iniciar el proceso de multa por la resolución sanitaria (manifold 28); Edgar respondió «se procederá». Borradores del informe, cálculo y oficio en Drive (REQ-07).'],
+  '1a23ce41f95b738e': ['2026-12-10', 'En curso', 'Folio 4 de disposición final: medición de peso de control realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12.'],
   '1a2415008ae89c0c': ['2026-12-10', 'Cerrado', 'Encuesta de satisfacción del relleno Santa Inés respondida (confirmado por Edgar el 10-12-2026).'],
   '1a13c43cc48e7b29': ['2026-12-10', 'Cerrado', 'Informe comparativo de sueldos base revisado por Edgar (confirmado el 10-12-2026).'],
   '1a2385f6d67acaed': ['2026-12-02', 'Cerrado', 'Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.']
