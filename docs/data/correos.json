@@ -9,8 +9,8 @@
    "tema": "Solicitud de investigación y determinación de responsabilidades – Providencia N.º 12010 – Condominio Doña Olga",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Jesús: Junto con saludar, se acusa recibo del acta de entrega del contenedor y del respaldo fotográfico correspondiente al día 04-12-2026. En atención a los antecedentes informados, se da por atendida y cerrada la solici",
+   "estado": "Cerrado",
+   "nota": "Providencia 12010 (Condominio Doña Olga, manifold pág. 25): Cosemar repuso el contenedor el 04-12 con acta y fotos; la ITS la dio por atendida el 09-12.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a20e4a7bb56813a"
   },
   {
@@ -32,8 +32,8 @@
    "empresa": "Cosemar",
    "tema": "SERVICIO DE AMPLIROLL DÍA 09-12-2026",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Hernan Junto con saludar, se informa que el móvil 940, se encuentra en taller por mantención mensual, por lo que le recorrido de este servicio será realizado por el camión tolva 979 Saludos cordiales [cid:image001.png@01",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a25a5e34b9cf573"
   },
@@ -44,8 +44,8 @@
    "empresa": "DMAO",
    "tema": "operativo de rucos jeves 09-12-2026",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Estimada Jesús: Junto con saludar, adjunto listado y registro fotográfico de los sectores donde se ha identificado la presencia de rucos y acumulación de residuos en distintos puntos de la comuna. Al respecto, se solicit",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a25c5180bff8a74"
   },
@@ -57,8 +57,8 @@
    "tema": "INFORME POR LOS SERVICIOS MES DE NOVIEMBRE 2026",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Acuso recibo. *EDGAR ORTEGA RIQUELME* Profesional de la Dirección de Medio Ambiente, Aseo y Ornato. Encargado Medio Ambiente / Encargado de contratos Cosemar / Sanitizacion Ambiental Municipalidad de Alto Hospicio. Fono:",
+   "estado": "Cerrado",
+   "nota": "Informe de noviembre recibido; Edgar acusó recibo el 07-12. La OC de noviembre está en espera presupuestaria hasta enero de 2027.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a241d633b9ca9fd"
   },
   {
@@ -68,8 +68,8 @@
    "empresa": "DMAO",
    "tema": "Informes 6, 7, 8 y 9 Taller Huerto Urbano y Gestión de Residuos \"Grupo Alto Hospicio\"",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Acuso recibo. *EDGAR ORTEGA RIQUELME* Profesional de la Dirección de Medio Ambiente, Aseo y Ornato. Encargado Medio Ambiente / Encargado de contratos Cosemar / Sanitizacion Ambiental Municipalidad de Alto Hospicio. Fono:",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a242096e76fb396"
   },
@@ -80,8 +80,8 @@
    "empresa": "Cosemar",
    "tema": "PROGRAMA DE RECOLECCIÓN DE MARTES 08 DE DICIEMBRE",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Hernan Se envía programación del día de mañana martes 08 de diciembre 2026. Saludos cordiales [cid:image001.png@01DD864D.5DE7A990]",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2514d3c9094687"
   },
@@ -100,41 +100,17 @@
   {
    "id": "C09",
    "fecha": "2026-12-04",
-   "contacto": "edgar ortega riquelme",
-   "empresa": "DMAO",
-   "tema": "Antecedentes para revisar mi no renovación de contrata — Decreto N.º 7.155/26",
-   "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Hola, Rodrigo: Te envío los antecedentes para que los tengas a la vista. Desde el lunes te confirmo si seguimos adelante o no; mientras tanto, te los hago llegar para que los tengas en antecedentes. Hoy presenté el recur",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a2394f05935bec9"
-  },
-  {
-   "id": "C10",
-   "fecha": "2026-12-04",
    "contacto": "Jorge Seguel Bachler",
    "empresa": "DMAO",
    "tema": "Informes de actividades 11, 12 y 13 Colegio Reina del Desierto",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Estimado Edgar, junto con saludar adjunto: Informe Actividad 11: Elaboración de Macetas Reutilizando Envases Plásticos para Trasplante de Cilantro y Ensayo de Construcción Mini-Batea Hidropónica “Colegio Reina del Desier",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a241e01c13f7b7d"
   },
   {
-   "id": "C11",
-   "fecha": "2026-12-04",
-   "contacto": "edgar ortega riquelme",
-   "empresa": "DMAO",
-   "tema": "Informe agente Cosemar · 04-12-2026 · medición del 09-12 y Providencia 12010",
-   "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Edgar: URGENTE (antes del miércoles 09-12) 1. Medición con peso control, miércoles 09-12 09:00 (Folio N° 04, instrucción de la ITS del 02-12, P.P. 104/2024). Rodrigo Barril (Cosemar) pidió confirmar la hora el 03-12 y la",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a242bb8b1386231"
-  },
-  {
-   "id": "C12",
+   "id": "C10",
    "fecha": "2026-12-03",
    "contacto": "sramirez@maho.cl",
    "empresa": "DMAO",
@@ -146,55 +122,55 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23ce41f95b738e"
   },
   {
-   "id": "C13",
+   "id": "C11",
    "fecha": "2026-12-03",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
    "tema": "PROGRAMA DE RECOLECCIÓN POR FIESTA DE FIN DE AÑO",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Hernan Se envía programa de recolección para Navidad y Año Nuevo 2027. Saludos [cid:ce6323cf-5c77-4417-a1af-709107e497b8]",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23d39ccd1cd89e"
   },
   {
-   "id": "C14",
+   "id": "C12",
    "fecha": "2026-12-02",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
    "tema": "Solicitud de investigación – Camión compactador PPU TCXV-47",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Jesús: Junto con saludar, y tras revisar el informe técnico de fecha 01 de diciembre de 2026, esta ITS acoge las medidas correctivas y preventivas implementadas por la empresa, dando por cerrada la observación asociada a",
+   "estado": "Cerrado",
+   "nota": "TCXV-47 (móvil 938): Cosemar entregó informe técnico el 01-12; la ITS acogió las medidas correctivas y cerró la solicitud el 02-12.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a21d16679be1e12"
   },
   {
-   "id": "C15",
+   "id": "C13",
    "fecha": "2026-12-02",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
    "tema": "Detalle de Ingresos I. M. de Alto Hospicio, NOVIEMBRE 2026 Relleno Sanitario Santa Ines",
    "contrato": "Disposición final",
-   "urgencia": "Media",
-   "estado": "En curso",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Rodrigo revisado conforme el excel, respecto de la OC es preciso comunicar, que Gerenica EBI debe comunicarse con Alcalde para resolver falta presupuestaria para finiquitar pagos adeudados. sldos *EDGAR ORTEGA RIQUELME* ",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23209e1beae862"
   },
   {
-   "id": "C16",
+   "id": "C14",
    "fecha": "2026-12-02",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
    "tema": "Constancia en Libro Manifold y solicitud de instrucciones",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Yoshimi, Te solicito realizar, a partir del próximo turno, una fiscalización en la romana del relleno sanitario Santa Inés, conforme a los artículos 20 y 21 de las Bases Técnicas del contrato de disposición final. Verifi",
+   "estado": "Cerrado",
+   "nota": "Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2385f6d67acaed"
   },
   {
-   "id": "C17",
+   "id": "C15",
    "fecha": "2026-12-01",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -206,31 +182,31 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1a249c786ce155"
   },
   {
-   "id": "C18",
+   "id": "C16",
    "fecha": "2026-11-30",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
    "tema": "REVISIÓN TECNICA M-940",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "Hernan Se envía la revisión técnica del M-940. Saludos [cid:image001.png@01DD80A8.932F3AF0]",
+   "estado": "Cerrado",
+   "nota": "Revisión técnica del M-940 registrada en Flota (vigente al 28-05-2027).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22c50a35316c9a"
   },
   {
-   "id": "C19",
+   "id": "C17",
    "fecha": "2026-11-30",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
    "tema": "Revisión Técnica M-940",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "Estimado Hernan: Muy buenos días, junto con saludar le envío actualización de Revisión Técnica M-940 Para su registro Mis saludos, [cid:35e77ada-7b9c-4ac1-bd2c-b3cade28b55e]",
+   "estado": "Cerrado",
+   "nota": "Revisión técnica del M-940 registrada en Flota (vigente al 28-05-2027).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22c752ffac5cbf"
   },
   {
-   "id": "C20",
+   "id": "C18",
    "fecha": "2026-11-30",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -242,7 +218,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22cfdc4fb64370"
   },
   {
-   "id": "C21",
+   "id": "C19",
    "fecha": "2026-11-30",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -250,71 +226,71 @@
    "contrato": "Recolección",
    "urgencia": "Alta",
    "estado": "En curso",
-   "nota": "Se procederá conforme indica, sldos *EDGAR ORTEGA RIQUELME* Profesional de la Dirección de Medio Ambiente, Aseo y Ornato. Encargado Medio Ambiente / Encargado de contratos Cosemar / Sanitizacion Ambiental Municipalidad d",
+   "nota": "La ITS pidió iniciar el proceso de multa por la resolución sanitaria (manifold 28); Edgar respondió «se procederá». Borradores del informe, cálculo y oficio en Drive (REQ-07).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a22de66e1af5f7c"
   },
   {
-   "id": "C22",
+   "id": "C20",
    "fecha": "2026-11-27",
-   "contacto": "edgar ortega riquelme",
-   "empresa": "DMAO",
+   "contacto": "Jesús Chinchayán",
+   "empresa": "Cosemar",
    "tema": "Pide respuesta al informe de variación de combustible (16-09)",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Nuevo mensaje: Estimado Jesús: Acuso recibo de tu correo del 13 de octubre y de la carta adjunta sobre la variación de precios de combustible. Saludos cordiales, Edgar Ortega Riquelme",
+   "urgencia": "Baja",
+   "estado": "Cerrado",
+   "nota": "Cerrado el 27-11-2026: se acepta el alza, pero no hay disponibilidad presupuestaria para pagarla hasta enero de 2027.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1357856a344bcb"
   },
   {
-   "id": "C23",
+   "id": "C21",
    "fecha": "2026-11-27",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
    "tema": "CONSTANCIA OPERACIONAL POR RETIRO DE ESCOMBROS Y VOLUMINOSOS",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "*Estimados:* Complementando lo señalado por la ITS, cabe precisar que los servicios de retiro de escombros y residuos voluminosos se encuentran expresamente contemplados en los ítems N°2 y N°3 de la Propuesta Pública N°0",
+   "estado": "Cerrado",
+   "nota": "Respondido por la ITS y por Edgar el 27-11: el retiro de escombros y voluminosos está en los ítems 2 y 3 del contrato (BT 5 y 6).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2191c0de08a2d3"
   },
   {
-   "id": "C24",
+   "id": "C22",
    "fecha": "2026-11-26",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
    "tema": "Solicitud de O.C. Ingresos de Octubre 2026",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "En curso",
-   "nota": "Estimado Rodrigo: Junto con saludar, te informo que actualmente no contamos con disponibilidad presupuestaria para emitir la orden de compra correspondiente al servicio de disposición final de residuos de octubre de 2026",
+   "estado": "Cerrado",
+   "nota": "Respondido el 26-11: sin disponibilidad presupuestaria para la OC de octubre de disposición final (espera hasta enero de 2027).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a21368042d42f0c"
   },
   {
-   "id": "C25",
+   "id": "C23",
    "fecha": "2026-11-26",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
    "tema": "operativo de rucos jeves 26-11-2026",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Hernan Robert envió la información en el grupo MAHO, a primera hora. Detalle 1.- Av. America con Continental 2.- Av. C con Ricardo Lagos 3.- Costanera, ladera del cerro haca la bajas del a Ruta A-16 Saludos",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2139ceb630ac08"
   },
   {
-   "id": "C26",
+   "id": "C24",
    "fecha": "2026-11-26",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
    "tema": "SERVICIO DE AMPLIROLL DÍA VIERNES",
    "contrato": "Recolección",
-   "urgencia": "Media",
-   "estado": "Revisar",
+   "urgencia": "Baja",
+   "estado": "Informativo",
    "nota": "Hernan Junto con saludar, se informa que el día de mañana 27-11-2026 el móvil 940, tiene que ingresar a Revisión Técnica, por l que le recorrido de este servicio será realizado por un camión tolva. Saludos cordiales [cid",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2182f9df39f044"
   },
   {
-   "id": "C27",
+   "id": "C25",
    "fecha": "2026-11-24",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
@@ -326,7 +302,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a20941754a80338"
   },
   {
-   "id": "C28",
+   "id": "C26",
    "fecha": "2026-11-19",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
@@ -338,7 +314,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1e9e4c9e56016c"
   },
   {
-   "id": "C29",
+   "id": "C27",
    "fecha": "2026-11-19",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
@@ -350,7 +326,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1f3dfaa55b7bdd"
   },
   {
-   "id": "C30",
+   "id": "C28",
    "fecha": "2026-11-18",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -362,7 +338,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1f08efadff48ad"
   },
   {
-   "id": "C31",
+   "id": "C29",
    "fecha": "2026-11-18",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
@@ -374,7 +350,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1ef624cc6eece9"
   },
   {
-   "id": "C32",
+   "id": "C30",
    "fecha": "2026-11-18",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -386,7 +362,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/19e8e06e3b03ec21"
   },
   {
-   "id": "C33",
+   "id": "C31",
    "fecha": "2026-11-18",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -398,7 +374,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/19fa9a13f0792f57"
   },
   {
-   "id": "C34",
+   "id": "C32",
    "fecha": "2026-11-18",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -410,31 +386,31 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1d01a0ff40f93c"
   },
   {
-   "id": "C35",
+   "id": "C33",
    "fecha": "2026-11-16",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
    "tema": "Revisión técnica del M-921 actualizada",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Actualizar",
-   "nota": "La revisión vencía el 16-11: cargar la nueva fecha en la planilla de vencimientos.",
+   "estado": "Cerrado",
+   "nota": "Revisión técnica del M-921 registrada en Flota (vigente al 14-05-2027).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1e44a6ba4759da"
   },
   {
-   "id": "C36",
+   "id": "C34",
    "fecha": "2026-11-16",
    "contacto": "Grupo EBI (A. Concha)",
    "empresa": "Cosemar",
    "tema": "Reunión por la API del GPS de la flota",
    "contrato": "Recolección",
    "urgencia": "Baja",
-   "estado": "En curso",
-   "nota": "Coordinación técnica de la integración GPS.",
+   "estado": "Cerrado",
+   "nota": "Reunión por la API del GPS realizada el 23-11. Sigue abierta la consulta del 30-11 sobre la autorización de acceso a los datos.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1e489965953f02"
   },
   {
-   "id": "C37",
+   "id": "C35",
    "fecha": "2026-11-13",
    "contacto": "Rodrigo Barril",
    "empresa": "Cosemar",
@@ -446,19 +422,19 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1d56b3b111e8f6"
   },
   {
-   "id": "C38",
+   "id": "C36",
    "fecha": "2026-11-12",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
    "tema": "Respuesta a la visita técnica de instalaciones (septiembre)",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "Cosemar envió su informe de respuesta a las observaciones del 06-11.",
+   "estado": "Cerrado",
+   "nota": "Observaciones de la visita del 30-09: proceso PS07 cerrado sin multa el 19-11 (descargos acogidos).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a136e1f8e1a010f"
   },
   {
-   "id": "C39",
+   "id": "C37",
    "fecha": "2026-11-10",
    "contacto": "Hernán Gómez",
    "empresa": "ITS",
@@ -470,19 +446,19 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1b050d044449e3"
   },
   {
-   "id": "C40",
+   "id": "C38",
    "fecha": "2026-11-09",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
    "tema": "Estado de operatividad de los equipos al 09-11",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "Dos camiones en taller (939 y 973).",
+   "estado": "Cerrado",
+   "nota": "Cosemar envió el estado de operatividad de los equipos el mismo 09-11.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1c29df4f6d7d7c"
   },
   {
-   "id": "C41",
+   "id": "C39",
    "fecha": "2026-11-09",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -494,7 +470,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1c29bbb937e6e1"
   },
   {
-   "id": "C42",
+   "id": "C40",
    "fecha": "2026-11-09",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
@@ -506,7 +482,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1be39ecfdf7b2e"
   },
   {
-   "id": "C43",
+   "id": "C41",
    "fecha": "2026-11-05",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
@@ -518,7 +494,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a1a68fabd3ab51b"
   },
   {
-   "id": "C44",
+   "id": "C42",
    "fecha": "2026-11-03",
    "contacto": "Alejandra Marzán",
    "empresa": "Cosemar",
@@ -530,7 +506,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a179d5a50671f7b"
   },
   {
-   "id": "C45",
+   "id": "C43",
    "fecha": "2026-11-03",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
@@ -542,7 +518,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a19e3f916ae4a71"
   },
   {
-   "id": "C46",
+   "id": "C44",
    "fecha": "2026-10-27",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -554,31 +530,31 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a17dd64b7ab55da"
   },
   {
-   "id": "C47",
+   "id": "C45",
    "fecha": "2026-10-21",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
    "tema": "Firma del anexo de contrato (reajuste)",
    "contrato": "Recolección",
    "urgencia": "Alta",
-   "estado": "En Jurídico",
-   "nota": "Alejandra Marzán advirtió el 19-10 que el anexo no corresponde al reajuste desde julio de 2026. Edgar gestiona con Jurídico.",
+   "estado": "Cerrado",
+   "nota": "Cosemar firmó el anexo el 21-10 y Edgar acusó recibo. La tramitación del anexo se sigue en Vigencias (Jurídico/DAF).",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a15e57e48a39228"
   },
   {
-   "id": "C48",
+   "id": "C46",
    "fecha": "2026-10-20",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
    "tema": "Operativo de rucos 2026",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Responder",
-   "nota": "Cosemar espera que la DMAO indique los lugares.",
+   "estado": "Cerrado",
+   "nota": "Operativo de rucos coordinado: se realiza los jueves y Cosemar informa cada operativo.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a146236dd9fba62"
   },
   {
-   "id": "C49",
+   "id": "C47",
    "fecha": "2026-10-20",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
@@ -590,7 +566,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a15a622ffe26575"
   },
   {
-   "id": "C50",
+   "id": "C48",
    "fecha": "2026-10-16",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
@@ -602,19 +578,19 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a13c43cc48e7b29"
   },
   {
-   "id": "C51",
+   "id": "C49",
    "fecha": "2026-10-14",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
    "tema": "Informe de estado de pago de septiembre",
    "contrato": "Recolección",
    "urgencia": "Media",
-   "estado": "Revisar",
-   "nota": "La carta interior dice «agosto de 2026»: pedir que corrijan el mes.",
+   "estado": "Cerrado",
+   "nota": "Estado de pago de septiembre: el mes ya fue pagado.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a13bf9c3c672a53"
   },
   {
-   "id": "C52",
+   "id": "C50",
    "fecha": "2026-10-02",
    "contacto": "René Gutiérrez",
    "empresa": "Cosemar",
@@ -626,7 +602,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/19f48866369d9d37"
   },
   {
-   "id": "C53",
+   "id": "C51",
    "fecha": "2026-09-23",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -638,7 +614,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a0a60e645265c08"
   },
   {
-   "id": "C54",
+   "id": "C52",
    "fecha": "2026-09-22",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
@@ -650,7 +626,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a0a50d04ec7e152"
   },
   {
-   "id": "C55",
+   "id": "C53",
    "fecha": "2026-09-02",
    "contacto": "Edgar Ortega",
    "empresa": "DMAO",
@@ -662,7 +638,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a0624dac31e0201"
   },
   {
-   "id": "C56",
+   "id": "C54",
    "fecha": "2026-08-21",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",
@@ -674,7 +650,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a017222df8ab0c7"
   },
   {
-   "id": "C57",
+   "id": "C55",
    "fecha": "2026-08-13",
    "contacto": "Jesús Chinchayán",
    "empresa": "Cosemar",

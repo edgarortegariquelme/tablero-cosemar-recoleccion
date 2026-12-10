@@ -48,7 +48,7 @@ function doGet(e) {
           if (a.getSize() < 8e6 && /pdf|jpe?g|png/i.test(a.getName() + ' ' + a.getContentType())) adj.push({ nombre: a.getName(), tipo: a.getContentType(), b64: Utilities.base64Encode(a.getBytes()) });
         });
       }
-      out.push({ id: m.getId(), hilo: t.getId(), fecha: m.getDate().toISOString(), de: { nombre: mm ? mm[1].trim() : '', correo: (mm ? mm[2] : de).trim().toLowerCase() },
+      out.push({ id: m.getId(), hilo: t.getId(), fecha: m.getDate().toISOString(), de: { nombre: mm ? mm[1].trim() : '', correo: (mm ? mm[2] : de).trim().toLowerCase() }, para: ((m.getTo() || '') + ',' + (m.getCc() || '')).toLowerCase(),
         asunto: asunto, texto: (m.getPlainBody() || '').slice(0, 6000), adjuntos: adj });
     });
   });

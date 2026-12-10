@@ -85,5 +85,27 @@ caso('un correo de Cosemar con asunto parecido sí se registra', () => { assert.
   fin();
 })();
 function fin() {
+// Cierres reales que el lector no tomaba (revisión del 10-12-2026)
+const st6 = { correos: {}, manifolds: { '2026-25': { id: 'MF-2026-25', pagina: '25', motivo: 'Providencia 12010', estado: 'Abierto', respaldo: 'https://mail.google.com/mail/u/0/#all/' + h5 } }, rt: {}, vistos: [] };
+clasificar({ id: 'p3', hilo: h5, fecha: '2026-12-09T11:41:49Z', de: ITS, para: 'jchinchayan@grupoebi.cl', asunto: 'Re: Solicitud de investigación – Providencia N.º 12010', adjuntos: [],
+  texto: 'Jesús: Junto con saludar, se acusa recibo del acta de entrega del contenedor y del respaldo fotográfico correspondiente al día 04-12-2026. En atención a los antecedentes informados, se da por atendida la solicitud.' }, st6, []);
+caso('«se da por atendida» cierra el manifold 25', () => { assert.strictEqual(st6.manifolds['2026-25'].estado, 'Cerrado'); assert.strictEqual(st6.manifolds['2026-25'].cierre, '2026-12-09'); });
+const st7 = { correos: {}, manifolds: { 'x': { id: 'MF-2026-X1e12', pagina: '?', motivo: 'TCXV-47', estado: 'Abierto', respaldo: 'https://mail.google.com/mail/u/0/#all/' + h4 } }, rt: {}, vistos: [] };
+clasificar({ id: 't3', hilo: h4, fecha: '2026-12-02T13:47:29Z', de: ITS, para: 'jchinchayan@grupoebi.cl', asunto: 'Re: Solicitud de investigación – Camión compactador PPU TCXV-47', adjuntos: [],
+  texto: 'Jesús: Junto con saludar, y tras revisar el informe técnico de fecha 01 de diciembre de 2026, esta ITS acoge las medidas correctivas y preventivas implementadas por la empresa, dando por cerrada la solicitud.' }, st7, []);
+caso('«acoge las medidas… dando por cerrada» cierra el TCXV-47', () => { assert.strictEqual(st7.manifolds['x'].estado, 'Cerrado'); });
+caso('«queda por cerrar» no cierra', () => { const st = { correos: {}, manifolds: { y: { id: 'Y', pagina: '?', motivo: 'y', estado: 'Abierto', respaldo: 'https://mail.google.com/mail/u/0/#all/hy' } }, rt: {}, vistos: [] };
+  clasificar({ id: 'y1', hilo: 'hy', fecha: '2026-12-05T10:00:00Z', de: ITS, para: 'jchinchayan@grupoebi.cl', asunto: 'Re: y', adjuntos: [], texto: 'La observación queda por cerrar hasta recibir los respaldos.' }, st, []);
+  assert.strictEqual(st.manifolds.y.estado, 'Abierto'); });
+// Correo interno del municipio que menciona el manifold: no crea un manifold
+const st8 = { correos: {}, manifolds: {}, rt: {}, vistos: [] };
+clasificar({ id: 'i1', hilo: 'hint', fecha: '2026-11-30T19:19:55Z', de: ITS, para: 'eortega@maho.cl,gmellado@maho.cl', asunto: 'Solicitud de inicio de procedimiento de multa – Cosemar SpA', adjuntos: [],
+  texto: 'Estimado Edgar: adjunto informe técnico de respaldo para solicitar el inicio del procedimiento de multa. Queda respaldo en manifold pag 28.' }, st8, []);
+caso('correo interno ITS → Edgar no crea manifold', () => { assert.deepStrictEqual(Object.keys(st8.manifolds), []); });
+// Informes del agente a Edgar no se registran como correos
+const st9 = { correos: {}, manifolds: {}, rt: {}, vistos: [] };
+clasificar({ id: 'a1', hilo: 'hag', fecha: '2026-12-04T10:00:00Z', de: { nombre: 'edgar ortega riquelme', correo: 'edgar.ortega.riquelme@gmail.com' }, asunto: 'Informe agente Cosemar · 04-12-2026 · medición', adjuntos: [], texto: 'Resumen del agente' }, st9, []);
+clasificar({ id: 'a2', hilo: 'hag2', fecha: '2026-12-07T10:00:00Z', de: { nombre: 'edgar ortega riquelme', correo: 'edgar.ortega.riquelme@gmail.com' }, asunto: 'Agente Cosemar · informe 07-12-2026', adjuntos: [], texto: 'Resumen del agente' }, st9, []);
+caso('los informes del agente no entran como correos', () => { assert.deepStrictEqual(Object.keys(st9.correos), []); });
 if (fallas) { console.log(fallas + ' falla(s)'); process.exit(1); } else console.log('todas las pruebas del lector de Gmail pasan');
 }

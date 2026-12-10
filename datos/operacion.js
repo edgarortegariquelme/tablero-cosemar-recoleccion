@@ -14,6 +14,11 @@ function w(nombre, rows, extra) { fs.writeFileSync(path.join(OUT, nombre), JSON.
 
 // ---------- Manifolds (recolección; los anteriores a jul-2024 son del contratista anterior y se excluyen) ----------
 const MF = [
+  // Cierres verificados en Gmail el 10-12-2026
+  ['MF-2026-25', '2026-11-24', '25', 'Providencia 12010 (Condominio Doña Olga): investigar el daño del contenedor de 660 L y reponerlo (BA 129 y 130)', 'Requerimiento', 5, 'hábiles', 'Cerrado', '2026-12-09', 'Cosemar repuso el contenedor el 04-12 (acta y fotos); la ITS dio por atendida la solicitud el 09-12.', null, 'https://mail.google.com/mail/u/0/#all/1a20e4a7bb56813a', null],
+  ['MF-2026-X1e12', '2026-11-27', '?', 'Investigación del camión TCXV-47 (móvil 938): velocidad, residuos dispersos, puntos omitidos y seguridad de los peonetas', 'Requerimiento', 5, 'corridos', 'Cerrado', '2026-12-02', 'Informe técnico de Cosemar del 01-12; la ITS acogió las medidas correctivas y cerró la solicitud el 02-12.', null, 'https://mail.google.com/mail/u/0/#all/1a21d16679be1e12', null],
+  ['MF-2026-Xcaed', '2026-12-02', '?', 'Constancia interna del inspector del relleno (folio 4 de disposición final)', 'Gestión interna', null, null, 'Cerrado', '2026-12-02', 'No es un manifold aparte: es el folio 4 de disposición final (requerimiento de peso de control). Edgar instruyó la fiscalización en la romana el 02-12.', null, 'https://mail.google.com/mail/u/0/#all/1a2385f6d67acaed', null],
+  ['MF-2026-X5f7c', '2026-11-30', '?', 'La ITS pide a Edgar iniciar el proceso de multa por la resolución sanitaria (manifold 28)', 'Gestión interna', null, null, 'Cerrado', '2026-11-30', 'No es un manifold aparte: es la solicitud interna de la ITS para el proceso del manifold 28 (REQ07), que sigue abierto.', null, 'https://mail.google.com/mail/u/0/#all/1a22de66e1af5f7c', null],
   ['MF-2026-28', '2026-06-05', '28', 'Pide informar el estado de la resolución sanitaria de las instalaciones de Cosemar', 'Requerimiento', 5, 'hábiles', 'Abierto', null, 'La ITS reiteró el 18-11. Cosemar respondió el 18-11 que inició el trámite (primero la patente comercial; documentos en revisión desde octubre) y que informará la próxima semana. Sigue sin resolución sanitaria. 27-11: borradores de informe técnico N° 7, cálculo de multa (BA 169 FA 7 y FA 3: 1.584 UTM) y oficio de inicio de proceso en Drive (REQ-07 PENDIENTE), para revisión y V°B° de Jurídico.', 'REQ07', D + '1O6-c-ris6npxcUe7fRiRz6F1OO7imFxb/view'],
   ['MF-2026-26', '2026-05-19', '26', 'Informa el D.A. 2.463/2026, que aplica multa de 60 UTM del proceso 5', 'Notificación de multa', 5, 'hábiles', 'Cerrado', '2026-06-17', 'Cosemar repuso el 26-05; el D.A. 3.649 mantuvo firme la multa y se descontó en el pago de junio.', 'PS05', D + '1yE3EMPlH3vVSxkEqJ9L0QHBdAp5gdO8O/view'],
   ['MF-2026-04b', '2026-04-14', '4', 'Equipo no registrado como apoyo, GPS sin verificar y sin rotulación (móvil 1473)', 'Inicio de proceso', 5, 'hábiles', 'Cerrado', '2026-11-18', 'Descargos acogidos: la ITS cerró las observaciones con fecha 17-04-2026 (manifold pág. 21, 18-11). Advierte que todo vehículo de apoyo o cambio de ruta debe autorizarse antes.', 'PS06', D + '1tohZD6GZ6Qrn8gNdRIqjZrik8ba9ioTH/view'],
@@ -87,7 +92,37 @@ const C = [
 const MISMO_TEMA = { '19ed5e2ffad0d00e': '1a1f08efadff48ad' };
 Object.values(AUTO.correos || {}).forEach(c => { if (MISMO_TEMA[c.hilo]) c = Object.assign({}, c, { hilo: MISMO_TEMA[c.hilo] }); const i = C.findIndex(r => r[8] === c.hilo);
   if (i < 0) C.push([c.fecha, c.contacto, c.empresa, c.tema, c.contrato, c.urgencia, c.estado, c.nota, c.hilo]);
-  else if (c.fecha > C[i][0]) C[i] = [c.fecha, c.contacto, c.empresa, C[i][3], C[i][4], c.urgencia === 'Baja' ? C[i][5] : c.urgencia, c.estado === 'Informativo' ? C[i][6] : c.estado, 'Nuevo mensaje: ' + c.nota, c.hilo]; });
+  else if (c.fecha > C[i][0]) {
+    // Un mensaje del propio municipio (p. ej. tu respuesta) no reabre un tema cerrado; uno de Cosemar sí.
+    if (C[i][6] === 'Cerrado' && c.empresa === 'DMAO' && c.estado !== 'Cerrado') { C[i][0] = c.fecha; return; }
+    C[i] = [c.fecha, c.contacto, c.empresa, C[i][3], C[i][4], c.urgencia === 'Baja' ? C[i][5] : c.urgencia, c.estado === 'Informativo' ? C[i][6] : c.estado, 'Nuevo mensaje: ' + c.nota, c.hilo]; } });
+// Cierres verificados en Gmail (revisión del 10-12-2026). Mandan salvo que Cosemar escriba después de la fecha indicada.
+const CIERRES = {
+  '1a20e4a7bb56813a': ['2026-12-09', 'Cerrado', 'Providencia 12010 (Condominio Doña Olga, manifold pág. 25): Cosemar repuso el contenedor el 04-12 con acta y fotos; la ITS la dio por atendida el 09-12.'],
+  '1a21d16679be1e12': ['2026-12-02', 'Cerrado', 'TCXV-47 (móvil 938): Cosemar entregó informe técnico el 01-12; la ITS acogió las medidas correctivas y cerró la solicitud el 02-12.'],
+  '1a1357856a344bcb': ['2026-11-27', 'Cerrado', 'Cerrado el 27-11-2026: se acepta el alza, pero no hay disponibilidad presupuestaria para pagarla hasta enero de 2027.'],
+  '1a2191c0de08a2d3': ['2026-11-27', 'Cerrado', 'Respondido por la ITS y por Edgar el 27-11: el retiro de escombros y voluminosos está en los ítems 2 y 3 del contrato (BT 5 y 6).'],
+  '1a21368042d42f0c': ['2026-11-26', 'Cerrado', 'Respondido el 26-11: sin disponibilidad presupuestaria para la OC de octubre de disposición final (espera hasta enero de 2027).'],
+  '1a1e489965953f02': ['2026-11-23', 'Cerrado', 'Reunión por la API del GPS realizada el 23-11. Sigue abierta la consulta del 30-11 sobre la autorización de acceso a los datos.'],
+  '1a136e1f8e1a010f': ['2026-11-19', 'Cerrado', 'Observaciones de la visita del 30-09: proceso PS07 cerrado sin multa el 19-11 (descargos acogidos).'],
+  '1a1c29df4f6d7d7c': ['2026-11-09', 'Cerrado', 'Cosemar envió el estado de operatividad de los equipos el mismo 09-11.'],
+  '1a1e44a6ba4759da': ['2026-11-16', 'Cerrado', 'Revisión técnica del M-921 registrada en Flota (vigente al 14-05-2027).'],
+  '1a22c50a35316c9a': ['2026-11-30', 'Cerrado', 'Revisión técnica del M-940 registrada en Flota (vigente al 28-05-2027).'],
+  '1a22c752ffac5cbf': ['2026-11-30', 'Cerrado', 'Revisión técnica del M-940 registrada en Flota (vigente al 28-05-2027).'],
+  '1a15e57e48a39228': ['2026-10-21', 'Cerrado', 'Cosemar firmó el anexo el 21-10 y Edgar acusó recibo. La tramitación del anexo se sigue en Vigencias (Jurídico/DAF).'],
+  '1a146236dd9fba62': ['2026-10-20', 'Cerrado', 'Operativo de rucos coordinado: se realiza los jueves y Cosemar informa cada operativo.'],
+  '1a13bf9c3c672a53': ['2026-10-14', 'Cerrado', 'Estado de pago de septiembre: el mes ya fue pagado.'],
+  '1a241d633b9ca9fd': ['2026-12-07', 'Cerrado', 'Informe de noviembre recibido; Edgar acusó recibo el 07-12. La OC de noviembre está en espera presupuestaria hasta enero de 2027.'],
+  '1a22de66e1af5f7c': ['2026-11-30', 'En curso', 'La ITS pidió iniciar el proceso de multa por la resolución sanitaria (manifold 28); Edgar respondió «se procederá». Borradores del informe, cálculo y oficio en Drive (REQ-07).'],
+  '1a2385f6d67acaed': ['2026-12-02', 'Cerrado', 'Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.']
+};
+// Temas que no son del contrato o son informes del propio sistema: no van a Correos.
+const EXCLUIR = new Set(['1a2394f05935bec9', '1a242bb8b1386231', '1a25008aa9af9724']);
+for (let i = C.length - 1; i >= 0; i--) { const r = C[i], k = CIERRES[r[8]];
+  if (EXCLUIR.has(r[8])) { C.splice(i, 1); continue; }
+  if (k && !(r[2] === 'Cosemar' && r[0] > k[0])) { C[i] = [r[0], r[1], r[2], r[3], r[4], r[5], k[1], k[2], r[8]]; } }
+// Reportes operativos (programas de recolección, ampliroll, operativos de rucos, talleres ambientales, detalle de ingresos del relleno): informativos.
+C.forEach(r => { if (['Revisar', 'En curso'].includes(r[6]) && /programa de recolecci|servicio de ampliroll|operativo de rucos|taller huerto|informes de actividades|detalle de ingresos/i.test(r[3])) { r[6] = 'Informativo'; r[5] = 'Baja'; } });
 C.sort((x, y) => (y[0] > x[0] ? 1 : y[0] < x[0] ? -1 : 0));
 w('correos.json', C.map((r, i) => ({ id: 'C' + String(i + 1).padStart(2, '0'), fecha: r[0], contacto: r[1], empresa: r[2], tema: r[3], contrato: r[4], urgencia: r[5], estado: r[6], nota: r[7], enlace: G + r[8] })),
   { contactos: ['Hernán Gómez (ITS)', 'Jesús Chinchayán (jefatura de proyecto Cosemar)', 'Edgar Ortega (encargado del contrato)', 'Teresa Donoso (administrativa Cosemar)', 'René Gutiérrez (Cosemar)', 'Alejandra Marzán (Cosemar)', 'Rodrigo Barril (relleno sanitario)'] });

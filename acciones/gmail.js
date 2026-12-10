@@ -8,10 +8,10 @@ const RAIZ = path.join(__dirname, '..'), ESTADO = process.env.GMAIL_ESTADO || pa
 // Qué correos son del contrato: Cosemar (grupo EBI), la ITS y asuntos con los ID de las licitaciones.
 const BUSQUEDA = '(from:grupoebi.cl OR to:grupoebi.cl OR cc:grupoebi.cl OR from:hgomez@maho.cl OR subject:cosemar OR "3447-86-LR23" OR "3447-187-LR24" OR subject:manifold)';
 // Informes de las tareas programadas de Claude a Edgar: «Agente Cosemar · 28-11 · …», «Mantenimiento tablero Cosemar · …».
-const INFORME_PROPIO = /^(agente|mantenimiento|resumen semanal)\b[^·]{0,40}\bcosemar\s*·/i;
+const INFORME_PROPIO = /^(?:re:\s*)?(?:informe\s+)?(agente|mantenimiento|resumen semanal)\b[^·]{0,40}\bcosemar\s*·/i;
 // Versión mínima del puente de Apps Script: las anteriores entregan los borradores de Gmail como si fueran correos enviados.
 const PUENTE_VERSION = 2;
-const RUTINA = /Ingresos I\.?\s*M\.? de Alto Hospicio y Ticket/i;            // tickets diarios del relleno: se registran sin aviso
+const RUTINA = /Ingresos I\.?\s*M\.? de Alto Hospicio y Ticket|programa de recolecci[oó]n|servicio de ampliroll|operativo de rucos/i;            // tickets diarios del relleno: se registran sin aviso
 const DF = /disposici[oó]n final|relleno|santa in[eé]s|3447-187|rbarril/i;
 const SANCION = /sancion|multa|incumplimiento|descargo|apelaci/i;
 const PIDE = /solicit|favor|requier|consult|pide|necesit|\?/i;
@@ -29,7 +29,7 @@ function paginaManifold(t) {
     || t.match(/manifol?d?\s*(?:n[°º]\s*)?(\d{1,3})\b(?![-/.]\d)/i) || t.match(/respaldo en p[áa]g(?:ina)?\.?\s*(\d{1,3})/i);
   return m ? m[1] : null;
 }
-const CIERRA = /se da(?:n)? por cerrad|cierre de (?:las )?observaciones|se acoge|son acogidos|dar(?:\s+por)? cerrad|cierre del proceso|estado\s*:\s*cerrad|v[°º.]?\s*b[°º.]?\s*(?:al|para el)\s+cierre|fecha de cierre|se cierra (?:la|el) (?:solicitud|requerimiento|manifold)/i;
+const CIERRA = /se da(?:n)? por cerrad|cierre de (?:las )?observaciones|se acoge|son acogidos|dar(?:\s+por)? cerrad|cierre del proceso|estado\s*:\s*cerrad|v[°º.]?\s*b[°º.]?\s*(?:al|para el)\s+cierre|fecha de cierre|se cierra (?:la|el) (?:solicitud|requerimiento|manifold)|\bdando por cerrad|\bda(?:n)? por (?:atendid|subsanad|cerrad)|(?:se|esta ITS) acoge(?:n)? (?:las )?(?:medidas|descargos|antecedentes)|queda(?:n)? cerrad/i;
 // Plazo que fija la ITS en su texto: «plazo máximo de 5 días», «no superior a 5 días hábiles». Sin «hábiles» son corridos (BA 7).
 const plazoEn = t => { const x = (t || '').match(/plazo[^.]{0,40}?(\d{1,3})\s*d[ií]as(\s+h[aá]biles)?/i); return x ? { dias: +x[1], unidad: x[2] ? 'hábiles' : 'corridos' } : null; };
 // Constancia en el libro manifold sin número de página («Se deja constancia … en el libro Manifold»).
@@ -107,7 +107,9 @@ function clasificar(m, st, novedades) {
   // Un manifold ya registrado en este mismo hilo (la ITS suele cerrar respondiendo en el hilo de la solicitud).
   const kHilo = Object.keys(st.manifolds).find(x => (st.manifolds[x].respaldo || '').endsWith('/' + m.hilo));
   const esITS = /hgomez@maho\.cl/i.test(m.de.correo);
-  if (pagina || /manifold/i.test(textoMf) || kHilo || (esITS && CONSTANCIA_MF.test(cuerpo))) {
+  // Correo interno del municipio (los destinatarios no incluyen a Cosemar): no es una anotación comunicada a la empresa.
+  const interno = emp === 'DMAO' && typeof m.para === 'string' && m.para !== '' && !/grupoebi\.cl|cosemar\.cl/i.test(m.para);
+  if (kHilo || (!interno && (pagina || /manifold/i.test(textoMf) || (esITS && CONSTANCIA_MF.test(cuerpo))))) {
     const k = pagina ? hoy.slice(0, 4) + '-' + pagina : kHilo || hoy.slice(0, 4) + '-' + m.hilo;
     const mf = st.manifolds[k] || (kHilo && st.manifolds[kHilo]);
     if (mf && mf.estado !== 'Cerrado' && emp === 'DMAO' && CIERRA.test(cuerpo)) {
@@ -147,7 +149,7 @@ async function mensajesIMAP(desde) {
       const uids = await c.search({ gmraw: 'after:' + desde.replace(/-/g, '/') + ' ' + BUSQUEDA }, { uid: true });
       if (Array.isArray(uids) && uids.length) for await (const msg of c.fetch(uids, { uid: true, envelope: true, threadId: true, size: true, source: true }, { uid: true })) {
         const p = msg.size < 25e6 ? await simpleParser(msg.source) : { text: '', attachments: [] }, de = (msg.envelope.from || [{}])[0];
-        out.push({ id: p.messageId || String(msg.uid), hilo: BigInt(msg.threadId).toString(16), fecha: msg.envelope.date, de: { nombre: de.name || '', correo: (de.address || '').toLowerCase() }, asunto: msg.envelope.subject, texto: p.text || '',
+        out.push({ id: p.messageId || String(msg.uid), hilo: BigInt(msg.threadId).toString(16), fecha: msg.envelope.date, de: { nombre: de.name || '', correo: (de.address || '').toLowerCase() }, para: [].concat(msg.envelope.to || [], msg.envelope.cc || []).map(x => x.address || '').join(','), asunto: msg.envelope.subject, texto: p.text || '',
           adjuntos: (p.attachments || []).map(a => ({ nombre: a.filename || '', tipo: a.contentType, contenido: a.content })) });
       }
     } finally { lock.release(); }
