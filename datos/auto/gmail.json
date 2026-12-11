@@ -396,6 +396,17 @@
    "estado": "Responder",
    "nota": "Edgar Junto con saludar, según lo conversado, solicito tu autorización para utilizar el móvil 1616, correspondiente a un equipo Ampliroll, como reemplazo temporal del móvil 940. Lo anterior, debido a que el móvil 940 se ",
    "hilo": "1a266ac68a7df9b5"
+  },
+  "1a266c747ea11556": {
+   "fecha": "2026-12-11",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Cosemar · decisión hoy: reemplazo del 940 por el móvil 1616",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Edgar, informe de la ejecución programada del 11-12-2026 (16:23 Chile). URGENTE HOY - Cosemar (Jesús Chinchayan) pidió el 11-12 a las 19:53 UTC autorización para usar el móvil 1616 (Ampliroll) como reemplazo temporal del",
+   "hilo": "1a266c747ea11556"
   }
  },
  "manifolds": {
@@ -671,7 +682,9 @@
   "1a264ca557fbd48c",
   "1a264f716886f99d",
   "1a265973d3685f74",
-  "1a266ac68a7df9b5"
+  "1a266ac68a7df9b5",
+  "1a266c061f3b0263",
+  "1a266c747ea11556"
  ],
- "leido": "2026-12-11T20:15:50.743Z"
+ "leido": "2026-12-11T20:37:24.276Z"
 }
