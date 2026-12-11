@@ -194,6 +194,45 @@
    "estado": "Anexo suspendido",
    "capa": "Trámite",
    "respaldo": "https://drive.google.com/file/d/1vMOv4FLFO-oOIyYnhbd7O_xYNAlzdCkn/view"
+  },
+  {
+   "id": "A16",
+   "fecha": "2026-05-26",
+   "tipo": "Decreto",
+   "acto": "D.A. 3.097/2026 · cambio de razón social",
+   "efecto": "Cambia la razón social de Cosemar S.A. a Cosemar SpA en el contrato. No modifica el precio.",
+   "neto": null,
+   "bruto": null,
+   "rigeDesde": null,
+   "estado": "Vigente (sin efecto en precio)",
+   "capa": "Decreto",
+   "respaldo": "https://drive.google.com/file/d/1JOQwO4UFPOzHjyRVKr7CYa2TlurkGqE0/view"
+  },
+  {
+   "id": "A17",
+   "fecha": "2026-05-29",
+   "tipo": "Memo DMAO",
+   "acto": "Memo 1124/2026 · solicita OC",
+   "efecto": "Pide OC por $154.340.525 bruto (neto $129.697.920) por la deuda IPC y aumento poblacional jul-2025 a mar-2026, según D.A. 2.459. Luego se tramitó con el memo 1300/2026 (A07).",
+   "neto": 129697920,
+   "bruto": 154340525,
+   "rigeDesde": null,
+   "estado": "Superada por memo 1300/2026",
+   "capa": "Trámite",
+   "respaldo": "https://drive.google.com/file/d/1x6i0d6sslRd2V9aGll8w_RXoI-el_BFF/view"
+  },
+  {
+   "id": "A18",
+   "fecha": "2026-07-13",
+   "tipo": "Decreto",
+   "acto": "D.A. 4.151/2026 · modifica D.A. 2.459",
+   "efecto": "Rectifica en el D.A. 2.459 la razón social «Cosemar S.A.» por «Cosemar SpA» (memo 1462/2026). Monto y condiciones sin cambios.",
+   "neto": null,
+   "bruto": null,
+   "rigeDesde": null,
+   "estado": "Vigente (sin efecto en precio)",
+   "capa": "Decreto",
+   "respaldo": "https://drive.google.com/file/d/1MJANi-LJdjmBsIIIXDRz_zrDEeDn-mL-/view"
   }
  ],
  "meta": [
