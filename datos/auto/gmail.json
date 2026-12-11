@@ -385,6 +385,17 @@
    "estado": "Informativo",
    "nota": "Hernan La programación para el día de hoy según lo acordado es la siguiente: - Retiro 1: Av. América con Continental - Retiro 2: Av. América con Santa María - Retiro 3: Parque oriente, ingreso a tomas - Retiro 4: Ruta A-",
    "hilo": "1a25c5180bff8a74"
+  },
+  "1a266ac68a7df9b5": {
+   "fecha": "2026-12-11",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "SOLICITUD DE AUTORIZACIÓN - SERVICIO DE AMPLIROL",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Responder",
+   "nota": "Edgar Junto con saludar, según lo conversado, solicito tu autorización para utilizar el móvil 1616, correspondiente a un equipo Ampliroll, como reemplazo temporal del móvil 940. Lo anterior, debido a que el móvil 940 se ",
+   "hilo": "1a266ac68a7df9b5"
   }
  },
  "manifolds": {
@@ -659,7 +670,8 @@
   "1a26135ed7846235",
   "1a264ca557fbd48c",
   "1a264f716886f99d",
-  "1a265973d3685f74"
+  "1a265973d3685f74",
+  "1a266ac68a7df9b5"
  ],
- "leido": "2026-12-11T19:54:36.945Z"
+ "leido": "2026-12-11T20:15:50.743Z"
 }
