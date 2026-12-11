@@ -45,14 +45,15 @@ const P = [
   ['2026-07', 4373.10, 79907251, 'Remitido a pago', '3447-2256-SE26', '52729', 'Memo 1614/2026', 'Memo 1767/2026', '2026-08-26', '1ZIUH2xC9Hkog3TwMYmi_3dpETbpjISKj', 'El archivo «1767.2026 … FACTURA 52719 JULIO» contiene otro memo (prevención de riesgos); la planilla y la matriz citan la factura 52729. La matriz dice $79.907.252.'],
   ['2026-08', 5214.00, 95272554, 'Remitido a pago', '3447-2555-SE26', '53624', 'Memo 1812/2026', 'Memo 1982/2026', '2026-09-30', '1LwoH-A7V8X7PcMKq1xHL44QAoDYc3EPw', 'El memo dice «el servicio para el mes de junio»: error de redacción, la tabla es de agosto.'],
   ['2026-09', 5047.20, 92224710, 'Remitido a pago', '3447-2865-SE26', '54243', 'Memo 2006/2026', 'Memo 2118/2026', '2026-10-21', '1_-VtKy7wzamAElHQ7phi8R1T6bVP3_gm', ''],
-  ['2026-10', 4770.04, 87160317, 'OC solicitada', null, null, 'Memo 2214/2026', null, null, '1LAdb5LTmxfs3Nm-wmvVjBEiPgM0HgNcB', 'OC pedida el 05-11-2026; sin factura ni memo de pago aún.']
+  ['2026-10', 4770.04, 87160317, 'OC solicitada', null, null, 'Memo 2214/2026', null, null, '1LAdb5LTmxfs3Nm-wmvVjBEiPgM0HgNcB', 'OC pedida el 05-11-2026; sin factura ni memo de pago aún.'],
+  ['2026-11', 4838.67, null, 'Por verificar: sin OC ni memo', null, null, null, null, null, '1sGEGeuQVKBhho9z3tDg61hZIjLJ9F0an', 'Detalle de ingresos de noviembre 2026 leído el 08-12-2026: 811 tickets, 4.838,67 t, sin duplicados. No se halló memo de OC, factura ni monto tramitado en Drive: por verificar.']
 ];
 // Confirmación del encargado del contrato (18-11-2026): pagado todo 2025 y 2026 hasta septiembre.
 const PAGADO_HASTA = '2026-09', CONFIRMA = 'Pago confirmado por el encargado del contrato (18-11-2026).';
 const rows = P.map(([periodo, ton, tram, estado0, oc, factura, memoOC, memoPago, fechaMemoPago, did, nota0], i) => {
   const t = tarifa(periodo), neto = Math.round(ton * t.tarifaNeta), debido = Math.round(neto * 1.19);
   const pagado = periodo <= PAGADO_HASTA, estado = pagado ? 'Pagado' : estado0, nota = pagado ? [nota0, CONFIRMA].filter(Boolean).join(' ') : nota0;
-  return { periodo, anio: +periodo.slice(0, 4), mesServicio: i + 1, toneladas: ton, tarifaNeta: t.tarifaNeta, actoTarifa: t.acto, debidoNeto: neto, debido, tramitado: tram, diferencia: tram - debido,
+  return { periodo, anio: +periodo.slice(0, 4), mesServicio: i + 1, toneladas: ton, tarifaNeta: t.tarifaNeta, actoTarifa: t.acto, debidoNeto: neto, debido, tramitado: tram, diferencia: tram == null ? null : tram - debido,
     estado, pagado, oc, factura, memoOC, memoPago, fechaMemoPago, respaldo: u(did) || RESUMEN, nota: nota || null,
     // DAF confirmó el 27-11-2026 que los comprobantes de egreso de los meses pagados están conformes (sin fecha de egreso informada).
     comprobante: pagado ? 'Comprobante de egreso conforme (confirmado por DAF el 27-11-2026)' : null, fechaComprobante: null, comprobanteRespaldo: pagado ? (u(did) || RESUMEN) : null };
@@ -64,8 +65,9 @@ fs.writeFileSync(path.join(out, 'disposicion_final_alzas.json'), JSON.stringify(
 
 // Verificación y resumen
 const res = {};
-rows.forEach(r => { const y = res[r.anio] = res[r.anio] || { meses: 0, toneladas: 0, debido: 0, tramitado: 0, diferencia: 0, sinMemoPago: 0 }; y.meses++; y.toneladas += r.toneladas; y.debido += r.debido; y.tramitado += r.tramitado; y.diferencia += r.diferencia; if (!r.pagado) y.sinMemoPago += r.tramitado; });
+rows.forEach(r => { const y = res[r.anio] = res[r.anio] || { meses: 0, toneladas: 0, debido: 0, tramitado: 0, diferencia: 0, sinTramitar: 0 }; y.meses++; y.toneladas += r.toneladas; y.debido += r.debido; if (r.tramitado == null) y.sinTramitar++; else { y.tramitado += r.tramitado; y.diferencia += r.diferencia; } });
 Object.entries(res).forEach(([y, v]) => { v.toneladas = Math.round(v.toneladas * 100) / 100; v.promedioTon = Math.round(v.toneladas / v.meses * 100) / 100; console.log(y, JSON.stringify(v)); });
-rows.filter(r => Math.abs(r.diferencia) > 1000).forEach(r => console.log('DIFERENCIA >1000', r.periodo, r.diferencia));
-rows.filter(r => Math.abs(r.diferencia) > 0 && Math.abs(r.diferencia) <= 1000).forEach(r => console.log('redondeo', r.periodo, r.diferencia));
+rows.filter(r => r.diferencia != null && Math.abs(r.diferencia) > 1000).forEach(r => console.log('DIFERENCIA >1000', r.periodo, r.diferencia));
+rows.filter(r => r.diferencia != null && Math.abs(r.diferencia) > 0 && Math.abs(r.diferencia) <= 1000).forEach(r => console.log('redondeo', r.periodo, r.diferencia));
+rows.filter(r => r.tramitado == null).forEach(r => console.log('POR VERIFICAR (sin tramitado)', r.periodo, 'debido', r.debido));
 console.log('meses', rows.length, 'actos', alzas.length);

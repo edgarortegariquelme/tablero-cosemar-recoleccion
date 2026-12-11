@@ -50,7 +50,7 @@ for i, p in enumerate(pagos):
     wm.cell(row=r, column=5, value=f'=ROUND(C{r}*D{r},0)').number_format = CLP
     wm.cell(row=r, column=6, value=f'=ROUND(E{r}*1.19,0)').number_format = CLP
     x = wm.cell(row=r, column=7, value=p['tramitado']); x.font = AZUL; x.number_format = CLP
-    wm.cell(row=r, column=8, value=f'=G{r}-F{r}').number_format = CLP
+    wm.cell(row=r, column=8, value=f'=IF(G{r}="","",G{r}-F{r})').number_format = CLP
     for c, v in ((9, p['estado']), (10, p['oc']), (11, p['factura']), (12, p['memoOC']), (13, p['memoPago'])): wm.cell(row=r, column=c, value=v)
     if p['fechaMemoPago']:
         wm.cell(row=r, column=14, value=dt.date.fromisoformat(p['fechaMemoPago'])).number_format = 'dd-mm-yyyy'
@@ -66,7 +66,7 @@ for c, fmt in ((3, TON), (5, CLP), (6, CLP), (7, CLP), (8, CLP)):
 
 # Anual
 wa = wb.create_sheet('Anual', 0)
-cab(wa, 'Disposición final Cosemar · resumen por año', 'P.P. 104/2024, ID 3447-187-LR24. Montos brutos por mes de servicio. Corte: octubre de 2026.',
+cab(wa, 'Disposición final Cosemar · resumen por año', 'P.P. 104/2024, ID 3447-187-LR24. Montos brutos por mes de servicio. Corte: noviembre de 2026.',
     [('Año', 10), ('Meses', 8), ('Toneladas', 12), ('Promedio t/mes', 12), ('Debido bruto ($)', 18), ('Tramitado bruto ($)', 18), ('Diferencia ($)', 14), ('Pendiente de pago ($)', 18)])
 anios = sorted({p['anio'] for p in pagos}); M = f'Mensual!$B${F0}:$B${FL}'
 for i, y in enumerate(anios):
@@ -81,8 +81,8 @@ for c in range(2, 9):
     if c == 4: x = wa.cell(row=ra, column=4, value=f'=C{ra}/B{ra}'); x.number_format = TON; continue
     L = get_column_letter(c); x = wa.cell(row=ra, column=c, value=f'=SUM({L}5:{L}{ra-1})'); x.font = B; x.number_format = CLP if c > 4 else (TON if c == 3 else 'General')
 notas = ['Sin diferencias de precio: cada mes tramitado coincide con toneladas × tarifa vigente × 1,19 (diferencias de redondeo de $1).',
-         'Pagos: todo 2025 y enero a septiembre de 2026 pagados según confirmación del encargado del contrato (18-11-2026). Pendiente: octubre de 2026 (OC pedida el 05-11-2026).',
-         'El D.A. 2.737/2026 proyecta 2026 con un promedio 2025 de 4.657,85 t/mes; los documentos mensuales suman un promedio de 4.574,38 t/mes. Verificar la base usada.',
+         'Pagos: todo 2025 y enero a septiembre de 2026 pagados según confirmación del encargado del contrato (18-11-2026). Pendiente: octubre de 2026 (OC pedida el 05-11-2026). Noviembre de 2026: debido calculado, sin OC ni memo de pago en Drive (por verificar).',
+         'El D.A. 2.737/2026 proyecta con un promedio 2025 de 4.657,85 t/mes; los detalles mensuales de 2025 suman un promedio de 4.574,38 t/mes. Verificar la base usada.',
          'Oficio 2025 que pedía rebajar 35% la tarifa: no se halló anexo ni decreto; las OC y facturas 2025 están a $14.836 neto.',
          'Próximo reajuste: enero de 2027, por el IPC 2026 (art. 40 BT). Borrador de memo del 13-11-2026 con el porcentaje en blanco.']
 wa.cell(row=ra + 2, column=1, value='Lectura').font = B
