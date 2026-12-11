@@ -3,6 +3,18 @@
  "rows": [
   {
    "id": "C01",
+   "fecha": "2026-12-11",
+   "contacto": "Jesús Maria Chinchayan",
+   "empresa": "Cosemar",
+   "tema": "operativo de rucos jeves 09-12-2026",
+   "contrato": "Recolección",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Hernan La programación para el día de hoy según lo acordado es la siguiente: - Retiro 1: Av. América con Continental - Retiro 2: Av. América con Santa María - Retiro 3: Parque oriente, ingreso a tomas - Retiro 4: Ruta A-",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a25c5180bff8a74"
+  },
+  {
+   "id": "C02",
    "fecha": "2026-12-10",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -12,18 +24,6 @@
    "estado": "Informativo",
    "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 09-12-2026 Saludos. [cid:image001.png@01DD88BA.7D0B258",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
-  },
-  {
-   "id": "C02",
-   "fecha": "2026-12-10",
-   "contacto": "Hernán Gómez (ITS)",
-   "empresa": "DMAO",
-   "tema": "operativo de rucos jeves 09-12-2026",
-   "contrato": "Recolección",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "El 2026-12-09 16:39, hgomez@maho.cl escribió: > Estimada Jesús: > > Junto con saludar, adjunto listado y registro fotográfico de los > sectores donde se ha identificado la presencia de rucos y acumulación > de residuos e",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a25c5180bff8a74"
   },
   {
    "id": "C03",
