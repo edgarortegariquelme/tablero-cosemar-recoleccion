@@ -16,6 +16,18 @@
   {
    "id": "C02",
    "fecha": "2026-12-14",
+   "contacto": "Hernán Gómez (ITS)",
+   "empresa": "DMAO",
+   "tema": "PROGRAMA DE RECOLECCIÓN POR FIESTA DE FIN DE AÑO",
+   "contrato": "Recolección",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Jesús: Junto con saludar, y una vez revisado el programa de recolección presentado para las festividades de Navidad y Año Nuevo, se solicita complementar la planificación incorporando los refuerzos operacionales previos ",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23d39ccd1cd89e"
+  },
+  {
+   "id": "C03",
+   "fecha": "2026-12-14",
    "contacto": "Rodrigo Barril",
    "empresa": "Cosemar",
    "tema": "Encuesta de Satisfacción al Cliente, Relleno Sanitario Santa Ines",
@@ -26,7 +38,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2415008ae89c0c"
   },
   {
-   "id": "C03",
+   "id": "C04",
    "fecha": "2026-12-14",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
@@ -34,11 +46,11 @@
    "contrato": "Recolección",
    "urgencia": "Media",
    "estado": "En curso",
-   "nota": "Jesus. Necesito foto de la placa, la cual debe ir en la puerta o numero de vin que puede estar entre tablero y parabrisa. Atte. Envío foto de referencia. Hernan Gomez.",
+   "nota": "Gracias Jesus. No hay problema. Atte. Hernan Gomez its",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a266ac68a7df9b5"
   },
   {
-   "id": "C04",
+   "id": "C05",
    "fecha": "2026-12-14",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -50,7 +62,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a274151ec306536"
   },
   {
-   "id": "C05",
+   "id": "C06",
    "fecha": "2026-12-11",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -62,7 +74,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a25c5180bff8a74"
   },
   {
-   "id": "C06",
+   "id": "C07",
    "fecha": "2026-12-11",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -74,7 +86,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a266c747ea11556"
   },
   {
-   "id": "C07",
+   "id": "C08",
    "fecha": "2026-12-09",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
@@ -86,7 +98,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a20e4a7bb56813a"
   },
   {
-   "id": "C08",
+   "id": "C09",
    "fecha": "2026-12-09",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -98,7 +110,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a25a5e34b9cf573"
   },
   {
-   "id": "C09",
+   "id": "C10",
    "fecha": "2026-12-07",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -110,7 +122,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a241d633b9ca9fd"
   },
   {
-   "id": "C10",
+   "id": "C11",
    "fecha": "2026-12-07",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
@@ -122,7 +134,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a242096e76fb396"
   },
   {
-   "id": "C11",
+   "id": "C12",
    "fecha": "2026-12-07",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -134,7 +146,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2514d3c9094687"
   },
   {
-   "id": "C12",
+   "id": "C13",
    "fecha": "2026-12-04",
    "contacto": "Jorge Seguel Bachler",
    "empresa": "DMAO",
@@ -146,7 +158,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a241e01c13f7b7d"
   },
   {
-   "id": "C13",
+   "id": "C14",
    "fecha": "2026-12-03",
    "contacto": "sramirez@maho.cl",
    "empresa": "DMAO",
@@ -156,18 +168,6 @@
    "estado": "En curso",
    "nota": "Folio 4 de disposición final: medición de peso de control realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12.",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23ce41f95b738e"
-  },
-  {
-   "id": "C14",
-   "fecha": "2026-12-03",
-   "contacto": "Jesús Maria Chinchayan",
-   "empresa": "Cosemar",
-   "tema": "PROGRAMA DE RECOLECCIÓN POR FIESTA DE FIN DE AÑO",
-   "contrato": "Recolección",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "Hernan Se envía programa de recolección para Navidad y Año Nuevo 2027. Saludos [cid:ce6323cf-5c77-4417-a1af-709107e497b8]",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23d39ccd1cd89e"
   },
   {
    "id": "C15",
