@@ -4,6 +4,18 @@
   {
    "id": "C01",
    "fecha": "2026-12-14",
+   "contacto": "Administrativo RSI",
+   "empresa": "Cosemar",
+   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
+   "contrato": "Disposición final",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 10-12-2026 Saludos. [cid:image001.png@01DD8A3A.5548BEF",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
+  },
+  {
+   "id": "C02",
+   "fecha": "2026-12-14",
    "contacto": "edgar ortega riquelme",
    "empresa": "DMAO",
    "tema": "Cosemar · informe agente 14-12-2026 (solo lectura)",
@@ -12,18 +24,6 @@
    "estado": "En curso",
    "nota": "Informe del agente Cosemar · 14-12-2026, 07:23 hora de Chile (solo lectura) MANTENIMIENTO - No pude escribir en el repositorio: la sesión no tiene la herramienta add_repo y GitHub responde 403 (el token de gh es inválido",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a274151ec306536"
-  },
-  {
-   "id": "C02",
-   "fecha": "2026-12-11",
-   "contacto": "Administrativo RSI",
-   "empresa": "Cosemar",
-   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
-   "contrato": "Disposición final",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 10-12-2026 Saludos. [cid:image001.png@01DD8963.2339537",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
    "id": "C03",
