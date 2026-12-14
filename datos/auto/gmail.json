@@ -407,6 +407,17 @@
    "estado": "En curso",
    "nota": "Edgar, informe de la ejecución programada del 11-12-2026 (16:23 Chile). URGENTE HOY - Cosemar (Jesús Chinchayan) pidió el 11-12 a las 19:53 UTC autorización para usar el móvil 1616 (Ampliroll) como reemplazo temporal del",
    "hilo": "1a266c747ea11556"
+  },
+  "1a274151ec306536": {
+   "fecha": "2026-12-14",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Cosemar · informe agente 14-12-2026 (solo lectura)",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Informe del agente Cosemar · 14-12-2026, 07:23 hora de Chile (solo lectura) MANTENIMIENTO - No pude escribir en el repositorio: la sesión no tiene la herramienta add_repo y GitHub responde 403 (el token de gh es inválido",
+   "hilo": "1a274151ec306536"
   }
  },
  "manifolds": {
@@ -687,7 +698,8 @@
   "1a266c747ea11556",
   "1a2683561e70aad6",
   "1a26d58d70502566",
-  "1a2728f9c3b890f0"
+  "1a2728f9c3b890f0",
+  "1a274151ec306536"
  ],
- "leido": "2026-12-14T10:12:33.071Z"
+ "leido": "2026-12-14T10:33:11.396Z"
 }
