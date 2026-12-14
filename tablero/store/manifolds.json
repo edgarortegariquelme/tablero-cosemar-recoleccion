@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-X6168",
+   "fecha": "2026-12-14",
+   "pagina": "?",
+   "motivo": "Maniobra de viraje de camión recolector – Cosemar SpA",
+   "tipo": "Por clasificar",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Jesús: Junto con saludar, se adjunta informe técnico de fiscalización relacionado con una maniobra de viraje efectuada por un camión recolector de Cosemar SpA, ",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a275f28888b6168"
+  },
+  {
    "id": "MF-2026-Xf9b5",
    "fecha": "2026-12-14",
    "pagina": "?",

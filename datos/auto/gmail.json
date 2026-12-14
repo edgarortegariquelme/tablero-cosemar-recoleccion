@@ -429,6 +429,17 @@
    "estado": "Revisar",
    "nota": "Estimados: Muy buenas tardes, junto con saludar adjunto actualización de la Revisión Técnica M-938. Esta para sus registros Mis saludos, [cid:9ae31822-3663-4d3e-8ca4-922baa4325db]",
    "hilo": "1a2756b63450fe7e"
+  },
+  "1a275f28888b6168": {
+   "fecha": "2026-12-14",
+   "contacto": "Hernán Gómez (ITS)",
+   "empresa": "DMAO",
+   "tema": "Maniobra de viraje de camión recolector – Cosemar SpA",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Jesús: Junto con saludar, se adjunta informe técnico de fiscalización relacionado con una maniobra de viraje efectuada por un camión recolector de Cosemar SpA, situación que representa un riesgo para la seguridad vial, e",
+   "hilo": "1a275f28888b6168"
   }
  },
  "manifolds": {
@@ -542,6 +553,19 @@
    "cierre": null,
    "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Jesús Buenos días, se autoriza el uso del equipo. Favor enviar documentación y respaldo fotográfico del N° de chasis o vin del equipo. Mantener informado de los",
    "respaldo": "https://mail.google.com/mail/u/0/#all/1a266ac68a7df9b5"
+  },
+  "2026-1a275f28888b6168": {
+   "id": "MF-2026-X6168",
+   "fecha": "2026-12-14",
+   "pagina": "?",
+   "motivo": "Maniobra de viraje de camión recolector – Cosemar SpA",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "tipo": "Por clasificar",
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Jesús: Junto con saludar, se adjunta informe técnico de fiscalización relacionado con una maniobra de viraje efectuada por un camión recolector de Cosemar SpA, ",
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a275f28888b6168"
   }
  },
  "rt": {
@@ -747,7 +771,8 @@
   "1a27553ebaadab11",
   "1a27557866ac4973",
   "1a2756b63450fe7e",
-  "1a2757eca1235d78"
+  "1a2757eca1235d78",
+  "1a275f28888b6168"
  ],
- "leido": "2026-12-14T18:49:10.727Z"
+ "leido": "2026-12-14T19:10:10.909Z"
 }
