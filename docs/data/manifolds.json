@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-Xf9b5",
+   "fecha": "2026-12-14",
+   "pagina": "?",
+   "motivo": "SOLICITUD DE AUTORIZACIÓN - SERVICIO DE AMPLIROL",
+   "tipo": "Por clasificar",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Jesús Buenos días, se autoriza el uso del equipo. Favor enviar documentación y respaldo fotográfico del N° de chasis o vin del equipo. Mantener informado de los",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a266ac68a7df9b5"
+  },
+  {
    "id": "MF-2026-X738e",
    "fecha": "2026-12-03",
    "pagina": "4 (DF)",
