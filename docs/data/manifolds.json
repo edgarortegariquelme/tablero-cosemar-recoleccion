@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-X0732",
+   "fecha": "2026-12-14",
+   "pagina": "?",
+   "motivo": "Cosemar · Urgente: manifold por viraje, plazo lunes 21-12-2026",
+   "tipo": "Por clasificar",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (edgar ortega riquelme). Edgar, informe de la ejecución de las 20:23 UTC (14-12-2026). URGENTE HOY - La ITS notificó hoy (14-12, 19:05 UTC) el informe técnico de fiscalización por una m",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a2763a111840732"
+  },
+  {
    "id": "MF-2026-X6168",
    "fecha": "2026-12-14",
    "pagina": "?",

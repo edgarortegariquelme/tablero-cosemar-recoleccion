@@ -440,6 +440,17 @@
    "estado": "En curso",
    "nota": "Jesús: Junto con saludar, se adjunta informe técnico de fiscalización relacionado con una maniobra de viraje efectuada por un camión recolector de Cosemar SpA, situación que representa un riesgo para la seguridad vial, e",
    "hilo": "1a275f28888b6168"
+  },
+  "1a2763a111840732": {
+   "fecha": "2026-12-14",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Cosemar · Urgente: manifold por viraje, plazo lunes 21-12-2026",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Edgar, informe de la ejecución de las 20:23 UTC (14-12-2026). URGENTE HOY - La ITS notificó hoy (14-12, 19:05 UTC) el informe técnico de fiscalización por una maniobra de viraje de un camión recolector de Cosemar SpA, co",
+   "hilo": "1a2763a111840732"
   }
  },
  "manifolds": {
@@ -566,6 +577,19 @@
    "cierre": null,
    "nota": "Ingresado automáticamente desde Gmail (Hernán Gómez (ITS)). Jesús: Junto con saludar, se adjunta informe técnico de fiscalización relacionado con una maniobra de viraje efectuada por un camión recolector de Cosemar SpA, ",
    "respaldo": "https://mail.google.com/mail/u/0/#all/1a275f28888b6168"
+  },
+  "2026-1a2763a111840732": {
+   "id": "MF-2026-X0732",
+   "fecha": "2026-12-14",
+   "pagina": "?",
+   "motivo": "Cosemar · Urgente: manifold por viraje, plazo lunes 21-12-2026",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "tipo": "Por clasificar",
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (edgar ortega riquelme). Edgar, informe de la ejecución de las 20:23 UTC (14-12-2026). URGENTE HOY - La ITS notificó hoy (14-12, 19:05 UTC) el informe técnico de fiscalización por una m",
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a2763a111840732"
   }
  },
  "rt": {
@@ -774,7 +798,8 @@
   "1a2757eca1235d78",
   "1a275f28888b6168",
   "1a275f75bed88e14",
-  "1a27613f7a306fe1"
+  "1a27613f7a306fe1",
+  "1a2763a111840732"
  ],
- "leido": "2026-12-14T20:15:13.015Z"
+ "leido": "2026-12-14T20:39:23.435Z"
 }
