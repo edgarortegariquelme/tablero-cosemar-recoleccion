@@ -418,6 +418,17 @@
    "estado": "En curso",
    "nota": "Informe del agente Cosemar · 14-12-2026, 07:23 hora de Chile (solo lectura) MANTENIMIENTO - No pude escribir en el repositorio: la sesión no tiene la herramienta add_repo y GitHub responde 403 (el token de gh es inválido",
    "hilo": "1a274151ec306536"
+  },
+  "1a2756b63450fe7e": {
+   "fecha": "2026-12-14",
+   "contacto": "Teresa Donoso",
+   "empresa": "Cosemar",
+   "tema": "Revisión Técnica M-938",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Estimados: Muy buenas tardes, junto con saludar adjunto actualización de la Revisión Técnica M-938. Esta para sus registros Mis saludos, [cid:9ae31822-3663-4d3e-8ca4-922baa4325db]",
+   "hilo": "1a2756b63450fe7e"
   }
  },
  "manifolds": {
@@ -538,6 +549,12 @@
    "recibido": "2026-11-19",
    "vence": "2027-05-19",
    "hilo": "1a1f3dfaa55b7bdd",
+   "imagen": true
+  },
+  "938": {
+   "recibido": "2026-12-14",
+   "vence": "2027-06-12",
+   "hilo": "1a2756b63450fe7e",
    "imagen": true
   },
   "940": {
@@ -728,7 +745,8 @@
   "1a27545876777b4c",
   "1a2754b0d04686b9",
   "1a27553ebaadab11",
-  "1a27557866ac4973"
+  "1a27557866ac4973",
+  "1a2756b63450fe7e"
  ],
- "leido": "2026-12-14T16:37:19.007Z"
+ "leido": "2026-12-14T16:58:51.890Z"
 }
