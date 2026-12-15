@@ -1,7 +1,7 @@
 {
- "corrida": "2026-12-15T18:44:51.215Z",
+ "corrida": "2026-12-15T19:06:25.133Z",
  "gmail": "ok: 22 mensajes leídos",
- "drive": "ok: {\"leidos\":0,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0}",
+ "drive": "error: Puente Drive respondió 404",
  "novedades": 0,
  "alertas": {
   "total": 24,
