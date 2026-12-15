@@ -451,6 +451,17 @@
    "estado": "En curso",
    "nota": "Edgar, informe de la ejecución de las 20:23 UTC (14-12-2026). URGENTE HOY - La ITS notificó hoy (14-12, 19:05 UTC) el informe técnico de fiscalización por una maniobra de viraje de un camión recolector de Cosemar SpA, co",
    "hilo": "1a2763a111840732"
+  },
+  "1a2793bff67e9458": {
+   "fecha": "2026-12-15",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Cosemar · Informe 15-12 · viraje (plazo lunes 21-12) y ejecución programada",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Edgar, informe de la ejecución de las 10:23 UTC (07:23 Chile) del 15-12-2026. Solo lectura: GitHub no dio acceso de escritura (add_repo no existe en esta sesión), así que no hubo push. URGENTE: plazo lunes 21-12-2026 - L",
+   "hilo": "1a2793bff67e9458"
   }
  },
  "manifolds": {
@@ -801,7 +812,8 @@
   "1a27613f7a306fe1",
   "1a2763a111840732",
   "1a276489a95fa1bb",
-  "1a277a75aae7a344"
+  "1a277a75aae7a344",
+  "1a2793bff67e9458"
  ],
- "leido": "2026-12-15T10:06:35.022Z"
+ "leido": "2026-12-15T10:28:07.195Z"
 }
