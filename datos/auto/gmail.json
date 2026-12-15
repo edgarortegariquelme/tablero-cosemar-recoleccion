@@ -462,6 +462,17 @@
    "estado": "En curso",
    "nota": "Edgar, informe de la ejecución de las 10:23 UTC (07:23 Chile) del 15-12-2026. Solo lectura: GitHub no dio acceso de escritura (add_repo no existe en esta sesión), así que no hubo push. URGENTE: plazo lunes 21-12-2026 - L",
    "hilo": "1a2793bff67e9458"
+  },
+  "1a27b65f04be6c4f": {
+   "fecha": "2026-12-15",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Cosemar · informe agente 15-12-2026 (tarde) · Cosemar respondió el viraje y 13 revisiones técnicas por vencer",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Edgar, informe de la ejecución programada de las 20:23 UTC del 15-12-2026. URGENTE HOY - Nada pendiente de hoy. El asunto urgente de la mañana quedó resuelto: Cosemar respondió el informe de fiscalización por la maniobra",
+   "hilo": "1a27b65f04be6c4f"
   }
  },
  "manifolds": {
@@ -816,7 +827,8 @@
   "1a2793bff67e9458",
   "1a27a2df9608d038",
   "1a27ac4379ed0649",
-  "1a27aca664373bd5"
+  "1a27aca664373bd5",
+  "1a27b65f04be6c4f"
  ],
- "leido": "2026-12-15T20:09:20.029Z"
+ "leido": "2026-12-15T20:30:27.407Z"
 }
