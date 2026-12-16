@@ -42,6 +42,11 @@ Sin secretos la app igual se reconstruye cada hora; solo se omiten la lectura de
 - **El descargable `entregables/Control_Cosemar.html` (2,9 MB) ya no se guarda en cada corrida**, para que el repositorio no crezca sin control. Se regenera a mano cuando se necesita (`node datos/construir_app.js`).
 - **Dos tableros, una sola fuente:** la app pública (GitHub Pages) y el tablero de Claude leen los mismos datos de `docs/data/`. Las fuentes del libro del tablero de Claude ya no leen Notion.
 
+## Reglas automáticas de seguimiento (diciembre de 2026)
+- **Recordatorio de cierre a la ITS** (`acciones/recordatorio_its.js`): todo manifold de recolección abierto con plazo vencido o con 5 días o más se incluye en un correo consolidado a la ITS (Hernán Gómez), con copia al encargado, en días hábiles de 08:00 a 18:00, y se repite cada 7 días por manifold. La ITS responde «MF-…: cerrado» o «pág. N: se da por cerrado» y el lector cierra ese manifold. Estado en `datos/auto/recordatorios_its.json`.
+- **Cruce de cierres con Drive** (`acciones/cruce_cierres.js`): un documento de Drive que indica cierre y comparte una palabra distintiva con un tema abierto lo marca «Revisar cierre», con alerta.
+- Pruebas de regresión con casos reales: `pruebas/t1_gmail_manifold.js`, `t2_cruce_cierres.js`, `t3_recordatorio_its.js` (corren en el workflow antes de cada lectura).
+
 ## n8n quedó archivado
 Lo que hacían los flujos de n8n vive ahora en GitHub:
 | Flujo n8n | Ahora |

@@ -88,6 +88,19 @@ function clasificar(m, st, novedades) {
   if (/@gmail\.com$/i.test(m.de.correo) && (AUTOINFORME.test(limpiarAsunto(m.asunto)) || (typeof m.para === 'string' && m.para !== '' && m.para.split(',').map(x => x.trim()).filter(Boolean).every(x => x.toLowerCase() === m.de.correo)))) return;
   const hoy = fechaCL(m.fecha), asunto = limpiarAsunto(m.asunto), emp = empresaDe(m.de.correo), contrato = DF.test(asunto + ' ' + m.de.correo) ? 'Disposición final' : 'Recolección';
   const enlace = 'https://mail.google.com/mail/u/0/#all/' + m.hilo;
+  // Respuesta de la ITS al recordatorio de cierre de manifolds (acciones/recordatorio_its.js): una línea por manifold.
+  const REC = require('./recordatorio_its.js');
+  if (REC.ES_RECORDATORIO.test(asunto)) {
+    if (!/hgomez@maho\.cl/i.test(m.de.correo)) return;   // el propio recordatorio u otra copia: no es un correo del contrato
+    REC.cierresDeRecordatorio(propio(m.texto)).filter(x => x.cerrado).forEach(x => {
+      const anio = hoy.slice(0, 4), k = Object.keys(st.manifolds).find(z => (x.id && st.manifolds[z].id === x.id) || (x.pagina && st.manifolds[z].pagina === x.pagina && z.slice(0, 4) === anio));
+      const mf = k ? st.manifolds[k] : (st.manifolds['cierre-' + (x.id || anio + '-' + x.pagina)] = { id: x.id || 'MF-' + anio + '-' + x.pagina.padStart(2, '0'), fecha: hoy, pagina: x.pagina || '?', motivo: '(cierre informado por la ITS)', tipo: 'Cierre', soloCierre: true, respaldo: enlace });
+      if (mf.estado === 'Cerrado' && !mf.soloCierre) return;
+      mf.estado = 'Cerrado'; mf.cierre = hoy; mf.nota = (mf.nota ? mf.nota + ' · ' : '') + 'Cerrado por la ITS el ' + hoy.split('-').reverse().join('-') + ' en respuesta al recordatorio: «' + x.texto + '»';
+      novedades.push({ tipo: 'Manifold', texto: 'La ITS cerró ' + mf.id + (mf.pagina && mf.pagina !== '?' ? ' (pág. ' + mf.pagina + ')' : '') + ' en respuesta al recordatorio: ' + x.texto, enlace });
+    });
+    return;
+  }
   // 1) Revisión técnica: «Revisión Técnica M-922»
   const rt = asunto.match(/revisi[oó]n\s+t[eé]cnica\D{0,12}(\d{3,4})/i);
   if (rt) {

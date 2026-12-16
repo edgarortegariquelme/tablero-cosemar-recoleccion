@@ -48,7 +48,10 @@ const MF = [
   ['MF-2024-05', '2024-07-17', '5', 'Pide a Cosemar los planes de trabajo', 'Requerimiento', null, null, 'Cerrado', '2024-10-02', 'Cosemar adjuntó los planes el 02-10-2024.', null, D + '1t3T4Tu8G4EPk1B1Hl2N-QaIvkQKtlO5h/view']
 ];
 // Manifolds nuevos desde Gmail: se agregan si la página del año no está ya en la lista curada.
-Object.values(AUTO.manifolds || {}).forEach(m => { if (!MF.some(r => (m.pagina !== '?' ? r[2] === m.pagina && r[1].slice(0, 4) === m.fecha.slice(0, 4) : r[0] === m.id))) MF.unshift([m.id, m.fecha, m.pagina, m.motivo, m.tipo, m.plazoDias || null, m.plazoUnidad || null, m.estado, m.cierre || null, m.nota, null, m.respaldo, null]); });
+// Cierres que la ITS informa (p. ej. respondiendo el recordatorio): cierran también los manifolds curados a mano.
+Object.values(AUTO.manifolds || {}).forEach(m => { if (m.estado !== 'Cerrado') return; const r = MF.find(r => r[0] === m.id || (m.pagina !== '?' && r[2] === m.pagina && r[1].slice(0, 4) === String(m.cierre || m.fecha).slice(0, 4)));
+  if (r && r[7] === 'Abierto') { r[7] = 'Cerrado'; r[8] = m.cierre || m.fecha; r[9] = (r[9] ? r[9] + ' · ' : '') + (m.nota || 'Cerrado por la ITS.'); } });
+Object.values(AUTO.manifolds || {}).forEach(m => { if (m.soloCierre) return; if (!MF.some(r => (m.pagina !== '?' ? r[2] === m.pagina && r[1].slice(0, 4) === m.fecha.slice(0, 4) : r[0] === m.id))) MF.unshift([m.id, m.fecha, m.pagina, m.motivo, m.tipo, m.plazoDias || null, m.plazoUnidad || null, m.estado, m.cierre || null, m.nota, null, m.respaldo, null]); });
 // Cruce de cierres también para manifolds abiertos (la nota lo indica; el estado lo confirma el encargado).
 { const ab = MF.filter(r => r[7] === 'Abierto'), pc = require('../acciones/cruce_cierres.js').posiblesCierres(ab.map(r => ({ id: r[0], texto: r[3], fecha: r[1] })), DOCS_DRIVE);
   ab.forEach(r => { const m = pc[r[0]]; if (m) r[9] = 'Posible cierre en Drive: «' + m.documento + '» (' + (m.fecha || 's/f') + '). Confirma y ciérralo. ' + (r[9] || ''); }); }
