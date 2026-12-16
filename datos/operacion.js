@@ -230,7 +230,7 @@ w('subdere.json', [
 
 // ---------- Antecedentes, comentarios y hechos por subsanar ----------
 const A = [
-  ['rec', '2026-11-18', 'Hecho por subsanar', 'Comprobantes de egreso de los 48 meses pagados (27 de recolección y 21 de disposición final): DAF confirmó el 27-11-2026 que están conformes.', 'Cerrado'],
+  ['rec', '2026-11-18', 'Hecho por subsanar', 'La confirmación global de pagos requiere cotejo por factura con folio, fecha efectiva y comprobante de egreso de DAF.', 'Pendiente'],
   ['rec', '2026-11-13', 'Antecedente', 'DAF no emite certificado presupuestario (saldo negativo): el anexo del reajuste IPC 4,3% queda suspendido.', 'Abierto'],
   ['rec', '2026-11-05', 'Antecedente', 'Memo 2211/2026 pide la OC de octubre al valor del D.A. 2.459. Sin presupuesto para octubre a diciembre: se pagan en 2027 según el plan de pago.', 'Abierto'],
   ['rec', '2026-07-01', 'Hecho por subsanar', 'Desde julio rige el D.A. 3.957 (aumento poblacional), pero las OC y facturas siguen al valor del D.A. 2.459.', 'Abierto'],
@@ -253,6 +253,8 @@ w('ciclo_fechas.json', [
   { contrato: 'df', periodo: '2026-10', hito: 'memo_oc', fecha: '2026-11-05', documento: 'Memo 2214/2026 · pide OC de octubre' },
   { contrato: 'df', periodo: '2026-10', hito: 'informe_trabajos', fecha: '2026-11-02', documento: 'Ingresos y tickets de octubre (relleno Santa Inés)' },
   { contrato: 'rec', periodo: '2026-10', hito: 'informe_trabajos', fecha: '2026-11-05', documento: 'Informe por los servicios de octubre 2026' },
+  { contrato: 'rec', periodo: '2026-11', hito: 'informe_trabajos', fecha: '2026-12-04', documento: 'Informe de servicios de noviembre recibido por correo. Acuse del 07-12-2026' },
+  ...Object.values(AUTO.correos || {}).filter(c => c.informe).map(c => ({ contrato:'rec', periodo:c.informe.periodo, hito:'informe_trabajos', fecha:c.informe.fecha, documento:'Informe recibido por correo' })),
   // Espera presupuestaria (instrucción del encargado, 27-11-2026): no se alerta como atraso; se informa como espera hasta la fecha indicada.
   { contrato: 'rec', periodo: '2026-10', hito: 'espera_presupuesto', fecha: '2027-01-31', documento: 'Sin disponibilidad presupuestaria: la OC, la factura y el pago quedan en espera hasta enero de 2027 (instrucción del encargado, 27-11-2026).' },
   { contrato: 'rec', periodo: '2026-11', hito: 'espera_presupuesto', fecha: '2027-01-31', documento: 'Sin disponibilidad presupuestaria: la OC, la factura y el pago quedan en espera hasta enero de 2027 (instrucción del encargado, 27-11-2026).' },

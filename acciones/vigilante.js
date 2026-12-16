@@ -43,10 +43,11 @@ async function enviar(asunto, html, ccExtra, soloYo) {   // soloYo: sin AVISOS_C
   try { informe.drive = await require('./drive').ingestarDrive(); }
   catch (e) { informe.drive = { error: e.message, novedades: [] }; console.error('Drive:', e.message); }
   construir();
+  // Guardar la marca definitiva después del envío y volver a generar las vistas.
   const { alertas, clave } = require('./alertas'), hoyCL = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date());
   const todas = alertas().concat(require('./drive').avisosPlazos(hoyCL));
   let av = {}; try { av = JSON.parse(fs.readFileSync(AVISADOS, 'utf8')); } catch (e) {}
-  const nuevas = todas.filter(a => !av[clave(a)]), novedades = (pausa ? [{ tipo: 'Sistema', texto: 'La sincronización estuvo detenida ' + pausa.horas + ' horas (última corrida anterior: ' + new Date(pausa.desde).toLocaleString('es-CL', { timeZone: 'America/Santiago' }) + '). Ya se reanudó y se revisó todo lo pendiente.' }] : []).concat(informe.gmail.novedades || [], informe.drive.novedades || []);
+  const nuevas = todas.filter(a => !av[clave(a)]), novedades = (pausa ? [{ tipo: 'Sistema', texto: 'La sincronización estuvo detenida ' + pausa.horas + ' horas (última corrida anterior: ' + new Date(pausa.desde).toLocaleString('es-CL', { timeZone: 'America/Santiago' }) + '). Se reanudó la ejecución. Compruebe el estado de cada fuente.' }] : []).concat(informe.gmail.novedades || [], informe.drive.novedades || []);
   informe.alertas = { total: todas.length, nuevas: nuevas.length }; informe.novedades = novedades.length;
   if (nuevas.length || novedades.length) {
     const asunto = 'Cosemar · ' + [novedades.length && novedades.length + (novedades.length === 1 ? ' novedad' : ' novedades'), nuevas.length && nuevas.length + (nuevas.length === 1 ? ' alerta nueva' : ' alertas nuevas')].filter(Boolean).join(' y ');
@@ -93,5 +94,6 @@ async function enviar(asunto, html, ccExtra, soloYo) {   // soloYo: sin AVISOS_C
     drive: informe.drive.error ? 'error: ' + informe.drive.error : informe.drive.omitido ? 'omitido: ' + informe.drive.omitido : 'ok: ' + JSON.stringify(informe.drive.resumen),
     novedades: informe.novedades, alertas: informe.alertas, correo: informe.correo, recordatorioITS: informe.recordatorioITS, pasoSiguiente: informe.pasoSiguiente };
   fs.writeFileSync(path.join(RAIZ, 'datos/auto/ultima_corrida.json'), JSON.stringify(reg, null, 1) + '\n');
+  execFileSync(process.execPath, [path.join(RAIZ, 'datos/construir_app.js')], { stdio: 'inherit', cwd: RAIZ });
   console.log(JSON.stringify(informe, null, 1));
 })().catch(e => { console.error(e); process.exit(1); });

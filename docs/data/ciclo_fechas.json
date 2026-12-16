@@ -24,6 +24,13 @@
   },
   {
    "contrato": "rec",
+   "periodo": "2026-11",
+   "hito": "informe_trabajos",
+   "fecha": "2026-12-04",
+   "documento": "Informe de servicios de noviembre recibido por correo. Acuse del 07-12-2026"
+  },
+  {
+   "contrato": "rec",
    "periodo": "2026-10",
    "hito": "espera_presupuesto",
    "fecha": "2027-01-31",

@@ -33,10 +33,12 @@ const CERRADO = new Set(['cierre_sin_multa', 'cobro_efectivo']);
 function plantillaDe(s) {
   const h = s.ultimo && s.ultimo.hito, venc = s.plazo && s.plazo.estado === 'vencido';
   if (!h || CERRADO.has(h)) return null;
+  if (s.eventos.some(e => e.hito === 'derivacion_cobro')) return { p: 'verificar_cobro' };
+  if ((h === 'sin_descargos' || (h === 'oficio_cargos' && venc)) && !s.puedeProponer178) return { p: 'revisar' };
   switch (h) {
     case 'manifold': return { p: 'comunicar', espera: false };
     case 'requerimiento': return venc ? { p: 'inicio' } : { p: null, espera: true };
-    case 'comunicacion_empresa': if (!venc) return { p: null, espera: true }; return s.cargosNotificados ? { p: 'memo178' } : { p: 'inicio' };
+    case 'comunicacion_empresa': if (!venc) return { p: null, espera: true }; return s.cargosNotificados ? { p: 'revisar' } : { p: 'inicio' };
     case 'informe_tecnico': case 'revision_edgar': case 'ratificacion':
       return M.H_SAN[h] && s.eventos.some(e => e.hito === 'respuesta_empresa') ? { p: 'memo179' } : { p: 'oficio' };
     case 'oficio_cargos': return venc ? { p: 'memo178' } : { p: null, espera: true };
@@ -45,12 +47,12 @@ function plantillaDe(s) {
     case 'informe_evaluacion': return { p: 'decision' };
     case 'memo_secmun': case 'visado_alcaldia': case 'remision_secmun': case 'borrador_decreto': case 'revision_control': return { p: null, espera: true, quien: 'Secretaría Municipal' };
     case 'decreto_multa': return { p: 'publicacion' };
-    case 'publicacion_mp': case 'notificacion': return venc ? { p: 'firmeza' } : { p: null, espera: true };
+    case 'publicacion_mp': case 'notificacion': return venc ? { p: 'firmeza' } : s.plazo.estado === 'por verificar' ? {p:'revisar'} : { p: null, espera: true };
     case 'reposicion_recibida': case 'analisis_reposicion': return { p: 'reposicion' };
     case 'memo_reposicion': case 'visado_juridico': case 'visado_alcaldia_rep': return { p: null, espera: true, quien: 'Jurídico / Alcaldía' };
     case 'decreto_final': case 'rectificacion_decreto': case 'comunicacion_final': case 'sin_reposicion': case 'decreto_firme':
       // Si ya hay una derivación a cobro citada (aunque falte acreditarla), no se redacta otra: se pide verificarla.
-      return s.eventos.some(e => e.hito === 'derivacion_cobro') ? { p: 'verificar_cobro' } : { p: 'cobro' };
+      return s.firme ? { p: 'cobro' } : { p: 'revisar' };
     case 'derivacion_cobro': return { p: 'verificar_cobro' };
   }
   return null;
@@ -63,9 +65,10 @@ const ACCION = {
   memo178: ['Plazo de descargos vencido sin descargos: constancia y memo a Secretaría Municipal que solicita el decreto que aplica la multa', 'BA 177 y 178'],
   resolucion179: ['Resolver los descargos dentro de 20 días hábiles: informe técnico que los acoge o rechaza (total o parcialmente) y memo para el decreto', 'BA 179'],
   memo179: ['Con el informe que resuelve los descargos: memo a Secretaría Municipal para el decreto (BA 179)', 'BA 179'],
+  revisar: ['Cotejar documentos y fechas de notificación, recursos y resolución antes de continuar', 'Revisión de la Unidad Técnica'],
   decision: ['Decidir con la respuesta de la empresa: cierre respaldado sin multa, o iniciar cargos (ratificación y oficio, BA 145 y 176)', 'BA 143–145, 167 y 176'],
   publicacion: ['Verificar la publicación del decreto en la ficha del contrato (BA 178) y comunicarlo a Cosemar: desde ahí corren 5 días hábiles de reposición (BA 184)', 'BA 178 y 184'],
-  firmeza: ['Plazo de reposición vencido sin recurso: constancia, multa firme (BA 187) e instrucción de descuento a DAF (BA 188 a)', 'BA 184, 187 y 188'],
+  firmeza: ['Revisar vencimiento y comprobar si hay recurso antes de certificar firmeza', 'BA 184 y 187'],
   reposicion: ['Resolver la reposición dentro de 20 días hábiles: informe que la acoge o rechaza y memo (BA 186)', 'BA 183–186'],
   cobro: ['Multa firme: instruir a DAF el descuento en el estado de pago más próximo (BA 188 a); el descuento es requisito del memo de pago de ese mes', 'BA 187–190'],
   verificar_cobro: ['Verificar el descuento efectivo en el estado de pago y archivar el comprobante', 'BA 188 a)']
@@ -143,7 +146,7 @@ function publicacion(s, d) {
   return [doc('Comunicación del decreto a Cosemar (manifold y correo)', '<p><b>MANIFOLD N° ____ · __-__-____.</b> Se informa a COSEMAR SpA el ' + esc(dec ? dec.documento : 'Decreto Alcaldicio N° ___') + ', que aplica multa de ' + montoTxt(d) + ' en el Proceso Sancionatorio N° ' + d.n + '/' + HOY.slice(0, 4) + ', publicado en la ficha del contrato en www.mercadopublico.cl el __-__-____. Contra él procede recurso de reposición dentro de 5 días hábiles desde su notificación, por la ficha de contrato, sección «Gestión de Sanciones» (BA 183–185).</p><p>Verificar antes: publicación efectiva en Mercado Público (fecha y hora), porque desde ella corre el plazo del BA 184.</p>')];
 }
 function firmeza(s, d) {
-  return [doc('Constancia: sin reposición (BA 184 y 187)', '<p><b>CONSTANCIA</b></p><p>La Unidad Técnica certifica que, notificado el decreto que aplica la multa del Proceso Sancionatorio N° ' + d.n + '/' + HOY.slice(0, 4) + ', venció el ' + (s.plazo && s.plazo.vence ? fCL(s.plazo.vence) : '__-__-____') + ' el plazo de 5 días hábiles del artículo 184 sin que COSEMAR SpA interpusiera recurso de reposición por la ficha del contrato. Conforme al artículo 187, la multa produce sus efectos desde esa fecha.</p><p>Alto Hospicio, ' + fLarga(HOY) + '.</p><p><b>EDGAR IGNACIO ORTEGA RIQUELME</b><br>Encargado de Contrato / Unidad Técnica</p>')].concat(cobro(s, d));
+  return [doc('Revisión de firmeza', '<p>Proceso ' + esc(s.id) + '. Comprobar el respaldo de la última notificación y los recursos en la ficha del contrato. Adjuntar resolución de firmeza antes de instruir a DAF. No autoriza descuentos.</p>')];
 }
 function reposicion(s, d) {
   const r = s.eventos.filter(e => e.hito === 'reposicion_recibida').pop();
@@ -166,7 +169,7 @@ function documentos(pl, s, d, meta) {
     case 'resolucion179': return resolucion179(s, d);
     case 'memo179': return memo179(s, d);
     case 'publicacion': return publicacion(s, d);
-    case 'firmeza': return firmeza(s, d).map((x, i) => i ? cobro(s, d, meta)[0] : x);
+    case 'firmeza': return firmeza(s, d);
     case 'reposicion': return reposicion(s, d);
     case 'cobro': return cobro(s, d, meta);
     default: return [];
@@ -187,7 +190,7 @@ function proponer(eventos, hoy, meta) {
     const base = { id: s.id, titulo: d.titulo, estado: s.estado, ultimo: s.ultimo && s.ultimo.hito, plazo: s.plazo, cargosNotificados: !!s.cargosNotificados };
     if (!t) return Object.assign(base, { etapa: 'cerrado', accion: null, documentos: [] });
     if (!t.p) return Object.assign(base, { etapa: 'espera', accion: 'En espera de ' + (t.quien || (s.plazo && s.plazo.quien) || 'la empresa') + (s.plazo && s.plazo.vence ? ' hasta el ' + fCL(s.plazo.vence) : ''), documentos: [] });
-    if (t.p === 'decision' || t.p === 'comunicar' || t.p === 'verificar_cobro') return Object.assign(base, { etapa: t.p, accion: ACCION[t.p][0], articulos: ACCION[t.p][1], documentos: [], requiereDecision: t.p === 'decision' });
+    if (t.p === 'revisar' || t.p === 'decision' || t.p === 'comunicar' || t.p === 'verificar_cobro') return Object.assign(base, { etapa: t.p, accion: ACCION[t.p][0], articulos: ACCION[t.p][1], documentos: [], requiereDecision: t.p !== 'comunicar' });
     const docs = documentos(t.p, s, d, meta[s.id]);
     return Object.assign(base, { etapa: t.p, accion: ACCION[t.p][0], articulos: ACCION[t.p][1], documentos: docs, clave: s.id + '|' + t.p + '|' + (s.ultimo ? s.ultimo.clave : '') });
   });

@@ -37,38 +37,41 @@
     fn: function (eventos, rec, df, extra, san) {
       var hoy = hoyCL(), out = [];
       function base(k, p, monto, estado, pagado) {
-        var m1 = sig(p.periodo); return { clave: k + '|' + p.periodo, contrato: k, periodo: p.periodo, monto: monto, estado: estado, pagado: !!pagado, pasos: {}, infoDesde: m1 + '-01', infoHasta: m1 + '-0' + R.infoHasta, facDesde: m1 + '-' + R.facDesde, facHasta: m1 + '-' + R.facHasta };
+        var m1 = sig(p.periodo); return { clave: k + '|' + p.periodo, contrato: k, periodo: p.periodo, monto: monto == null ? p.debido : monto, estimado: monto == null && p.debido != null, egreso: !!(p.egresoVerificado === true && p.fechaComprobante && p.folioEgreso && p.comprobanteRespaldo && !/folders\//.test(p.comprobanteRespaldo) && p.comprobanteRespaldo !== p.respaldo), estado: estado, pagado: !!pagado, pasos: {}, infoDesde: m1 + '-01', infoHasta: m1 + '-0' + R.infoHasta, facDesde: m1 + '-' + R.facDesde, facHasta: m1 + '-' + R.facHasta };
       }
       function poner(o, hito, fecha, doc, resp) { if (!doc && !fecha) return; var a = o.pasos[hito]; if (!a || (fecha && (!a.fecha || fecha > a.fecha))) o.pasos[hito] = { fecha: fecha || (a && a.fecha) || null, documento: doc || (a && a.documento) || null, respaldo: resp || (a && a.respaldo) || null }; }
       rec.filter(function (p) { return p.periodo >= '2026-01'; }).forEach(function (p) {
         var o = base('rec', p, p.tramitado, p.estado, p.pagado);
-        eventos.filter(function (e) { return e.vigente && e.modulo === 'Pago' && e.entidad === p.periodo && M.H_PAGO[e.hito]; }).forEach(function (e) { poner(o, e.hito, e.verificacion === 'Por verificar' || (e.hito === 'pago' && e.fechaTipo === 'Declarada') ? null : e.fecha, e.documento, e.respaldo); });
+        eventos.filter(function (e) { return e.vigente && e.modulo === 'Pago' && e.entidad === p.periodo && e.hito !== 'pago' && e.verificacion !== 'Por verificar' && M.H_PAGO[e.hito]; }).forEach(function (e) { poner(o, e.hito, e.verificacion === 'Por verificar' || (e.hito === 'pago' && e.fechaTipo === 'Declarada') ? null : e.fecha, e.documento, e.respaldo); });
         if (p.oc) poner(o, 'oc_emitida', null, 'OC ' + p.oc, null); if (p.factura) poner(o, 'factura', null, 'Factura ' + p.factura, null);
         if (p.memo && /pide OC/.test(p.memo)) poner(o, 'memo_oc', null, p.memo, p.respaldo); else if (p.memo) poner(o, 'memo_pago', null, p.memo, p.respaldo);
-        if (p.pagado && !o.pasos.pago) poner(o, 'pago', null, 'Pago confirmado por el encargado (constancia 18-11-2026)', null);
+        if (o.egreso) poner(o, 'pago', p.fechaComprobante, 'Egreso ' + p.folioEgreso, p.comprobanteRespaldo);
         out.push(o);
       });
       df.filter(function (p) { return p.periodo >= '2026-01'; }).forEach(function (p) {
         var o = base('df', p, p.tramitado, p.estado, p.pagado);
         if (p.memoOC) poner(o, 'memo_oc', null, p.memoOC, null); if (p.oc) poner(o, 'oc_emitida', null, 'OC ' + p.oc, null); if (p.factura) poner(o, 'factura', null, 'Factura ' + p.factura, null);
-        if (p.memoPago) poner(o, 'memo_pago', p.fechaMemoPago, p.memoPago, p.respaldo); if (p.pagado) poner(o, 'pago', null, 'Pago confirmado por el encargado (18-11-2026)', null);
+        if (p.memoPago) poner(o, 'memo_pago', p.fechaMemoPago, p.memoPago, p.respaldo); if (o.egreso) poner(o, 'pago', p.fechaComprobante, 'Egreso ' + p.folioEgreso, p.comprobanteRespaldo);
         out.push(o);
       });
-      extra.forEach(function (x) { var o = out.filter(function (r) { return r.contrato === x.contrato && r.periodo === x.periodo; })[0]; if (o) poner(o, x.hito, x.fecha, x.documento, x.respaldo || null); });
+      extra.filter(function(x){ return x.hito === 'informe_trabajos' && x.periodo >= '2026-01' && x.fecha <= hoy; }).forEach(function(x){
+        if (!out.some(function(o){ return o.clave === x.contrato + '|' + x.periodo; })) out.push(base(x.contrato, x, null, 'Informe recibido, trámite por verificar', false));
+      });
+      extra.forEach(function (x) { var o = out.filter(function (r) { return r.contrato === x.contrato && r.periodo === x.periodo; })[0]; if (o && x.hito !== "pago") poner(o, x.hito, x.fecha, x.documento, x.respaldo || null); });
       return out.map(function (o) {
         var P = o.pasos, memo = P.memo_oc && P.memo_oc.fecha, oc = P.oc_emitida, fac = P.factura, pago = P.pago;
-        o.memoOC = memo || null; o.ocLimite = M.sumarDias(memo || o.infoHasta, R.ocDias);
-        o.pagoLimite = M.sumarDias((fac && fac.fecha) || o.facHasta, R.pagoDias);
-        o.ocEstado = oc ? 'listo' : o.pagado ? 'listo' : hoy > o.ocLimite ? 'atrasado' : 'en plazo';
+        o.memoOC = memo || null; o.ocLimite = memo ? M.sumarDias(memo, R.ocDias) : null;
+        o.pagoLimite = fac && fac.fecha ? M.sumarDias(fac.fecha, R.pagoDias) : null;
+        o.ocEstado = oc ? 'listo' : o.pagado ? 'listo' : !o.ocLimite ? 'por verificar' : hoy > o.ocLimite ? 'atrasado' : 'en plazo';
         o.facEstado = fac ? 'listo' : o.pagado ? 'listo' : hoy > o.facHasta ? 'atrasado' : 'en plazo';
-        o.pagoEstado = pago || o.pagado ? 'listo' : hoy > o.pagoLimite ? 'atrasado' : 'en plazo';
+        o.pagoEstado = pago || o.pagado ? 'listo' : !o.pagoLimite ? 'por verificar' : hoy > o.pagoLimite ? 'atrasado' : 'en plazo';
         // Espera presupuestaria registrada (hito «espera_presupuesto»): lo pendiente no se trata como atraso hasta la fecha indicada.
         var esp = P.espera_presupuesto;
         if (esp && (!esp.fecha || hoy <= esp.fecha)) { o.espera = { hasta: esp.fecha, nota: esp.documento, respaldo: esp.respaldo || null };
           ['ocEstado', 'facEstado', 'pagoEstado'].forEach(function (k) { if (o[k] !== 'listo') o[k] = 'en espera'; }); }
         // Requisito del memo de pago (BA 187–188): las multas firmes imputadas a esta factura deben tener el descuento determinado y acreditado antes del OK del memo.
-        o.requisitos = (san || []).filter(function (s) { return s.firme && s.cobroEn && s.cobroEn.contrato === o.contrato && s.cobroEn.periodo === o.periodo; }).map(function (s) {
-          return { proceso: s.id, titulo: s.titulo, monto: s.decretado, unidad: s.decretadoUnidad || 'UTM', cobrado: s.cobrado != null, estado: s.cobrado != null ? 'listo' : 'pendiente', siguiente: s.siguiente }; });
+        o.requisitos = (san || []).filter(function (s) { return (s.firme || s.revisarFirmeza) && s.cobroEn && s.cobroEn.contrato === o.contrato && s.cobroEn.periodo === o.periodo; }).map(function (s) {
+          return { proceso: s.id, titulo: s.titulo, monto: s.decretado, unidad: s.decretadoUnidad || 'UTM', revisar: !s.firme, cobrado: s.cobrado != null, estado: s.cobrado != null ? 'listo' : 'pendiente', siguiente: s.siguiente }; });
         o.memoPagoBloqueado = o.requisitos.some(function (r) { return r.estado !== 'listo'; }) && !P.memo_pago;
         o.pasosListos = M.HITOS_PAGO.filter(function (hh) { return P[hh.id]; }).length;
         o.ultimoPaso = M.HITOS_PAGO.filter(function (hh) { return P[hh.id]; }).map(function (hh) { return hh.nombre; }).pop() || null;
@@ -99,27 +102,29 @@
       var u26 = df.filter(function (p) { return p.anio === 2026; }), uDf = df.slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; }).pop();
       var prom = u26.reduce(function (t, p) { return t + Number(p.toneladas); }, 0) / (u26.length || 1), estMes = Math.round(Math.round(prom * uDf.tarifaNeta) * 1.19);
       var fd = []; for (var q = sig(uDf.periodo); q <= '2026-12'; q = sig(q)) fd.push(q);
-      d.mensualidades = df.filter(function (p) { return !p.pagado && p.periodo <= '2026-12'; }).reduce(function (t, p) { return t + p.tramitado; }, 0) + fd.length * estMes;
+      d.mensualidades = df.filter(function (p) { return !p.pagado && p.periodo <= '2026-12'; }).reduce(function (t, p) { return t + (p.tramitado == null ? p.debido : p.tramitado); }, 0) + fd.length * estMes;
       d.diferencias = 0; d.deficit = d.mensualidades; d.mesesEstimados = fd.length; d.estMensual = estMes; d.tonPromedio = Math.round(prom * 100) / 100;
       d.mesesTranscurridos = df.length; d.bases = BASES.df.ref; r.retro2026 = r.retro2026 || 0; d.retro2026 = 0;
       [r, d].forEach(function (x) { x.necesario2026 = x.pagado2026 + x.deficit; x.pctBases = x.acumulado / x.bases; x.pctPlazo = x.mesesTranscurridos / 60; });
       var t = { contrato: 'total' }; ['acumulado', 'pagado2026', 'mensualidades', 'diferencias', 'deficit', 'necesario2026'].forEach(function (k) { t[k] = r[k] + d[k]; });
-      t.restante = 0; t.nota = 'DAF informó saldo negativo (13-11-2026): lo pagado en 2026 equivale al presupuesto disponible estimado de la cuenta.';
+      t.restante = null;
+      t.ipc = dm.reduce(function(s,m){return s + m.deltaBases;}, 0) + faltan.length * (um.deltaBases || 0);
+      t.sinIPC = t.deficit - t.ipc;
       return [r, d, t];
     }
   });
 
   dash.calc('c_decretos', {
-    inputs: ['alzas', 'df_alzas', 'c_eventos'], title: 'Decretos y actos vigentes por contrato',
+    inputs: ['alzas', 'df_alzas', 'c_eventos', 'c_sanciones'], title: 'Decretos y actos vigentes por contrato',
     description: 'Bases, adjudicación, contrato, decretos de precio y anexos vigentes de cada contrato, más los decretos de multa del libro de control, del más reciente al más antiguo, con lo que respaldan.',
-    fn: function (alzas, dfa, ev) {
+    fn: function (alzas, dfa, ev, san) {
       var out = [];
       function act(k, a, precio) { if (['Mecanismo', 'Contrato', 'Decreto'].indexOf(a.capa) < 0 && !(a.tipo === 'Anexo' && a.estado === 'Vigente')) return;
         out.push({ contrato: k, fecha: a.fecha, acto: a.acto, tipo: a.tipo, respalda: a.efecto, valor: precio, rige: a.rigeDesde, estado: a.estado, enlace: a.respaldo }); }
       alzas.forEach(function (a) { act('rec', a, a.bruto != null ? 'Mensual bruto ' + clp(a.bruto) : null); });
       dfa.forEach(function (a) { act('df', a, a.tarifaNeta != null ? clp(a.tarifaNeta) + ' neto por tonelada' : null); });
       ev.filter(function (e) { return e.vigente && e.modulo === 'Sanción' && /^(decreto_multa|decreto_final|rectificacion_decreto)$/.test(e.hito); }).forEach(function (e) {
-        out.push({ contrato: 'rec', fecha: e.fecha, acto: 'D.A. ' + (e.numero ? M.fmt(+e.numero) : '') + '/' + (e.fecha || '').slice(0, 4), tipo: 'Decreto de multa', respalda: M.H_SAN[e.hito].nombre + ' · proceso ' + e.entidad + (e.monto ? ' · ' + e.monto + ' ' + (e.unidadMonto || '') : ''), valor: null, rige: null, estado: 'Firme', enlace: e.respaldo });
+        out.push({ contrato: 'rec', fecha: e.fecha, acto: 'D.A. ' + (e.numero ? M.fmt(+e.numero) : '') + '/' + (e.fecha || '').slice(0, 4), tipo: 'Decreto de multa', respalda: M.H_SAN[e.hito].nombre + ' · proceso ' + e.entidad + (e.monto ? ' · ' + e.monto + ' ' + (e.unidadMonto || '') : ''), valor: null, rige: null, estado: san.some(function(s){return s.id === e.entidad && s.firme;}) ? 'Firme' : 'Ver expediente', enlace: e.respaldo });
       });
       return out.sort(function (a, b) { return (b.fecha || '') < (a.fecha || '') ? -1 : 1; });
     }
@@ -135,16 +140,18 @@
         var cs = ciclo.filter(function (c) { return c.contrato === k && !c.pagado; });
         cs.forEach(function (c) {
           var n = mesL(c.periodo);
-          if (c.ocEstado === 'atrasado') a('alta', k, 'Pregunta a DAF por la OC de ' + n + ': ' + (c.memoOC ? 'el memo es del ' + fCL(c.memoOC) + ' y' : 'no hay memo con fecha y') + ' los 7 días vencieron el ' + fCL(c.ocLimite) + '.', c.ocLimite);
+          if (c.ocEstado === 'por verificar') a('media', k, 'Verificar memo de OC de ' + n + '. Sin fecha acreditada para calcular vencimiento.', null);
+          if (c.ocEstado === 'atrasado') a('alta', k, 'Verificar con DAF la OC de ' + n + '. Plazo calculado desde el memo hasta el ' + fCL(c.ocLimite) + '.', c.ocLimite);
           else if (c.ocEstado === 'en plazo') a('media', k, 'La OC de ' + n + ' debe estar lista a más tardar el ' + fCL(c.ocLimite) + '.', c.ocLimite);
           if (c.facEstado === 'atrasado') a('media', k, 'Falta la factura de ' + n + ' (ventana del ' + fCL(c.facDesde) + ' al ' + fCL(c.facHasta) + ').', c.facHasta);
           if (c.pagoEstado === 'atrasado') a('media', k, 'El pago de ' + n + ' superó los 30 días desde la factura (' + fCL(c.pagoLimite) + ').', c.pagoLimite);
           if (c.espera) a('info', k, 'OC, factura y pago de ' + n + ' en espera presupuestaria hasta ' + fCL(c.espera.hasta) + '.', c.espera.hasta);
           (c.requisitos || []).filter(function (r) { return r.estado !== 'listo'; }).forEach(function (r) {
+            if (r.revisar) { a('media', k, 'Proceso ' + r.proceso + ' · verificar firmeza y recursos antes del memo de ' + n + '. Descuento pendiente de validación.', null); return; }
             a(c.pasos.factura ? 'alta' : 'media', k, 'Requisito del memo de pago de ' + n + ': descontar la multa del proceso ' + r.proceso.replace(/^PS0?/, '') + ' (' + r.monto + ' ' + r.unidad + ', en pesos a la UTM del mes en que se cursó, BA 171). El monto y la instrucción de descuento deben estar antes del OK del memo (BA 188 a).', c.facHasta); });
         });
         var u = ciclo.filter(function (c) { return c.contrato === k; }).map(function (c) { return c.periodo; }).sort().pop();
-        if (u) { var prox = sig(u), m1 = sig(prox); a('info', k, 'Del ' + fCL(m1 + '-01') + ' al ' + fCL(m1 + '-05') + ' Cosemar debe entregar el informe de ' + mesL(prox) + ' para pedir la OC.', m1 + '-05'); }
+        if (u) { var prox = sig(u), m1 = sig(prox); if (hoy > m1 + '-05') a('media', k, 'Verificar recepción del informe de ' + mesL(prox) + ' y actualizar su registro.', m1 + '-05'); else a('info', k, 'Del ' + fCL(m1 + '-01') + ' al ' + fCL(m1 + '-05') + ' Cosemar debe entregar el informe de ' + mesL(prox) + ' para pedir la OC.', m1 + '-05'); }
       });
       flota.forEach(function (f) { if (!f.rt) return; var d = dc(hoy, f.rt);
         if (d < 0) a('alta', 'rec', 'Móvil ' + f.movil + ' (' + f.patente + '): la revisión técnica de la planilla venció el ' + fCL(f.rt) + '.' + (f.nota ? ' ' + f.nota : ''), f.rt);
@@ -158,7 +165,7 @@
       // Procesos sancionatorios con plazo de Cosemar vencido: la acción pasa a la Unidad Técnica.
       // (Los descargos vencidos ya avisan por su manifold; aquí van los decretos notificados sin reposición, que pasan a cobro.)
       (san || []).filter(function (s) { return !s.cerrada && s.reposicionVencida; }).forEach(function (s) {
-        a('alta', 'rec', 'Proceso ' + s.id.replace(/^PS0?/, '') + ' · ' + s.titulo + ': el plazo de reposición de Cosemar venció el ' + fCL(s.vence) + ' sin recurso. ' + s.siguiente.replace(/^[^:]+:\s*/, '').replace(/^./, function (x) { return x.toUpperCase(); }) + '.' + (s.cobroEn ? ' Se imputa a la factura de ' + mesL(s.cobroEn.periodo) + '.' : ' Falta definir la factura de imputación.'), s.vence); });
+        a('alta', 'rec', 'Proceso ' + s.id + ' · ' + s.siguiente, s.vence); });
       var ord = { alta: 0, media: 1, info: 2 };
       return out.sort(function (x, y) { return ord[x.nivel] - ord[y.nivel] || ((x.fecha || '') < (y.fecha || '') ? -1 : 1); });
     }
@@ -236,20 +243,20 @@
       var cs = filas('c_ciclo').filter(function (c) { return c.contrato === k; });
       if (!cs.length) { el.replaceChildren(h('p', { cls: 'va-muted', text: 'Sin meses registrados.' })); return; }
       var pagados = cs.filter(function (c) { return c.pagado; }), up = pagados[pagados.length - 1];
-      var sel = h('select', { cls: 'op-sel', 'aria-label': 'Mes de servicio' }, cs.slice().reverse().map(function (c) { return h('option', { value: c.periodo, text: mesL(c.periodo) + (c.pagado ? ' · pagado' : ' · ' + c.estado.toLowerCase()) }); }));
+      var sel = h('select', { cls: 'op-sel', 'aria-label': 'Mes de servicio' }, cs.slice().reverse().map(function (c) { return h('option', { value: c.periodo, text: mesL(c.periodo) + (c.pagado ? (c.egreso ? ' · egreso verificado' : ' · pago informado') : ' · ' + c.estado.toLowerCase()) }); }));
       var cuerpo = h('div');
       function pintar(per) {
         var c = cs.filter(function (x) { return x.periodo === per; })[0];
         var pasos = M.HITOS_PAGO.map(function (hh, i) {
           var p = c.pasos[hh.id], ok = !!p, bloq = hh.id === 'memo_pago' && c.memoPagoBloqueado, sigue = !ok && !bloq && M.HITOS_PAGO.slice(0, i).every(function (z) { return c.pasos[z.id] || z.id === 'vb_daf' || z.id === 'oc_aceptada' || z.id === 'informe_gps' || z.id === 'revision_sanciones'; });
-          var req = bloq ? 'Bloqueado hasta acreditar el descuento de ' + c.requisitos.filter(function (r) { return r.estado !== 'listo'; }).map(function (r) { return 'la multa del proceso ' + r.proceso.replace(/^PS0?/, '') + ' (' + r.monto + ' ' + r.unidad + ')'; }).join(' y ') + ' (BA 188 a)' : null;
+          var req = bloq ? 'Revisar firmeza y eventual descuento de ' + c.requisitos.filter(function (r) { return r.estado !== 'listo'; }).map(function (r) { return 'la multa del proceso ' + r.proceso.replace(/^PS0?/, '') + ' (' + r.monto + ' ' + r.unidad + ')'; }).join(' y ') + ' (BA 188 a)' : null;
           return h('li', { cls: 'op-paso' + (ok ? ' op-ok' : bloq ? ' op-bloq' : sigue ? ' op-sig' : '') }, [h('span', { cls: 'op-pt', 'aria-hidden': 'true' }), h('div', null, [h('b', { text: hh.nombre }), h('div', { cls: 'va-muted' }, [ok ? (p.documento || 'Consta') + (p.fecha ? ' · ' + fCL(p.fecha) : '') : bloq ? req : sigue ? 'Pendiente · a cargo de ' + hh.unidad : 'Sin antecedente', ok && p.respaldo ? h('span', null, [' · ', h('a', { href: p.respaldo, target: '_blank', rel: 'noopener', text: 'abrir' })]) : null])])]);
         });
-        cuerpo.replaceChildren(h('div', { cls: 'op-mon' }, [h('span', { cls: 'va-big', text: clp(c.monto) }), ' ', chip(c.pagado ? 'Pagado' : c.estado, c.pagado ? 'ok' : 'warn')]),
+        cuerpo.replaceChildren(h('div', { cls: 'op-mon' }, [h('span', { cls: 'va-big', text: clp(c.monto) + (c.estimado ? ' estimado' : '') }), ' ', chip(c.pagado ? (c.egreso ? 'Egreso verificado' : 'Pago informado, egreso por cotejar') : c.estado, c.pagado ? 'ok' : 'warn')]),
           h('p', { cls: 'va-muted', text: c.pasosListos + ' de 11 pasos con antecedente. Último: ' + (c.ultimoPaso || 'ninguno') + '.' }), h('ol', { cls: 'op-pasos' }, pasos));
       }
       sel.addEventListener('change', function () { pintar(sel.value); });
-      el.replaceChildren(h('p', null, ['Último pago: ', h('b', { text: up ? mesL(up.periodo) : 'sin pagos' }), up && up.pasos.memo_pago ? ' · ' + (up.pasos.memo_pago.documento || '') + (up.pasos.memo_pago.fecha ? ' del ' + fCL(up.pasos.memo_pago.fecha) : '') : '', '. La fecha efectiva del pago no tiene comprobante de DAF.']),
+      el.replaceChildren(h('p', null, ['Último pago informado: ', h('b', { text: up ? mesL(up.periodo) : 'sin pagos' }), up && up.pasos.memo_pago ? ' · ' + (up.pasos.memo_pago.documento || '') + (up.pasos.memo_pago.fecha ? ' del ' + fCL(up.pasos.memo_pago.fecha) : '') : '', up && up.egreso ? '. Egreso cotejado.' : '. Verificar folio, fecha efectiva y comprobante de DAF.']),
         h('label', { cls: 'va-muted' }, ['Ver mes ', sel]), cuerpo);
       sel.value = cs[cs.length - 1].periodo; pintar(sel.value);
     });
@@ -262,8 +269,8 @@
         var n = MESL[+c.periodo.slice(5, 7) - 1];
         for (var d = 1; d <= R.infoHasta; d++) m(c.infoDesde.slice(0, 8) + '0' + d, 'info', 'Cosemar informa ' + n);
         for (var e = R.facDesde; e <= R.facHasta; e++) m(c.facDesde.slice(0, 8) + e, 'fac', 'Ventana de factura de ' + n);
-        if (c.ocEstado !== 'listo') m(c.ocLimite, c.ocEstado === 'atrasado' ? 'alerta' : 'oc', 'Límite OC de ' + n + (c.ocEstado === 'atrasado' ? ' (vencido)' : ''));
-        if (c.pagoEstado !== 'listo') m(c.pagoLimite, c.pagoEstado === 'atrasado' ? 'alerta' : 'pago', 'Pago a 30 días de ' + n);
+        if (c.ocLimite && !c.espera && c.ocEstado !== 'listo') m(c.ocLimite, c.ocEstado === 'atrasado' ? 'alerta' : 'oc', 'Límite OC de ' + n + (c.ocEstado === 'atrasado' ? ' (vencido)' : ''));
+        if (c.pagoLimite && !c.espera && c.pagoEstado !== 'listo') m(c.pagoLimite, c.pagoEstado === 'atrasado' ? 'alerta' : 'pago', 'Pago a 30 días de ' + n);
         ['memo_oc', 'oc_emitida', 'factura', 'memo_pago', 'pago'].forEach(function (hid) { var p = c.pasos[hid]; if (p && p.fecha) m(p.fecha, 'doc', (M.H_PAGO[hid].nombre) + ' · ' + n + ': ' + (p.documento || '')); });
       });
       var vista = 'mes', cur = hoy.slice(0, 7), caja = h('div');
@@ -304,10 +311,10 @@
       var ps = filas('c_presupuesto'), r = ps.filter(function (x) { return x.contrato === k; })[0], t = ps.filter(function (x) { return x.contrato === 'total'; })[0];
       function card(eb, big, txt, cls) { return h('div', { cls: 'va-card' }, [h('div', { cls: 'va-eyebrow', text: eb }), h('div', { cls: 'va-big' + (cls ? ' ' + cls : ''), text: big }), h('div', { cls: 'va-muted', text: txt })]); }
       el.replaceChildren(h('div', { cls: 'va-cards' }, [
-        card('Acumulado pagado del contrato', mill(r.acumulado), pct(r.pctBases) + ' del monto de las bases (' + mill(r.bases) + '), con ' + r.mesesTranscurridos + ' de 60 meses transcurridos (' + pct(r.pctPlazo) + '). ' + BASES[k].txt),
-        card('Pagado con cargo a 2026', mill(r.pagado2026), k === 'rec' ? 'Diciembre de 2025 a septiembre de 2026 (neto de multas) más el retroactivo del D.A. 2.459 (' + mill(r.retro2026) + ').' : 'Septiembre de 2025 a septiembre de 2026, por la fecha de cada memo de pago.'),
-        card('Deuda 2026 que pasa a 2027', mill(r.deficit), 'Mensualidades de octubre a diciembre (' + mill(r.mensualidades) + (r.mesesEstimados ? ', ' + r.mesesEstimados + ' estimadas' : '') + ')' + (r.diferencias ? ' más diferencias por decreto y bases (' + mill(r.diferencias) + ')' : '') + '.', 'va-deuda'),
-        card('Presupuesto 2026 de la cuenta', mill(t.pagado2026) + ' usado', 'Estimado como lo pagado en 2026 por ambos contratos; restante $0 (DAF informó saldo negativo). Para cerrar 2026 habrían faltado ' + mill(t.deficit) + '; en total habrían hecho falta ' + mill(t.necesario2026) + '.')
+        card('Pagos informados del contrato', mill(r.acumulado), pct(r.pctBases) + ' del monto de las bases (' + mill(r.bases) + '), con ' + r.mesesTranscurridos + ' de 60 meses transcurridos (' + pct(r.pctPlazo) + '). ' + BASES[k].txt),
+        card('Pagos informados con cargo a 2026', mill(r.pagado2026), k === 'rec' ? 'Diciembre de 2025 a septiembre de 2026 (neto de multas) más el retroactivo del D.A. 2.459 (' + mill(r.retro2026) + ').' : 'Septiembre de 2025 a septiembre de 2026, por la fecha de cada memo de pago.'),
+        card('Proyección hacia 2027', mill(r.deficit), 'Servicios pendientes, incluidos los valorizados sin trámite (' + mill(r.mensualidades) + (r.mesesEstimados ? ', ' + r.mesesEstimados + ' estimadas' : '') + ')' + (r.diferencias ? ' más diferencias por decreto y bases (' + mill(r.diferencias) + ')' : '') + '.', 'va-deuda'),
+        card('Proyección conjunta hacia 2027', clp(t.deficit), 'Incluye ' + clp(t.ipc) + ' de IPC sin decreto. Sin ese componente: ' + clp(t.sinIPC) + '. Saldo presupuestario por confirmar con DAF.')
       ]));
     });
 
@@ -422,7 +429,7 @@
     if (!listo(el, ['resumenes'])) return;
     var r = filas('resumenes').filter(function (x) { return x.clave === 'personal'; })[0] || {};
     var p = (r.pendientes || []).map(function (t) { return h('li', { text: t }); });
-    if (r.cierre && !p.length) p = [h('li', { text: 'Cosemar no tiene pendientes: rendición cerrada y saldo devuelto (' + r.cierre.memo + ').' })].concat((r.pendientesDAF || []).map(function (t) { return h('li', { cls: 'va-muted', text: 'Gestión de DAF: ' + t }); }));
+    
     el.replaceChildren.apply(el, p);
   });
 
@@ -442,9 +449,15 @@
   });
 
   // ---------- Bono SUBDERE ----------
+  function resumenBono(r) {
+    var c = r.cierre;
+    if (typeof c === 'string') { try { c = JSON.parse(c); } catch(e) { c = null; } }
+    return Object.assign({},r,{cierre:c && c.memo && c.rendicion && c.pagado != null && c.devuelto != null && c.noPagadoDetalle ? c : null});
+  }
   dash.draw('vs_resumen', function (el) {
     if (!listo(el, ['subdere', 'resumenes'])) return;
     var s = filas('subdere'), r = filas('resumenes').filter(function (x) { return x.clave === 'subdere'; })[0] || {};
+    r = resumenBono(r);
     var nom = s.reduce(function (t, x) { return t + x.nominal; }, 0), resp = s.reduce(function (t, x) { return t + x.respaldado; }, 0);
     function card(eb, big, txt, cls) { return h('div', { cls: 'va-card' }, [h('div', { cls: 'va-eyebrow', text: eb }), h('div', { cls: 'va-big' + (cls ? ' ' + cls : ''), text: big }), h('div', { cls: 'va-muted', text: txt })]); }
     el.replaceChildren(h('div', { cls: 'va-cards' }, [card('Asignado por SUBDERE', clp(r.asignacion), (r.resolucion || '') + '. Ingresó al municipio el ' + fCL(r.ingreso) + '.'),
@@ -460,6 +473,7 @@
   dash.draw('vs_pend', function (el) {
     if (!listo(el, ['resumenes'])) return;
     var r = filas('resumenes').filter(function (x) { return x.clave === 'subdere'; })[0] || {};
+    r = resumenBono(r);
     var p = (r.pendientes || []).map(function (t) { return h('li', { text: t }); });
     if (r.cierre && !p.length) p = [h('li', { text: 'Cosemar no tiene pendientes: rendición cerrada y saldo devuelto (' + r.cierre.memo + ').' })].concat((r.pendientesDAF || []).map(function (t) { return h('li', { cls: 'va-muted', text: 'Gestión de DAF: ' + t }); }));
     el.replaceChildren.apply(el, p);

@@ -15,15 +15,20 @@ const CARPETAS = {
   '1new6tELuK_9HDRqRkvCQaXYunKtBB-zy': '3. POLIZAS',
   '182QnsD9zNaSZkIz_5HPbTvRomvymlgE2': '6. FISCALIZACION AL CONTRATO'
 };
+// Raíz opcional de revisión privada. No persistir sus rutas ni sus documentos en el libro público.
+const extra = (process.env.COSEMAR_EXPEDIENTE_ID || '').trim();
+const crypto = require('crypto');
+const huella = id => crypto.createHash('sha256').update(id).digest('hex');
 
 function leerEstado() { try { return JSON.parse(fs.readFileSync(ESTADO, 'utf8')); } catch (e) { return { desde: '2026-11-20', vistos: {} }; } }
 
 async function archivosPuente(desde) {
-  const u = require('./gmail').puenteURL(); u.searchParams.set('accion', 'drive'); u.searchParams.set('desde', desde); u.searchParams.set('carpetas', Object.keys(CARPETAS).join(','));
+  const u = require('./gmail').puenteURL(); u.searchParams.set('accion', 'drive'); u.searchParams.set('desde', desde); u.searchParams.set('carpetas', Object.keys(CARPETAS).concat(extra || []).join(','));
   const r = await fetch(u, { redirect: 'follow' }); if (!r.ok) throw new Error('Puente Drive respondió ' + r.status);
   const j = await r.json();
   if (j.error) throw new Error('Puente Drive: ' + j.error);
   if (!Array.isArray(j.archivos)) throw new Error('el puente no tiene la función de Drive: hay que actualizar el script (nueva versión de la implementación)');
+  if (j.revisados >= 400) throw new Error('Revisión parcial de Drive. Se alcanzó el límite del puente.');
   return j.archivos;
 }
 
@@ -36,11 +41,28 @@ async function ingestarDrive() {
   const nov = JSON.parse(fs.readFileSync(NOVEDADES, 'utf8'));
   const libro = M.normalizarLibro(require('../datos/semilla.js').concat(require('../pruebas/pagos_confirmados.json'), nov));
   const resumen = { leidos: archivos.length, crear: 0, rectificar: 0, revision: 0, duplicado: 0, omitidos: 0, errores: 0 };
+  resumen.expediente = extra ? 'configurado' : 'pendiente';
+  resumen.revisar = 0;
   archivos.forEach(f => {
+    // Importar documentos nuevos con control humano. Los avisos del expediente adicional
+    // solo indican un recuento y nunca llevan a la web contenido, identificadores o rutas.
+    if (extra && f.raiz === extra) {
+      const clave = 'aux-' + huella(f.id);
+      if (st.vistos[clave] !== f.modificado) {
+        st.vistos[clave] = f.modificado;
+        if (!M.esBorrador(f.nombre)) resumen.revisar++;
+      }
+      return;
+    }
     if (st.vistos[f.id] === f.modificado) { resumen.omitidos++; return; }
     st.vistos[f.id] = f.modificado;
     const cand = M.clasificar({ id: f.id, nombre: f.nombre, ruta: f.ruta || CARPETAS[f.raiz] || '', fecha: (f.modificado || '').slice(0, 10), enlace: f.enlace, origen: 'GitHub · drive:' + f.id + ' · mod:' + f.modificado });
-    if (/fuera del alcance/.test(cand.detalle || '')) { resumen.omitidos++; return; }
+    if (M.esBorrador(f.nombre) || /fuera del alcance/.test(cand.detalle || '')) { resumen.omitidos++; return; }
+    if (cand.modulo === 'Revisión' && cand.hito === 'por_clasificar') {
+      delete st.vistos[f.id]; const key = 'rev-' + huella(f.id);
+      if (st.vistos[key] !== f.modificado) { st.vistos[key] = f.modificado; resumen.revisar++; }
+      return;
+    }
     const r = M.aplicar(libro.concat(nov), cand, new Date().toISOString());
     resumen[r.accion] = (resumen[r.accion] || 0) + 1;
     if (r.accion === 'error') { novedades.push({ tipo: 'Drive', texto: 'No pude clasificar «' + f.nombre + '»: ' + r.motivo + '. Revísalo en la carpeta.', enlace: f.enlace }); return; }
@@ -49,6 +71,7 @@ async function ingestarDrive() {
     const que = r.accion === 'revision' ? 'quedó en revisión (' + r.motivo + ')' : (r.registro.modulo + (r.registro.entidad ? ' ' + r.registro.entidad : '') + (r.registro.hito ? ' · ' + r.registro.hito.replace(/_/g, ' ') : '')) + (r.accion === 'rectificar' ? ' (rectifica una versión anterior)' : '');
     novedades.push({ tipo: 'Drive', texto: 'Documento nuevo en «' + (f.ruta || CARPETAS[f.raiz] || 'Drive') + '»: ' + f.nombre + ' → ' + que + '.', enlace: f.enlace });
   });
+  if (resumen.revisar) novedades.push({tipo:'Drive', texto: resumen.revisar + ' documento(s) para cotejo manual. Los archivos por sí solos no acreditan notificación ni pago.'});
   const hoy = new Date().toISOString().slice(0, 10), d = new Date(hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 2);
   st.desde = d.toISOString().slice(0, 10); st.leido = new Date().toISOString(); st.resumen = resumen;
   const ids = Object.keys(st.vistos); if (ids.length > 5000) ids.slice(0, ids.length - 5000).forEach(k => delete st.vistos[k]);

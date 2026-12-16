@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   var M = {};
-  M.VERSION = '1.2.0';
+  M.VERSION = '1.3.0';
 
   // ---------- Fechas y días hábiles (BA art. 7: inhábiles sábado, domingo y festivos) ----------
   M.FERIADOS = ['2026-01-01','2026-04-03','2026-04-04','2026-05-01','2026-05-21','2026-06-21','2026-06-29','2026-07-16',
@@ -131,10 +131,20 @@
     var m = M.limpiar(t).match(/(ENERO|FEBRERO|MARZO|ABRIL|MAYO|JUNIO|JULIO|AGOSTO|SEPTIEMBRE|SETIEMBRE|OCTUBRE|NOVIEMBRE|DICIEMBRE)\s*(?:DE\s*)?(20\d\d)?/);
     return m ? { mes: MESES[m[1]], anio: m[2] || null } : null;
   };
+  M.esBorrador = function (s) { return /(?:^|[^A-Z])(BORRADOR(?:ES)?|SUPERAD[OA]S?|ANULAD[OA]S?|NO FIRMAD[OA]|SIN FIRMA|PLANTILLA|MODELO|PROYECTO DE DECRETO|NO USAR)(?:[^A-Z]|$)/.test(M.limpiar(s || '')); };
+  M.utmDocumento = function (nombre) {
+    var candidatos = String(nombre).match(/[\d.,]+[ \t]*UTM\b/gi) || [];
+    if (candidatos.length !== 1) return null;
+    var importe = candidatos[0].replace(/\s*UTM$/i,'');
+    if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(importe)) return null;
+    var n = Number(importe.replace(/\./g,'').replace(',','.'));
+    return isFinite(n) && n > 0 && n <= Number.MAX_SAFE_INTEGER ? n : null;
+  };
   M.clasificar = function (doc) { // doc: {id, nombre, ruta, fecha (modificación), enlace, origen, resumen}
     var n = M.limpiar(doc.nombre), ruta = M.limpiar(doc.ruta || ''), todo = n + ' ' + ruta + ' ' + M.limpiar(doc.resumen || '');
     var e = { documento: doc.nombre, respaldo: doc.enlace || null, origen: doc.origen || 'n8n', fecha: doc.fechaActo || doc.fecha || null,
       fechaTipo: doc.fechaActo ? 'Acto acreditado' : (doc.fecha ? 'Fecha de archivo' : 'Sin fecha'), verificacion: 'Reportado', idFuente: doc.id || null };
+    if (M.esBorrador(n+' '+ruta)) return Object.assign(e, { modulo: 'Revisión', clave: 'REV|' + (doc.id || M.hash(n)), detalle: 'Versión de trabajo o superada', verificacion:'En revisión' });
     if (/DISPOSICION FINAL|3447-187-LR24|SANTA INES/.test(todo)) { e.modulo = 'Revisión'; e.clave = 'DOC|' + (doc.id || M.hash(n)); e.detalle = 'Documento del contrato de disposición final (3447-187-LR24): fuera del alcance de este tablero'; e.entidad = null; return e; }
     var num = (n.match(/(?:MEMO(?:RANDUM)?|OFICIO|DECRETO(?: ALC)?|D\.?A\.?)\s*(?:N[°ºO]?\.?\s*)?(\d{1,2}\.?\d{3}|\d{1,4})/) || n.match(/^(\d{3,4})[\. ]+20\d\d/) || [])[1];
     if (num) num = num.replace('.', '');
@@ -144,11 +154,12 @@
     var san = /SANCIONATORI|MULTA|MANIFOLD|REPOSICION|APELACION|DESCARGOS/.test(todo);
     if (san) {
       e.modulo = 'Sanción'; e.entidad = ps ? 'PS' + ('0' + ps).slice(-2) : null;
-      var utm = n.match(/(\d{1,3})\s*UTM/); if (utm) { e.monto = +utm[1]; e.unidadMonto = 'UTM'; }
+      var utm = M.utmDocumento(n); if (utm != null) { e.monto = utm; e.unidadMonto = 'UTM'; }
       if (/MANTENGASE FIRME|MANTIENE FIRME|RESUELVE REPOSICION/.test(n) && /DECRETO|D\.?A\.?/.test(n)) e.hito = 'decreto_final';
       else if (/DEJA FIRME|DEJESE FIRME|QUEDA FIRME|FIRME LA MULTA|MULTA FIRME/.test(n) && /DECRETO|D\.?A\.?/.test(n)) e.hito = 'decreto_firme';
       else if (/RECTIFI/.test(n)) e.hito = 'rectificacion_decreto';
       else if (/DECRETO|^\d{4} - MULTA/.test(n)) e.hito = 'decreto_multa';
+      else if (/SIN DESCARGOS|NO SE PRESENTARON DESCARGOS/.test(n)) e.hito = 'sin_descargos';
       else if (/REPOSICION|APELACION|DESCARGOS/.test(n) && !/INFORME|MEMO/.test(n)) e.hito = /REPOSICION/.test(n) ? 'reposicion_recibida' : 'respuesta_empresa';
       else if (/MEMO/.test(n) && /MANTENER FIRME|REPOSICION/.test(n)) e.hito = 'memo_reposicion';
       else if (/MEMO/.test(n) && /DECRETAR/.test(n)) e.hito = 'memo_secmun';
@@ -163,18 +174,26 @@
       else if (/MANIFOLD/.test(n)) e.hito = 'manifold';
       else if (/OFICIO|GMAIL|MAIL/.test(n)) e.hito = 'comunicacion_empresa';
       else e.hito = null;
+      // El nombre identifica un candidato, nunca acredita recepción, plazos ni efectos.
+      e.verificacion = 'Por verificar';
     } else if (/PIDE OC|SOLICITA OC|SOLICITUD DE OC/.test(n)) { e.modulo = 'Pago'; e.hito = 'memo_oc'; e.entidad = periodo; }
     else if (/SOLICITA PAGO|PIDE PAGO|SOLICITUD DE PAGO/.test(n)) { e.modulo = 'Pago'; e.hito = 'memo_pago'; e.entidad = periodo; }
     else if (/\bOC\b.*3447-\d+-SE\d\d|ORDEN DE COMPRA/.test(n)) { e.modulo = 'Pago'; e.hito = 'oc_emitida'; e.entidad = periodo; num = (n.match(/3447-\d+-SE\d\d/) || [num])[0]; }
     else if (/FACTURA/.test(n) && !/MEMO/.test(n)) { e.modulo = 'Pago'; e.hito = 'factura'; e.entidad = periodo; num = (n.match(/FACTURA\s*(?:N[°º]?\s*)?([\d\.]+)/) || [0, num])[1]; }
     else if (/GPS/.test(n)) { e.modulo = 'Pago'; e.hito = 'informe_gps'; e.entidad = periodo; }
     else if (/RECEP(?:CION)? CONFORME/.test(n)) { e.modulo = 'Pago'; e.hito = 'recepcion_conforme'; e.entidad = periodo; }
-    else if (/COMPROBANTE|DECRETO DE PAGO|EGRESO/.test(n)) { e.modulo = 'Pago'; e.hito = 'pago'; e.entidad = periodo; }
+    else if (/COMPROBANTE|DECRETO DE PAGO|EGRESO/.test(n)) { e.modulo = 'Pago'; e.hito = 'pago'; e.entidad = periodo; e.verificacion = 'Por verificar'; }
     else if (/ENDOSO|POLIZA|GARANTIA|RESPONSABILIDAD CIVIL/.test(n)) { e.modulo = 'Vencimiento'; e.hito = 'documento'; e.entidad = /RESPONSABILIDAD CIVIL|\bRC\b/.test(n) ? 'SEG-RC' : 'GAR-FC'; num = (n.match(/\b(22\d{7})\b/) || [0, num])[1]; }
     else if (/REVISION TECNICA|PERMISO DE CIRCULACION|SOAP|SEGURO OBLIGATORIO/.test(n)) { e.modulo = 'Vencimiento'; e.hito = /REVISION/.test(n) ? 'revision_tecnica' : /PERMISO/.test(n) ? 'permiso_circulacion' : 'soap'; var mv = n.match(/\bM-?\s?(\d{3})\b/) || n.match(/MOVIL\s*(\d{3})/); e.entidad = mv ? 'M-' + mv[1] : null; }
     else { e.modulo = 'Revisión'; e.entidad = null; e.hito = null; }
     e.numero = num || null;
     e.clave = (e.modulo === 'Sanción' ? 'SAN' : e.modulo === 'Pago' ? 'PAG' : e.modulo === 'Vencimiento' ? 'VEN' : 'DOC') + '|' + (e.entidad || '?') + '|' + (e.hito || '?') + '|' + (num || M.hash(n));
+    if (e.modulo === 'Sanción' || e.hito === 'pago') {
+      e.clave = 'REV|' + (doc.id || M.hash(n + ruta));
+      e.detalle = 'Validar expediente y fecha del acto. Posible hito ' + (e.hito || 'sin clasificar');
+      e.modulo = 'Revisión'; e.verificacion = 'En revisión'; e.hito = 'por_clasificar';
+      return e;
+    }
     e.detalle = (num ? 'N° ' + num + ' · ' : '') + (doc.ruta ? 'Ruta: ' + doc.ruta : '');
     return e;
   };
@@ -188,6 +207,7 @@
 
   // ---------- Derivación: sanciones ----------
   function vig(evs, mod) { return evs.filter(function (e) { return e.modulo === mod && e.vigente !== false; }); }
+  function confirmado(e) { return !!(e && e.verificacion === 'Acreditado' && e.fechaTipo === 'Acto acreditado' && e.fecha && tieneRespaldo(e) && !M.esBorrador(e.documento)); }
   function acredita(e) { return e.verificacion === 'Acreditado' || e.verificacion === 'Reportado'; }
   function tieneRespaldo(e) { return !!(e.respaldo || e.documento); }
   function porFecha(a, b) { return (a.fecha || '9999') < (b.fecha || '9999') ? -1 : (a.fecha || '9999') > (b.fecha || '9999') ? 1 : 0; }
@@ -196,7 +216,7 @@
     vig(eventos, 'Sanción').forEach(function (e) { (g[e.entidad] = g[e.entidad] || []).push(e); });
     return Object.keys(g).sort().map(function (id) {
       var evs = g[id].slice().sort(function (a, b) { return porFecha(a, b) || (M.H_SAN[a.hito] ? M.H_SAN[a.hito].orden : 0) - (M.H_SAN[b.hito] ? M.H_SAN[b.hito].orden : 0); });
-      var val = evs.filter(function (e) { return M.H_SAN[e.hito] && acredita(e) && tieneRespaldo(e); });
+      var val = evs.filter(function (e) { return M.H_SAN[e.hito] && !M.esBorrador(e.documento) && acredita(e) && tieneRespaldo(e); });
       // Último estado acreditado: el hito más reciente por fecha (a igual fecha, el de mayor orden). Un cierre o cobro es terminal.
       var ult = val.slice().sort(function (a, b) { return porFecha(a, b) || M.H_SAN[a.hito].orden - M.H_SAN[b.hito].orden; }).pop() || null;
       var term = val.filter(function (e) { return e.hito === 'cobro_efectivo' || e.hito === 'cierre_sin_multa'; }).sort(porFecha).pop(); if (term) ult = term;
@@ -210,34 +230,47 @@
       s.montos = { propuesto: monto(['informe_tecnico', 'memo_secmun']), decretado: monto(['decreto_multa', 'decreto_final', 'rectificacion_decreto', 'decreto_firme']), cobrado: monto(['cobro_efectivo']), derivado: monto(['derivacion_cobro']) };
       var notif = ultimo('notificacion') || ultimo('publicacion_mp'); s.notificacion = notif ? { fecha: notif.fecha, fechaTipo: notif.fechaTipo, documento: notif.documento, respaldo: notif.respaldo } : null;
       s.plazo = plazoSancion(s, ult, ultimo, hoy);
-      // BA 184 vencido sin recurso: la multa queda firme (BA 187). Siguiente: decreto que la deja firme y cobro en la factura más próxima (BA 188 a).
+      // Una fecha de archivo o un plazo vencido no constituyen firmeza.
       if (ult && (ult.hito === 'notificacion' || ult.hito === 'publicacion_mp') && s.plazo.estado === 'vencido') {
         s.plazo.quien = 'Empresa'; s.reposicionVencida = true;
-        s.siguiente = 'Plazo de reposición vencido sin recurso (BA 184): solicitar el decreto que deja firme la multa (BA 187) y derivar a cobro en la factura más próxima (BA 188 a)';
+        s.siguiente = 'Verificar notificación, recursos y resolución de firmeza antes de instruir cualquier descuento';
         s.unidad = 'Unidad Técnica (Edgar Ortega) → Secretaría Municipal';
       }
-      s.cargosNotificados = M.cargosNotificados(val);
+      var cargos = val.filter(function(e){return e.hito === 'oficio_cargos' && confirmado(e);}).sort(porFecha).pop();
+      s.cargosNotificados = !!cargos;
+      var plazoCargos = cargos && plazoSancion(s, cargos, ultimo, hoy);
+      s.puedeProponer178 = !!(cargos && plazoCargos.estado === 'vencido' &&
+        !evs.some(function(e){ return e.hito === 'respuesta_empresa' && (!e.fecha || e.fecha >= cargos.fecha); }) &&
+        (ult.hito === 'oficio_cargos' || (ult.hito === 'sin_descargos' && confirmado(ult) && ult.fecha > plazoCargos.vence && ult.fecha <= hoy)));
+      if (ult && ult.hito === 'sin_descargos' && !s.puedeProponer178) s.siguiente = 'Revisar notificación, plazo y constancia de descargos antes de continuar';
       if (ult && (ult.hito === 'comunicacion_empresa' || ult.hito === 'oficio_cargos') && s.plazo.estado === 'vencido') {
         s.unidad = 'Unidad Técnica (Edgar Ortega)';
         // BA 178 exige que los cargos (infracción, hechos y monto, BA 176) se hayan notificado y que hayan vencido los 5 días hábiles del BA 177.
-        s.siguiente = s.cargosNotificados ? 'Plazo de descargos vencido sin descargos (BA 177): constancia y memo a Secretaría Municipal que solicita el decreto (BA 178)'
+        s.siguiente = s.puedeProponer178 ? 'Plazo de descargos vencido sin descargos (BA 177): constancia y memo a Secretaría Municipal que solicita el decreto (BA 178)'
           : 'Plazo vencido de una comunicación SIN cargos notificados: no procede el decreto. Ratificación (BA 145), informe fundado (BA 172) y oficio con infracción, hechos y monto (BA 176)';
       }
       if (ult && ult.hito === 'requerimiento' && s.plazo.estado === 'vencido') {
         s.unidad = 'Unidad Técnica (Edgar Ortega)';
         s.siguiente = 'Plazo del requerimiento vencido (BA 144): verificar cumplimiento; si no consta, ratificación (BA 145), informe fundado (BA 172) y oficio de cargos (BA 176). Aún no procede el decreto';
       }
-      // Multa firme sin cobro acreditado: el descuento es requisito del memo de pago de la factura en que se imputa.
-      s.firme = !s.cerrada && !!s.montos.decretado && (s.reposicionVencida || ['decreto_final', 'rectificacion_decreto', 'comunicacion_final', 'sin_reposicion', 'decreto_firme', 'derivacion_cobro'].indexOf(ult && ult.hito) >= 0);
+      // Conciliar una instrucción citada antes de plantear un nuevo descuento.
+      s.firme = !s.cerrada && !!s.montos.decretado && !!ult && confirmado(ult) && ['decreto_firme','decreto_final','rectificacion_decreto','comunicacion_final','derivacion_cobro'].indexOf(ult.hito) >= 0;
+      s.revisarFirmeza = !s.cerrada && !!s.montos.decretado && !s.firme;
+      if (!s.cerrada && evs.some(function(e){return e.hito === 'derivacion_cobro';})) {
+        s.siguiente = 'Conciliar la instrucción y el descuento registrado con DAF. Verificar el egreso antes de cerrar y evitar una segunda derivación';
+        s.plazo = {estado:'por verificar', regla:'BA 188', falta:'Comprobante del descuento efectivo pendiente de cotejo'};
+      } else if (s.revisarFirmeza && ult && /^(notificacion|publicacion_mp|sin_reposicion|decreto_firme|decreto_final|rectificacion_decreto|comunicacion_final)$/.test(ult.hito)) {
+        s.siguiente = 'Verificar notificación, recursos y firmeza documental antes del descuento';
+      }
       s.cobroEn = (meta[id] && meta[id].cobroEn) || null;
       return s;
     });
   };
   // Cargos notificados (BA 176): hay oficio de cargos, o una comunicación a la empresa posterior a un informe técnico con monto.
   M.cargosNotificados = function (val) {
-    if (val.some(function (e) { return e.hito === 'oficio_cargos'; })) return true;
-    var inf = val.filter(function (e) { return e.hito === 'informe_tecnico' && e.monto != null && e.fecha; }).map(function (e) { return e.fecha; }).sort()[0];
-    return !!inf && val.some(function (e) { return e.hito === 'comunicacion_empresa' && e.fecha && e.fecha >= inf; });
+    return val.some(function(e) { return e.hito === 'oficio_cargos' && confirmado(e); });
+
+
   };
   function unidadSiguiente(h) {
     var o = M.H_SAN[h].orden, nx = M.HITOS_SAN[o + 1];
@@ -255,10 +288,10 @@
     function p(regla, base, n, quien) {
       if (!base || !base.fecha) return { estado: 'por verificar', regla: regla, falta: 'Falta la fecha de ' + (base ? M.H_SAN[base.hito].nombre.toLowerCase() : 'inicio del cómputo') };
       if (base.fechaTipo !== 'Acto acreditado') {
-        // Con fecha de archivo, el acto no puede ser posterior al archivo que lo contiene: si el plazo ya venció contado desde esa fecha, venció de todos modos.
-        if (base.fechaTipo === 'Fecha de archivo') { var vc = M.sumarHabiles(M.sumarDias(base.fecha, 1), n);
+        // Solo el requerimiento admite una alerta orientativa por fecha de archivo.
+        if (base.hito === 'requerimiento' && base.fechaTipo === 'Fecha de archivo') { var vc = M.sumarHabiles(M.sumarDias(base.fecha, 1), n);
           if (M.diasHabilesEntre(hoy, vc) < 0) return { estado: 'vencido', regla: regla, vence: vc, diasHabiles: M.diasHabilesEntre(hoy, vc), quien: quien, base: base.clave, cota: true,
-            nota: 'Vencido a más tardar el ' + cl(vc) + ' (contado desde la fecha del archivo, ' + cl(base.fecha) + '; la notificación real no puede ser posterior)' }; }
+            nota: 'Fecha estimada ' + cl(vc) + ' según archivo. Confirmar la fecha del acto antes de avanzar' }; }
         return { estado: 'por verificar', regla: regla, falta: 'La fecha disponible (' + base.fecha + ') es ' + (base.fechaTipo || 'no acreditada').toLowerCase() + ': falta la constancia de ' + M.H_SAN[base.hito].nombre.toLowerCase() + ' con fecha cierta', referencia: base.fecha };
       }
       var ini = M.sumarDias(base.fecha, 1); // BA 180 y 182: se entiende practicada 24 horas después
@@ -269,7 +302,7 @@
     if (s.cerrada) return { estado: 'no aplica', regla: 'Proceso cerrado' };
     switch (ult.hito) {
       case 'manifold': return { estado: 'por verificar', regla: 'BA 176–177', falta: 'Falta la constancia de comunicación del manifold a Cosemar (inicio de los 5 días hábiles de descargos)' };
-      case 'comunicacion_empresa': return p('BA 177 · 5 días hábiles para descargos', ult, 5, 'Empresa');
+      case 'comunicacion_empresa': return s.eventos.some(function(e){return e.hito === 'informe_tecnico' && e.monto != null;}) ? {estado:'por verificar', regla:'BA 176', falta:'Confirmar notificación de cargos. Una comunicación general no inicia el cómputo.'} : p('Plazo orientativo de comunicación', ult, 5, 'Empresa');
       case 'requerimiento': return p('BA 144 · plazo del requerimiento (' + (ult.plazo || 5) + ' días hábiles)', ult, ult.plazo || 5, 'Empresa');
       case 'ratificacion': return { estado: 'por verificar', regla: 'BA 176', falta: 'Falta el oficio que notifica la infracción, los hechos y el monto (inicio de los 5 días hábiles de descargos)' };
       case 'oficio_cargos': return p('BA 177 · 5 días hábiles para descargos', ult, 5, 'Empresa');

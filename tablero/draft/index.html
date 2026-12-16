@@ -310,10 +310,10 @@
   <section id="disposicion" class="va-sec">
   <div class="va-eyebrow">Contrato de disposición final · P.P. 104/2024 · ID 3447-187-LR24 · contrato distinto del de recolección</div>
   <h3 id="h-df">Disposición final: lo tramitado calza con las toneladas, pero el pago llega tarde</h3>
-  <p>Entre enero de 2025 y <b data-draw="vf_ultimo" data-source="c_df_resumen" data-field="ultimoMes" data-row="0">—</b> se tramitaron <b data-draw="vf_tram" data-source="c_df_resumen" data-field="tramitado" data-row="0">—</b> por <b data-draw="vf_ton" data-source="c_df_resumen" data-field="toneladas" data-row="0">—</b> toneladas, y cada mes coincide con toneladas × tarifa vigente × 1,19 (diferencia total <b data-draw="vf_dif" data-source="c_df_resumen" data-field="diferencia" data-row="0">—</b>). <b class="va-deuda" data-draw="vf_sinmemo" data-source="c_df_resumen" data-field="mesesSinMemo" data-row="0">—</b> mes(es) siguen pendientes de pago (<b class="va-deuda" data-draw="vf_sinmemomonto" data-source="c_df_resumen" data-field="sinMemo" data-row="0">—</b>); el resto está pagado según el encargado del contrato (18-11-2026). En 2025 el memo de pago llegó hasta <b data-draw="vf_maxlag" data-source="c_df_resumen" data-field="maxAtraso" data-row="0">—</b> meses después del servicio. La tarifa vigente es <b data-draw="vf_tarifa" data-source="c_df_resumen" data-field="tarifaVigente" data-row="0">—</b> neto por tonelada.</p>
+  <p>Entre enero de 2025 y <b data-draw="vf_ultimo" data-source="c_df_resumen" data-field="ultimoMes" data-row="0">—</b> se tramitaron <b data-draw="vf_tram" data-source="c_df_resumen" data-field="tramitado" data-row="0">—</b> por <b data-draw="vf_ton" data-source="c_df_resumen" data-field="toneladas" data-row="0">—</b> toneladas, la diferencia frente al cálculo por tonelaje solo incluye meses con monto tramitado (total <b data-draw="vf_dif" data-source="c_df_resumen" data-field="diferencia" data-row="0">—</b>). <b class="va-deuda" data-draw="vf_sinmemo" data-source="c_df_resumen" data-field="mesesSinMemo" data-row="0">—</b> mes(es) pendientes, incluyendo servicios valorizados sin trámite confirmado (<b class="va-deuda" data-draw="vf_sinmemomonto" data-source="c_df_resumen" data-field="sinMemo" data-row="0">—</b>). El resto está pagado según el encargado del contrato (18-11-2026). En 2025 el memo de pago llegó hasta <b data-draw="vf_maxlag" data-source="c_df_resumen" data-field="maxAtraso" data-row="0">—</b> meses después del servicio. La tarifa vigente es <b data-draw="vf_tarifa" data-source="c_df_resumen" data-field="tarifaVigente" data-row="0">—</b> neto por tonelada.</p>
 
   <h4 id="h-df-pagos">Monto de cada mes de servicio y meses hasta el memo de pago</h4>
-  <p class="va-muted">Barras: monto bruto tramitado. Rojo: mes pendiente de pago. El número sobre cada barra son los meses entre el servicio y el memo de pago; las facturas vencen a 30 días.</p>
+  <p class="va-muted">Barras: monto bruto tramitado o valorizado si falta el trámite. Rojo: mes pendiente de pago. El número sobre cada barra son los meses entre el servicio y el memo de pago; las facturas vencen a 30 días.</p>
   <div id="graf-df-pagos" data-draw="vf_pagos" data-source="c_df_mes">—</div>
   <div class="va-legend"><span><span class="va-key" data-draw="vf_k0"></span>Pagado</span><span><span class="va-key va-k-deuda" style="opacity:.8"></span>Pendiente de pago</span></div>
 
@@ -325,7 +325,7 @@
   <h4 id="h-df-anual">Resumen por año</h4>
   <div class="va-wrap">
     <table class="va-tbl" id="tbl-df-anual" data-source="c_df_anual" data-row-key="clave">
-      <thead><tr><th data-field="clave">Año</th><th data-field="meses">Meses</th><th data-field="toneladas">Toneladas</th><th data-field="promedio">Promedio t/mes</th><th data-field="proyeccion">Promedio en el acto</th><th data-field="tramitado">Tramitado</th><th data-field="diferencia">Diferencia con toneladas × tarifa</th><th data-field="sinMemo">Pendiente de pago</th><th data-field="atrasoMedio">Meses hasta memo de pago (promedio)</th></tr></thead>
+      <thead><tr><th data-field="clave">Año</th><th data-field="meses">Meses</th><th data-field="toneladas">Toneladas</th><th data-field="promedio">Promedio t/mes</th><th data-field="proyeccion">Promedio en el acto</th><th data-field="tramitado">Tramitado</th><th data-field="diferencia">Diferencia con toneladas × tarifa</th><th data-field="sinMemo">Pendiente valorizado</th><th data-field="atrasoMedio">Meses hasta memo de pago (promedio)</th></tr></thead>
       <tbody data-draw="vf_anual"></tbody>
     </table>
   </div>
@@ -355,7 +355,7 @@
 
   <details>
     <summary>Cómo se leen estas cifras</summary>
-    <p class="va-muted">Todo sale del libro de control, que se actualiza solo cada hora con lo que llega a Gmail (correos, manifolds y certificados). «Sin antecedentes» significa que el libro no tiene el documento, no que el hito no ocurrió. Un hito solo cuenta como acreditado si trae respaldo y no está «por verificar». Los plazos se calculan en días hábiles desde 24 horas después de una notificación con fecha cierta (bases, art. 7, 177 a 186). Las fechas del inventario del 22-09-2026 son fechas de archivo, no del acto.</p>
+    <p class="va-muted">El tablero combina el libro de control, archivos y revisiones automáticas. La fecha de ejecución solo indica cuándo se consultaron las fuentes. «Sin antecedentes» significa que el libro no tiene el documento, no que el hito no ocurrió. Un hito solo cuenta como acreditado si trae respaldo y no está «por verificar». Los plazos se calculan en días hábiles desde 24 horas después de una notificación con fecha cierta (bases, art. 7, 177 a 186). Las fechas del inventario del 22-09-2026 son fechas de archivo, no del acto.</p>
   </details>
   </section>
 </article>

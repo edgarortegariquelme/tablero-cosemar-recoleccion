@@ -22,7 +22,7 @@ function seleccionar(manifolds, enviados, ahora) {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false, weekday: 'short' });
   const p = Object.fromEntries(f.formatToParts(ahora).map(x => [x.type, x.value]));
   const hoy = p.year + '-' + p.month + '-' + p.day, hora = +p.hour % 24;
-  if (/Sat|Sun/.test(p.weekday) || hora < 8 || hora >= 18) return { enviar: false, motivo: 'fuera de horario hábil', items: [], hoy };
+  if (!require('../motor/motor').esHabil(hoy) || /Sat|Sun/.test(p.weekday) || hora < 8 || hora >= 18) return { enviar: false, motivo: 'fuera de horario hábil', items: [], hoy };
   const items = (manifolds || []).filter(deRecoleccion).filter(m => (m.vence && m.vence < hoy) || dias(m.fecha, hoy) >= DIAS_MINIMOS)
     .filter(m => !enviados[m.id] || dias(enviados[m.id], hoy) >= CADA_DIAS);
   return { enviar: items.length > 0, motivo: items.length ? items.length + ' manifold(s)' : 'sin manifolds por recordar', items, hoy };
@@ -45,11 +45,13 @@ function correo(items, hoy, app) {
 function cierresDeRecordatorio(texto) {
   const out = [];
   String(texto || '').split(/\n/).forEach(l => {
-    const id = (l.match(/MF-\d{4}-[0-9A-Za-z]+/) || [])[0], pag = (l.match(/p[áa]g(?:ina)?\.?\s*(\d{1,3})/i) || [])[1];
+    const ref = l.trim().match(/^(MF-\d{4}-[0-9A-Za-z]+|p[áa]g(?:ina)?\.?\s*\d{1,3})\s*:\s*(.+)$/i);
+    if (!ref) return;
+    const id = /^MF-/i.test(ref[1]) ? ref[1] : null, pag = id ? null : ref[1].match(/\d+/)[0];
     if (!id && !pag) return;
-    const abierto = /\babiert|\bno\s+(?:est[aá]\s+)?cerrad|\bpendiente|\bfalta/i.test(l), cerrado = !abierto && /cerrad|se\s+cierra|atendid|subsanad/i.test(l);
+    const cerrado = /^(?:cerrad[oa]|se da por cerrad[oa]|se cierra|subsanad[oa]|atendid[oa])\.?$/i.test(ref[2]);
     out.push({ id: id || null, pagina: pag || null, cerrado, texto: l.trim().slice(0, 200) });
   });
-  return out;
+  return out.filter(x => out.filter(y => x.id ? x.id === y.id : x.pagina === y.pagina).length === 1);
 }
 module.exports = { ITS, ASUNTO, ES_RECORDATORIO, seleccionar, correo, cierresDeRecordatorio, deRecoleccion };

@@ -30,7 +30,13 @@ function paginaManifold(t) {
     || t.match(/manifol?d?\s*(?:n[°º]\s*)?(\d{1,3})\b(?![-/.]\d)/i) || t.match(/respaldo en p[áa]g(?:ina)?\.?\s*(\d{1,3})/i);
   return m ? m[1] : null;
 }
-const CIERRA = /se da(?:n)? por cerrad|cierre de (?:las )?observaciones|se acoge|son acogidos|dar(?:\s+por)? cerrad|cierre del proceso|estado\s*:\s*cerrad|v[°º.]?\s*b[°º.]?\s*(?:al|para el)\s+cierre|fecha de cierre|se cierra (?:la|el) (?:solicitud|requerimiento|manifold)|\bdando por cerrad|\bda(?:n)? por (?:atendid|subsanad|cerrad)|(?:se|esta ITS) acoge(?:n)? (?:las )?(?:medidas|descargos|antecedentes)|queda(?:n)? cerrad/i;
+// Solo el texto propio de una confirmación explícita permite cerrar.
+function cierreExpreso(texto) {
+  const t = propio(texto).split(/\n\s*>/)[0];
+  if (/[?¿]|\b(?:no|pendiente|abiert[oa]|falta|cuando|si|sujeto|condicionado|solicitamos)\b/i.test(t)) return false;
+  if (/(?:\bse da por atendida|\bdando por cerrada|\bse da por cerrada) la solicitud\.?\s*$/i.test(t.trim())) return true;
+  return /(?:^|\n)\s*(?:estado\s*:\s*)?(?:cerrad[oa]|se da por cerrad[oa]|se cierra|queda cerrad[oa])\.?\s*(?:\n|$)/i.test(t);
+}
 // Plazo que fija la ITS en su texto: «plazo máximo de 5 días», «no superior a 5 días hábiles». Sin «hábiles» son corridos (BA 7).
 const plazoEn = t => { const x = (t || '').match(/plazo[^.]{0,40}?(\d{1,3})\s*d[ií]as(\s+h[aá]biles)?/i); return x ? { dias: +x[1], unidad: x[2] ? 'hábiles' : 'corridos' } : null; };
 // Constancia en el libro manifold sin número de página («Se deja constancia … en el libro Manifold»).
@@ -82,7 +88,7 @@ function imagenRT(adj, movil) {
 function clasificar(m, st, novedades) {
   // Solo cuentan Cosemar/Grupo EBI y la municipalidad (fuera avisos automáticos, p. ej. notificaciones de GitHub).
   if (empresaDe(m.de.correo) === 'Otro' || /noreply|no-reply|notifications@/i.test(m.de.correo)) return;
-  if (/^Control Cosemar$/i.test(m.de.nombre || '') || /^Cosemar · \d/.test(m.asunto || '')) return;   // los propios avisos del sistema
+  if (/^Control Cosemar$/i.test(m.de.nombre || '') || /^Cosemar · (?:\d|paso siguiente )/.test(m.asunto || '')) return;   // los propios avisos del sistema
   if (empresaDe(m.de.correo) === 'DMAO' && INFORME_PROPIO.test(limpiarAsunto(m.asunto))) return;   // informes que las tareas de Claude se envían a Edgar (no son correos del contrato)
   // Informes que Edgar se envía a sí mismo desde su Gmail (tareas de Claude): «Cosemar · Informe 15-12 · …», «Cosemar · Urgente: …».
   if (/@gmail\.com$/i.test(m.de.correo) && (AUTOINFORME.test(limpiarAsunto(m.asunto)) || (typeof m.para === 'string' && m.para !== '' && m.para.split(',').map(x => x.trim()).filter(Boolean).every(x => x.toLowerCase() === m.de.correo)))) return;
@@ -91,12 +97,12 @@ function clasificar(m, st, novedades) {
   // Respuesta de la ITS al recordatorio de cierre de manifolds (acciones/recordatorio_its.js): una línea por manifold.
   const REC = require('./recordatorio_its.js');
   if (REC.ES_RECORDATORIO.test(asunto)) {
-    if (!/hgomez@maho\.cl/i.test(m.de.correo)) return;   // el propio recordatorio u otra copia: no es un correo del contrato
+    if (!/^hgomez@maho\.cl$/i.test(m.de.correo)) return;   // el propio recordatorio u otra copia: no es un correo del contrato
     REC.cierresDeRecordatorio(propio(m.texto)).filter(x => x.cerrado).forEach(x => {
-      const anio = hoy.slice(0, 4), k = Object.keys(st.manifolds).find(z => (x.id && st.manifolds[z].id === x.id) || (x.pagina && st.manifolds[z].pagina === x.pagina && z.slice(0, 4) === anio));
+      const anio = hoy.slice(0, 4), k = Object.keys(st.manifolds).find(z => (x.id && st.manifolds[z].id === x.id) || (!x.id && x.pagina && st.manifolds[z].pagina === x.pagina && z.slice(0, 4) === anio));
       const mf = k ? st.manifolds[k] : (st.manifolds['cierre-' + (x.id || anio + '-' + x.pagina)] = { id: x.id || 'MF-' + anio + '-' + x.pagina.padStart(2, '0'), fecha: hoy, pagina: x.pagina || '?', motivo: '(cierre informado por la ITS)', tipo: 'Cierre', soloCierre: true, respaldo: enlace });
       if (mf.estado === 'Cerrado' && !mf.soloCierre) return;
-      mf.estado = 'Cerrado'; mf.cierre = hoy; mf.nota = (mf.nota ? mf.nota + ' · ' : '') + 'Cerrado por la ITS el ' + hoy.split('-').reverse().join('-') + ' en respuesta al recordatorio: «' + x.texto + '»';
+      mf.respaldoCierre = enlace; mf.estado = 'Cerrado'; mf.cierre = hoy; mf.nota = (mf.nota ? mf.nota + ' · ' : '') + 'Cerrado por la ITS el ' + hoy.split('-').reverse().join('-') + ' en respuesta al recordatorio: «' + x.texto + '»';
       novedades.push({ tipo: 'Manifold', texto: 'La ITS cerró ' + mf.id + (mf.pagina && mf.pagina !== '?' ? ' (pág. ' + mf.pagina + ')' : '') + ' en respuesta al recordatorio: ' + x.texto, enlace });
     });
     return;
@@ -122,18 +128,18 @@ function clasificar(m, st, novedades) {
   let pagina = (/hgomez@maho\.cl/i.test(m.de.correo) && paginaManifold(cuerpo)) || paginaManifold(textoMf);
   // Un manifold ya registrado en este mismo hilo (la ITS suele cerrar respondiendo en el hilo de la solicitud).
   const kHilo = Object.keys(st.manifolds).find(x => (st.manifolds[x].respaldo || '').endsWith('/' + m.hilo));
-  const esITS = /hgomez@maho\.cl/i.test(m.de.correo);
+  const esITS = /^hgomez@maho\.cl$/i.test(m.de.correo);
   // Correo interno del municipio (los destinatarios no incluyen a Cosemar): no es una anotación comunicada a la empresa.
   const interno = emp === 'DMAO' && typeof m.para === 'string' && m.para !== '' && !/grupoebi\.cl|cosemar\.cl/i.test(m.para);
   if (kHilo || (!interno && (pagina || /manifold/i.test(textoMf) || (esITS && CONSTANCIA_MF.test(cuerpo))))) {
     const k = pagina ? hoy.slice(0, 4) + '-' + pagina : kHilo || hoy.slice(0, 4) + '-' + m.hilo;
     const mf = st.manifolds[k] || (kHilo && st.manifolds[kHilo]);
-    if (mf && mf.estado !== 'Cerrado' && emp === 'DMAO' && CIERRA.test(cuerpo)) {
+    if (mf && mf.estado !== 'Cerrado' && esITS && cierreExpreso(cuerpo)) {
       mf.estado = 'Cerrado'; mf.cierre = fechaCierre(cuerpo, hoy); mf.nota = (mf.nota || '') + ' · Cerrado por ' + nombreDe(m.de) + ' el ' + mf.cierre.split('-').reverse().join('-') + ': ' + resumen(m.texto).slice(0, 160);
       novedades.push({ tipo: 'Manifold', texto: 'Manifold ' + (mf.pagina && mf.pagina !== '?' ? 'pág. ' + mf.pagina + ' ' : '') + 'cerrado el ' + mf.cierre.split('-').reverse().join('-') + ': ' + mf.motivo + '.', enlace });
     }
     if (!mf) {
-      const cerrado = CIERRA.test(cuerpo);
+      const cerrado = esITS && cierreExpreso(cuerpo);
       const pl = esITS ? plazoEn(cuerpo) : null;
       st.manifolds[k] = { id: 'MF-' + hoy.slice(0, 4) + '-' + (pagina ? pagina.padStart(2, '0') : 'X' + m.hilo.slice(-4)), fecha: hoy, pagina: pagina || '?', motivo: asunto,
         plazoDias: pl ? pl.dias : null, plazoUnidad: pl ? pl.unidad : null,
@@ -148,9 +154,16 @@ function clasificar(m, st, novedades) {
   const deMuni = emp === 'DMAO', rutina = RUTINA.test(asunto);
   // En una respuesta («RE: Solicitud de …») el asunto es de quien escribió primero: lo que pide Cosemar se lee solo en su texto propio.
   const respuesta = /^\s*(re|rv|resp)\s*:/i.test(m.asunto || '');
-  const estado = rutina ? 'Informativo' : deMuni ? (CIERRA.test(cuerpo) ? 'Cerrado' : 'En curso') : PIDE.test((respuesta ? '' : asunto + ' ') + resumen(m.texto)) ? 'Responder' : 'Revisar';
+  const estado = rutina ? 'Informativo' : deMuni ? (cierreExpreso(cuerpo) ? 'Cerrado' : 'En curso') : PIDE.test((respuesta ? '' : asunto + ' ') + resumen(m.texto)) ? 'Responder' : 'Revisar';
   const urgencia = rutina ? 'Baja' : SANCION.test(asunto) || /orden de compra|\bOC\b|factura|pago/i.test(asunto) ? 'Alta' : 'Media';
   st.correos[m.hilo] = { fecha: hoy, contacto: nombreDe(m.de), empresa: emp, tema: asunto, contrato, urgencia, estado, nota: resumen(m.texto), hilo: m.hilo };
+  // Conservar fecha de la recepción original cuando se acusa recibo en el mismo hilo.
+  const inf = asunto.match(/^INFORME POR LOS SERVICIOS MES DE ([A-ZÁÉÍÓÚ]+) (20\d\d)\b/i);
+  if (prev && prev.informe) st.correos[m.hilo].informe = prev.informe;
+  if (inf && !respuesta && emp === 'Cosemar' && contrato === 'Recolección') {
+    const mes = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ').indexOf(inf[1].toLowerCase()) + 1;
+    if (mes) st.correos[m.hilo].informe = { periodo: inf[2] + '-' + String(mes).padStart(2, '0'), fecha: hoy };
+  }
   if (!rutina && !deMuni && (!prev || prev.fecha < hoy || prev.estado !== estado)) novedades.push({ tipo: 'Correo', texto: nombreDe(m.de) + ' (' + emp + '): ' + asunto + ' — ' + resumen(m.texto).slice(0, 140), enlace });
 }
 

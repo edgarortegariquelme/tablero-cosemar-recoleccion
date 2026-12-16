@@ -30,10 +30,10 @@ if (Object.keys(G).every(k => fs.existsSync(path.join(NOT, k + '.json')))) {
     const c = JSON.parse(fs.readFileSync(path.join(__dirname, 'auto/ultima_corrida.json'), 'utf8'));
     const t = new Date(c.corrida), dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(t);
     const hora = t.toLocaleTimeString('es-CL', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit' });
-    const ok = /^ok/.test(c.gmail || ''), drv = /^ok/.test(c.drive || '');
+    const gmailOk = /^ok/.test(c.gmail || ''), drv = /^ok/.test(c.drive || ''), ok = gmailOk && drv;
     libro.push({ clave: ok ? 'SIS|vigilante' : 'ERR|vigilante', modulo: ok ? 'Sistema' : 'Error', entidad: 'sincronizacion', hito: ok ? 'ultima_exitosa' : 'falla_lectura', fecha: dia,
-      fechaTipo: 'Acto acreditado', verificacion: 'Acreditado', documento: ok ? 'Revisión automática (GitHub Actions)' : 'La última revisión automática no pudo leer Gmail',
-      detalle: 'Corrida ' + dia + ' ' + hora + ' · Gmail: ' + (ok ? 'ok' : c.gmail) + ' · Drive: ' + (drv ? 'ok' : (c.drive || 'sin dato')) + ' · alertas abiertas: ' + ((c.alertas || {}).total ?? '—'),
+      fechaTipo: 'Acto acreditado', verificacion: 'Acreditado', documento: ok ? 'Revisión automática (GitHub Actions)' : 'La última revisión automática no confirmó ambas fuentes',
+      detalle: 'Corrida ' + dia + ' ' + hora + ' · Gmail: ' + (gmailOk ? 'ok' : c.gmail) + ' · Drive: ' + (drv ? 'ok' : (c.drive || 'sin dato')) + ' · alertas abiertas: ' + ((c.alertas || {}).total ?? '—'),
       origen: 'GitHub Actions · vigilante', vigente: true, version: 1 });
   } catch (e) {}
   const esc = s => typeof s === 'string' ? s.replace(/([_|$.\\])/g, '\\$1') : s;

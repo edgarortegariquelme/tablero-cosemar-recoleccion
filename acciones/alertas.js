@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DOCS = path.join(__dirname, '../docs');
 
-function alertas(fechaHoy) {
+function alertas(fechaHoy, calculo = 'c_alertas') {
   const man = JSON.parse(fs.readFileSync(path.join(DOCS, 'data/manifiesto.json'), 'utf8'));
   const raw = {}; Object.keys(man.archivos).forEach(id => { raw[id] = JSON.parse(fs.readFileSync(path.join(DOCS, man.archivos[id]), 'utf8')); });
   const ld = {}, cc = {}, cache = {};
@@ -21,7 +21,7 @@ function alertas(fechaHoy) {
   ctx.window = ctx; ctx.dash = { data, loader: (i, o) => ld[i] = o, calc: (i, o) => cc[i] = o, draw() {}, params: () => ({}), setParams() {}, setLink() {}, colors: ['#2f6db3', '#c9772b'] };
   vm.createContext(ctx);
   ['motor.js', 'app.js', 'operacion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', f), 'utf8'), ctx, { filename: f }));
-  return data('c_alertas').data;
+  return data(calculo).data;
 }
 
 // Clave estable de una alerta: sin la cuenta regresiva de días, para no repetir el aviso cada día.

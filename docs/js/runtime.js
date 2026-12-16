@@ -41,7 +41,13 @@
       })).then(function () {
         cache = {}; dibujar();
         var f = new Date(m.construido);
-        st.textContent = 'Datos actualizados el ' + f.toLocaleDateString('es-CL') + ' a las ' + f.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) + ' · libro de control: ' + m.libro;
+        st.textContent = 'Versión de datos del ' + f.toLocaleDateString('es-CL') + ' a las ' + f.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) + ' · libro de control: ' + m.libro;
+        function ultimo(id, campo) { return ((raw[id] || {}).rows || []).map(function(x){return x[campo];}).filter(Boolean).sort().pop() || 'sin registros'; }
+        st.textContent += ' · Último correo: ' + ultimo('correos','fecha') + ' · Último manifold: ' + ultimo('manifolds','fecha') +
+          ' · Meses registrados en pagos: recolección ' + ultimo('pagos_contrato','periodo') + ', disposición final ' + ultimo('df_pagos','periodo');
+        if (!raw.corrida || !/^ok/.test(raw.corrida.gmail) || !/^ok/.test(raw.corrida.drive) || Date.now() - Date.parse(raw.corrida.corrida) > 21600000) {
+          st.textContent += ' · Revisar sincronización de fuentes'; st.classList.add('error');
+        }
         if (ids.some(function (id) { return estado[id] === 'error'; })) { st.textContent += ' · algunos archivos no cargaron'; st.classList.add('error'); }
       });
     }).catch(function (e) { st.textContent = 'No se pudieron cargar los datos (' + e.message + '). Si abriste el archivo desde tu computador, usa el enlace de la app.'; st.classList.add('error'); });

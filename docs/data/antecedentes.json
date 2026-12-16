@@ -6,8 +6,8 @@
    "contrato": "rec",
    "fecha": "2026-11-18",
    "tipo": "Hecho por subsanar",
-   "texto": "Comprobantes de egreso de los 48 meses pagados (27 de recolección y 21 de disposición final): DAF confirmó el 27-11-2026 que están conformes.",
-   "estado": "Cerrado"
+   "texto": "La confirmación global de pagos requiere cotejo por factura con folio, fecha efectiva y comprobante de egreso de DAF.",
+   "estado": "Pendiente"
   },
   {
    "id": "AN02",
