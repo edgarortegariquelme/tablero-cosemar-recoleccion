@@ -1,7 +1,12 @@
 // Regresión sin red, credenciales, cambios de expediente ni envío de correo.
 const assert = require('node:assert/strict');
 const M = require('../motor/motor');
-require('../acciones/drive');
+const {desdeLectura} = require('../acciones/drive');
+assert.equal(desdeLectura({desde:'2026-11-20'}),'2026-11-20');
+assert.equal(desdeLectura({desde:'2026-12-14',leido:'2026-12-16T14:03:24Z'}),'2026-12-16');
+assert.equal(desdeLectura({inicio:'2026-12-16T03:45:00Z',leido:'2026-12-16T04:02:00Z'}),'2026-12-15');
+assert.equal(desdeLectura({inicio:'2026-12-16T04:01:00Z'}),'2026-12-16');
+assert.equal(desdeLectura({inicio:'2026-07-01T04:30:00Z'}),'2026-06-30');
 const S = require('../acciones/siguiente_sancion');
 const R = require('../acciones/recordatorio_its');
 const G = require('../acciones/gmail');

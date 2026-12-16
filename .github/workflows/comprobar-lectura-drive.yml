@@ -12,27 +12,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
+      - run: node pruebas/t5_control.js --corte-2026 > /dev/null
       - name: Verificar cobertura sin guardar documentos ni enviar avisos
         env:
           GMAIL_PUENTE_URL: ${{ secrets.GMAIL_PUENTE_URL }}
           COSEMAR_EXPEDIENTE_ID: ${{ secrets.COSEMAR_EXPEDIENTE_ID }}
         run: |
-          node <<'JS'
-          const {puenteURL}=require('./acciones/gmail');
-          const {CARPETAS}=require('./acciones/drive');
-          const M=require('./motor/motor');
+node <<'JS'
+          const {ingestarDrive}=require('./acciones/drive');
+          const fs=require('fs'), assert=require('assert/strict');
+          const file='datos/auto/drive.json', read=()=>fs.readFileSync(file,'utf8');
           (async()=>{
-            const extra=process.env.COSEMAR_EXPEDIENTE_ID;
-            if (!extra) throw Error();
-            const u=puenteURL();
-            u.searchParams.set('accion','drive');
-            u.searchParams.set('carpetas',Object.keys(CARPETAS).concat(extra).join(','));
-            for (const n of [0,1]) {
-              u.searchParams.set('desde',new Date(Date.now()-86400000*n).toISOString().slice(0,10));
-              const j=await (await fetch(u)).json();
-              if(!Array.isArray(j.archivos)) throw Error();
-              const aux=j.archivos.filter(f=>f.raiz===extra);
-              console.log('Cobertura',n,'revisados',j.revisados,'coincidencias',j.archivos.length,'adicionales',aux.length,'por revisar',aux.filter(f=>!M.esBorrador(f.nombre)).length);
-            }
-          })().catch(()=>{ console.error('No se pudo verificar la lectura de Drive'); process.exitCode=1; });
+            if(!process.env.COSEMAR_EXPEDIENTE_ID) throw Error();
+            const a=await ingestarDrive();
+            const keys=Object.keys(JSON.parse(read()).vistos).filter(k=>k.startsWith('aux-')).sort();
+            console.log('Cotejo inicial',a.resumen.leidos,a.resumen.revisar,keys.length,require('crypto').createHash('sha256').update(keys.join(',')).digest('hex'));
+            const b=await ingestarDrive();
+            console.log('Cotejo repetido',b.resumen.leidos,b.resumen.revisar,b.novedades.length);
+            assert.ok(keys.length>=4 && a.resumen.revisar>=1 && !b.resumen.revisar);
+            const anterior=read();
+            global.fetch=async()=>({ok:true,json:async()=>({revisados:400,archivos:[]})});
+            await assert.rejects(ingestarDrive(),/parcial/);
+            assert.equal(read(),anterior);
+            console.log('Cotejo sin avance ante lectura parcial OK');
+          })().catch(()=>{console.error('No se pudo verificar el cotejo de Drive');process.exitCode=1});
           JS
