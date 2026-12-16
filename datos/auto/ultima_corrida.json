@@ -1,13 +1,13 @@
 {
- "corrida": "2026-12-16T14:25:21.662Z",
- "gmail": "ok: 35 mensajes leídos",
- "drive": "error: Revisión parcial de Drive. Se alcanzó el límite del puente.",
- "novedades": 0,
+ "corrida": "2026-12-16T14:47:17.820Z",
+ "gmail": "ok: 37 mensajes leídos",
+ "drive": "ok: {\"leidos\":4,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0,\"expediente\":\"configurado\",\"revisar\":1}",
+ "novedades": 1,
  "alertas": {
   "total": 23,
-  "nuevas": 4
+  "nuevas": 0
  },
- "correo": "enviado: Cosemar · 4 alertas nuevas",
+ "correo": "enviado: Cosemar · 1 novedad",
  "recordatorioITS": "sin manifolds por recordar",
  "pasoSiguiente": "sin pasos nuevos"
 }
