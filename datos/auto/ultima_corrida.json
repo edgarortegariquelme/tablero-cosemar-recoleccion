@@ -1,13 +1,13 @@
 {
- "corrida": "2026-12-16T14:03:24.638Z",
+ "corrida": "2026-12-16T14:25:21.662Z",
  "gmail": "ok: 35 mensajes leídos",
- "drive": "ok: {\"leidos\":0,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0}",
+ "drive": "error: Revisión parcial de Drive. Se alcanzó el límite del puente.",
  "novedades": 0,
  "alertas": {
-  "total": 24,
-  "nuevas": 0
+  "total": 23,
+  "nuevas": 4
  },
- "correo": "sin novedades: no se envía nada",
+ "correo": "enviado: Cosemar · 4 alertas nuevas",
  "recordatorioITS": "sin manifolds por recordar",
  "pasoSiguiente": "sin pasos nuevos"
 }
