@@ -1,13 +1,13 @@
 {
- "corrida": "2026-12-16T18:51:08.752Z",
- "gmail": "ok: 44 mensajes leídos",
- "drive": "ok: {\"leidos\":13,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0,\"expediente\":\"configurado\",\"revisar\":2}",
- "novedades": 2,
+ "corrida": "2026-12-16T19:13:22.918Z",
+ "gmail": "ok: 45 mensajes leídos",
+ "drive": "ok: {\"leidos\":13,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0,\"expediente\":\"configurado\",\"revisar\":0}",
+ "novedades": 0,
  "alertas": {
   "total": 22,
   "nuevas": 0
  },
- "correo": "enviado: Cosemar · 2 novedades",
+ "correo": "sin novedades: no se envía nada",
  "recordatorioITS": "sin manifolds por recordar",
  "pasoSiguiente": "sin pasos nuevos"
 }
