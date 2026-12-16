@@ -17,6 +17,7 @@ function w(nombre, rows, extra) { fs.writeFileSync(path.join(OUT, nombre), JSON.
 // ---------- Manifolds (recolección; los anteriores a jul-2024 son del contratista anterior y se excluyen) ----------
 const MF = [
   // Cierres verificados en Gmail el 10-12-2026
+  ['MF-2026-Xf9b5', '2026-12-14', '?', 'Solicitud de autorización del servicio de ampliroll', 'Requerimiento', null, null, 'Cerrado', '2026-12-16', 'Autorizado por la ITS (uso del equipo autorizado; «Ok Jesús» el 16-12). Cerrado por indicación de Edgar el 16-12-2026.', null, 'https://mail.google.com/mail/u/0/#all/1a266ac68a7df9b5', null],
   ['MF-2026-X738e', '2026-12-03', '4 (DF)', 'Disposición final · folio 4: requerimiento de peso de control en la romana del relleno Santa Inés', 'Requerimiento', null, null, 'Abierto', null, 'Medición realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12. Se mantiene abierto hasta el informe.', null, 'https://mail.google.com/mail/u/0/#all/1a23ce41f95b738e', null],
   ['MF-2026-25', '2026-11-24', '25', 'Providencia 12010 (Condominio Doña Olga): investigar el daño del contenedor de 660 L y reponerlo (BA 129 y 130)', 'Requerimiento', 5, 'hábiles', 'Cerrado', '2026-12-09', 'Cosemar repuso el contenedor el 04-12 (acta y fotos); la ITS dio por atendida la solicitud el 09-12.', null, 'https://mail.google.com/mail/u/0/#all/1a20e4a7bb56813a', null],
   ['MF-2026-X1e12', '2026-11-27', '?', 'Investigación del camión TCXV-47 (móvil 938): velocidad, residuos dispersos, puntos omitidos y seguridad de los peonetas', 'Requerimiento', 5, 'corridos', 'Cerrado', '2026-12-02', 'Informe técnico de Cosemar del 01-12; la ITS acogió las medidas correctivas y cerró la solicitud el 02-12.', null, 'https://mail.google.com/mail/u/0/#all/1a21d16679be1e12', null],
@@ -126,6 +127,7 @@ const CIERRES = {
   '1a23ce41f95b738e': ['2026-12-10', 'En curso', 'Folio 4 de disposición final: medición de peso de control realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12.'],
   '1a1c29bbb937e6e1': ['2026-11-27', 'Cerrado', 'Rendición final de Cosemar recibida el 20-11 y saldo de $3.751.561 devuelto el 19-11; DMAO cerró el proceso con el memo 2344/2026 del 27-11.'],
   '1a2756b63450fe7e': ['2026-12-14', 'Cerrado', 'Revisión técnica del M-938 registrada en Flota (vigente al 12-06-2027).'],
+  '1a266ac68a7df9b5': ['2026-12-16', 'Cerrado', 'Servicio de ampliroll autorizado por la ITS (16-12-2026); cerrado por indicación de Edgar.'],
   '1a2415008ae89c0c': ['2026-12-16', 'Cerrado', 'Encuesta de satisfacción del relleno Santa Inés (disposición final, enero a diciembre 2026) enviada respondida y firmada a Rodrigo Barril el 16-12-2026; punto terminado.'],
   '1a13c43cc48e7b29': ['2026-12-10', 'Cerrado', 'Informe comparativo de sueldos base revisado por Edgar (confirmado el 10-12-2026).'],
   '1a2385f6d67acaed': ['2026-12-02', 'Cerrado', 'Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.']
