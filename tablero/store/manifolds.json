@@ -2,6 +2,21 @@
  "corte": "2026-11-20",
  "rows": [
   {
+   "id": "MF-2026-32",
+   "fecha": "2026-12-16",
+   "pagina": "32",
+   "motivo": "Notificación Oficio N° 37/2026 · Inicio Proceso Sancionatorio N° 7/2026 · Contrato ID 3447-86-LR23",
+   "tipo": "Proceso sancionatorio",
+   "plazoDias": null,
+   "plazoUnidad": null,
+   "vence": null,
+   "estado": "Abierto",
+   "cierre": null,
+   "nota": "Ingresado automáticamente desde Gmail (edgar ortega riquelme). [ANTES DE ENVIAR: adjuntar en PDF el Oficio N° 37/2026 firmado y el Informe Técnico Fundado N° 7/2026 (versión 14 UTM). Borrar esta línea.] Estimado Jesús: Junt",
+   "caso": null,
+   "respaldo": "https://mail.google.com/mail/u/0/#all/1a27fbfd08d6f24d"
+  },
+  {
    "id": "MF-2026-X6168",
    "fecha": "2026-12-14",
    "pagina": "?",

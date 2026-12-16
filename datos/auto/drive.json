@@ -20,11 +20,13 @@
   "rev-5783ea21bfd7a1a94bea2614231b2617279873c145e1536ded52513f71150ffd": "2026-12-16T16:40:35.945Z",
   "rev-35154bf0deff533679504ed779b2c7da1f2c5af96da2919b21442ef19acbb859": "2026-12-16T17:02:10.499Z",
   "rev-73ab80be4a8978e839bb30b47f086333798c9d15f1b9caf34ca8289fc751843b": "2026-12-16T18:09:26.050Z",
-  "rev-c75edb75372f3173a1fe1ef0680b4bc52dbf1d4633985304a1341d81b5dc082d": "2026-12-16T16:51:05.157Z"
+  "rev-c75edb75372f3173a1fe1ef0680b4bc52dbf1d4633985304a1341d81b5dc082d": "2026-12-16T16:51:05.157Z",
+  "rev-f171c9672a8727d539a7b0c21818f9d368bd8a90adee4e2ea3778f6af5e3a054": "2026-12-16T18:33:21.605Z",
+  "rev-a1db0ebef356f16a4f2d544c44a319c207b4395fb605a5779b6eeee8fed3b4e5": "2026-12-16T18:31:28.379Z"
  },
- "leido": "2026-12-16T18:28:18.469Z",
+ "leido": "2026-12-16T18:51:07.522Z",
  "resumen": {
-  "leidos": 11,
+  "leidos": 13,
   "crear": 0,
   "rectificar": 0,
   "revision": 0,
@@ -32,7 +34,7 @@
   "omitidos": 0,
   "errores": 0,
   "expediente": "configurado",
-  "revisar": 1
+  "revisar": 2
  },
- "inicio": "2026-12-16T18:26:56.796Z"
+ "inicio": "2026-12-16T18:49:39.505Z"
 }
