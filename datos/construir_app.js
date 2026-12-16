@@ -53,7 +53,11 @@ fs.writeFileSync(MAN, JSON.stringify({ construido: prev.huella === h ? prev.cons
 // Página: index del tablero con cabecera propia, tokens de color y scripts locales
 let cuerpo = fs.readFileSync(path.join(T, 'index.html'), 'utf8').replace('<meta name="dash-one-writer">', '').replace(/<script src="[^"]+"><\/script>\s*/g, '');
 const head = fs.readFileSync(path.join(__dirname, 'app_head.html'), 'utf8');
-fs.writeFileSync(path.join(D, 'index.html'), head + cuerpo + '\n<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>\n<script src="js/runtime.js"></script>\n<script src="js/motor.js"></script>\n<script src="js/app.js"></script>\n<script src="js/operacion.js"></script>\n<script>Tablero.iniciar();</script>\n<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>\n</body>\n</html>\n');
+// Vincular la página al contenido exacto de los scripts; las revisiones de datos no cambian su clave.
+const versionJS = crypto.createHash('sha256');
+for (const f of ['runtime','motor','app','operacion']) versionJS.update(fs.readFileSync(path.join(D, 'js', f+'.js')));
+const revision = versionJS.digest('hex').slice(0,12);
+fs.writeFileSync(path.join(D, 'index.html'), head + cuerpo + '\n<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>\n<script src="js/runtime.js?v=' + revision + '"></script>\n<script src="js/motor.js?v=' + revision + '"></script>\n<script src="js/app.js?v=' + revision + '"></script>\n<script src="js/operacion.js?v=' + revision + '"></script>\n<script>Tablero.iniciar();</script>\n<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>\n</body>\n</html>\n');
 fs.writeFileSync(path.join(D, '.nojekyll'), '');
 
 // Versión de un solo archivo (sin publicar): datos y scripts incrustados; se abre con doble clic.

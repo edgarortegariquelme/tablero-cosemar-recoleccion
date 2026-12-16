@@ -32,7 +32,7 @@
   window.Tablero = { iniciar: function () {
     var st = document.getElementById('app-estado');
     var incrustado = window.__DATOS;
-    var json = function (u) { return incrustado ? Promise.resolve(incrustado[u]) : fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    var json = function (u) { return incrustado ? Promise.resolve(incrustado[u]) : fetch(u + '?v=control-130', { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
     json('data/manifiesto.json').then(function (m) {
       var ids = Object.keys(m.archivos); ids.forEach(function (id) { estado[id] = 'loading'; });
       dibujar();
