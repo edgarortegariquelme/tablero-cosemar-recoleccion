@@ -1,0 +1,38 @@
+name: Comprobar lectura de Drive
+on:
+  push:
+    branches: [control-validacion-20261216]
+    paths: ['.github/workflows/comprobar-lectura-drive.yml']
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Verificar cobertura sin guardar documentos ni enviar avisos
+        env:
+          GMAIL_PUENTE_URL: ${{ secrets.GMAIL_PUENTE_URL }}
+          COSEMAR_EXPEDIENTE_ID: ${{ secrets.COSEMAR_EXPEDIENTE_ID }}
+        run: |
+          node <<'JS'
+          const {puenteURL}=require('./acciones/gmail');
+          const {CARPETAS}=require('./acciones/drive');
+          const M=require('./motor/motor');
+          (async()=>{
+            const extra=process.env.COSEMAR_EXPEDIENTE_ID;
+            if (!extra) throw Error();
+            const u=puenteURL();
+            u.searchParams.set('accion','drive');
+            u.searchParams.set('carpetas',Object.keys(CARPETAS).concat(extra).join(','));
+            for (const n of [0,1]) {
+              u.searchParams.set('desde',new Date(Date.now()-86400000*n).toISOString().slice(0,10));
+              const j=await (await fetch(u)).json();
+              if(!Array.isArray(j.archivos)) throw Error();
+              const aux=j.archivos.filter(f=>f.raiz===extra);
+              console.log('Cobertura',n,'revisados',j.revisados,'coincidencias',j.archivos.length,'adicionales',aux.length,'por revisar',aux.filter(f=>!M.esBorrador(f.nombre)).length);
+            }
+          })().catch(()=>{ console.error('No se pudo verificar la lectura de Drive'); process.exitCode=1; });
+          JS
