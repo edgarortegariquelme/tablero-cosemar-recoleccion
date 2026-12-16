@@ -18,7 +18,7 @@ jobs:
           GMAIL_PUENTE_URL: ${{ secrets.GMAIL_PUENTE_URL }}
           COSEMAR_EXPEDIENTE_ID: ${{ secrets.COSEMAR_EXPEDIENTE_ID }}
         run: |
-node <<'JS'
+          node <<'JS'
           const {ingestarDrive}=require('./acciones/drive');
           const fs=require('fs'), assert=require('assert/strict');
           const file='datos/auto/drive.json', read=()=>fs.readFileSync(file,'utf8');
