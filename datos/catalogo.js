@@ -77,7 +77,7 @@
     o('OB-30', 'Lavado de equipos y contenedores en instalaciones adecuadas', 'BT 25', 78, 'Según plan', '—', 'Informes de lavado y resolución de aguas', 'Lavado conforme (caso PS04)', HALL, 'Monitoreo'),
     // ---- Personal e instalaciones ----
     o('OB-31', 'Informe mensual de dotación, contrataciones, finiquitos, feriados y móviles', 'BA 122 · BT 83', 41, 'Mensual', 'Primeros 5 días corridos del mes', 'Listado de personal y móviles', 'Entregado en plazo', HALL, 'Monitoreo', 'ok', null, { personal: true }),
-    o('OB-32', 'Base de operaciones conforme al D.S. 594/1999', 'BA 120 y 169', 41, 'Permanente', '—', 'Inspección de instalaciones; resolución sanitaria', 'Vestuario, casilleros, servicios higiénicos y duchas', 'Manifold (requerimiento REQ07); multa BA 169', 'Monitoreo'),
+    o('OB-32', 'Base de operaciones conforme al D.S. 594/1999', 'BA 120 y 169', 41, 'Permanente', '—', 'Inspección de instalaciones; resolución sanitaria', 'Vestuario, casilleros, servicios higiénicos y duchas', 'Manifold (requerimiento PS07); multa BA 169', 'Monitoreo'),
     o('OB-33', 'Uniformes y elementos de protección personal', 'BA 169', 55, 'Permanente', '—', 'Inspección en terreno', 'Personal con uniforme y EPP', 'Manifold; multa por trabajador', 'Monitoreo', 'pendiente_configurar'),
     o('OB-34', 'Ejecutivo responsable y representante técnico', 'BA 117 y 119', 40, 'Permanente', '—', 'Designación y datos de contacto', 'Contacto vigente', HALL, 'Monitoreo', 'pendiente_configurar'),
     // ---- Procedimiento sancionatorio ----
@@ -106,8 +106,8 @@
       PS04: { titulo: 'Lavado deficiente de equipos', obligacion: 'OB-30', sector: 'Instalaciones', carpeta: '4. FEB LAVADO DEFICIENTE EQUIPOS (sin efecto)' },
       PS05: { titulo: 'Modificación unilateral del plan de trabajo (inicio domingo 5 de abril)', obligacion: 'OB-28', sector: 'Rutas de recolección', carpeta: '5. MODIFICACION UNILATERAL DE PLAN DE TRABAJO (decretando)' },
       PS06: { titulo: 'Camión no informado en el plan de trabajo (móvil 1473)', obligacion: 'OB-25', sector: 'Flota', carpeta: '6. CAMION NO INFORMADO EN PLAN TRABAJO' },
-      REQ07: { titulo: 'Requerimiento de resolución sanitaria de instalaciones', obligacion: 'OB-32', sector: 'Instalaciones', carpeta: '7. RESOLUCION SANITARIA INSTALACIONES' },
-      PS07: { titulo: 'Observaciones de la visita técnica a instalaciones (30-09-2026)', obligacion: 'OB-30', sector: 'Instalaciones', carpeta: '8. NOVIEMBRE INSTALACIONES COSEMAR' }
+      PS07: { titulo: 'Resolución sanitaria de instalaciones (Manifold N° 28)', obligacion: 'OB-32', sector: 'Instalaciones', carpeta: '7. RESOLUCION SANITARIA INSTALACIONES' },
+      PS08: { titulo: 'Observaciones de la visita técnica a instalaciones (30-09-2026)', obligacion: 'OB-30', sector: 'Instalaciones', carpeta: '8. NOVIEMBRE INSTALACIONES COSEMAR' }
     },
     flujos: [
       { id: 'monitoreo', titulo: 'Monitoreo y fiscalización', ramas: [

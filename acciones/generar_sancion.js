@@ -74,7 +74,7 @@ const categoria = utm => utm == null ? 'Según valor de mercado' : utm <= 5 ? 'L
 // ---------- Casos ----------
 const CASOS = {
   'MF-2026-28': {
-    proceso: 'Proceso sancionatorio N° 7/2026 (REQ-07)', informeN: '7/2026', oficioN: '___/2026',
+    ps: 'PS07', proceso: 'Proceso sancionatorio N° 7/2026 (PS07)', informeN: '7/2026', oficioN: '___/2026',
     titulo: 'Resolución sanitaria de las instalaciones (patio de lavado y fosa de RILes)',
     manifold: { folio: '28', fecha: '2026-06-05', plazo: 5, tipoPlazo: 'hábiles',
       texto: 'Se solicita informar estado de obtención de Resolución Sanitaria instalaciones empresa, con plazo 5 días hábiles a contar de la presente notificación, conforme a mail adjunto remitido con evidencia fotográfica a Jesús.' },
@@ -103,9 +103,9 @@ const CASOS = {
     descartados: [
       ['BA 169 · CL N° 3 (5 UTM por deficiencia)', 'Describe la misma conducta que FA N° 3 (condiciones D.S. 594 del local base de operaciones) con distinto monto. No se aplican ambos al mismo hecho; se opta por FA N° 3 (4 UTM), la lectura más favorable al contratista, porque la ambigüedad de las bases se interpreta contra quien las redactó.'],
       ['BA 169 · FA N° 5 (3 UTM por equipo)', 'Se refiere a normas sanitarias sobre recolección y transporte de residuos; el hecho ocurre en las instalaciones, no en la recolección ni en el transporte.'],
-      ['Observaciones de la visita técnica del 30-09-2026 (PS07)', 'Se tramitan en su propio proceso; no se suman aquí para no sancionar dos veces el mismo hecho.']
+      ['Observaciones de la visita técnica del 30-09-2026 (PS08)', 'Se tramitan en su propio proceso; no se suman aquí para no sancionar dos veces el mismo hecho.']
     ],
-    utm: { valor: 72440, mes: 'noviembre de 2026', fuente: 'SII. Valor derivado de la Circular N° 39/2026 (10 UTM = $724.400); confirmar en la tabla oficial www.sii.cl antes de cursar' },
+    utm: { valor: 72802, mes: 'diciembre de 2026', fuente: 'SII, tabla oficial UTM 2026 (www.sii.cl, verificada el 16-12-2026). El monto definitivo se convierte a la UTM del mes en que se curse la multa (BA 171)' },
     firmas: { de: 'ANDREA LEÓN VÁSQUEZ', cargoDe: 'DIRECTORA DE MEDIO AMBIENTE, ASEO Y ORNATO', a: 'JESÚS CHINCHAYÁN ALFARO', cargoA: 'JEFE DE PROYECTO RECOLECCIÓN ALTO HOSPICIO, COSEMAR SpA', iniciales: 'ALV/eor' },
     respaldos: ['Manifold N° 28 (05-06-2026)', 'Correo del Encargado Ambiental DMAO con registro fotográfico (04-06-2026)', 'Reiteración de la ITS y respuesta de Cosemar (18-11-2026)']
   }
@@ -190,7 +190,7 @@ function oficio(caso, r, corte) {
     c.map(x => '<tr><td>' + esc(x.item.ref) + ': «' + esc(x.item.concepto) + '».</td><td>' + x.item.utm + ' UTM ' + esc(x.item.frecuencia.toLowerCase()) + ' × ' + x.cantidad + ' ' + esc(x.unidad) + ' = <b>' + num(x.utm) + ' UTM</b></td></tr>').join('') +
     '<tr><td class="der"><b>Monto total de la multa</b></td><td><b>' + num(r.totalUTM) + ' UTM</b></td></tr></table>';
   h += '<p>El monto se convertirá a pesos al valor de la UTM de la fecha en que se curse la multa, conforme al artículo 171 de las Bases Administrativas.</p>';
-  h += '<p>4. Conforme al artículo 177 de las Bases Administrativas, la empresa dispone de un plazo máximo de <b>cinco (05) días hábiles</b>, contados desde la notificación del presente oficio, para presentar sus descargos por escrito ante la Unidad Técnica, acompañando todos los antecedentes que estime pertinentes. Vencido dicho plazo sin descargos, se dictará el decreto alcaldicio que aplica la multa (art. 178).</p>';
+  h += '<p>4. Conforme al artículo 177 de las Bases Administrativas, la empresa dispone de un plazo máximo de <b>cinco (05) días hábiles</b>, contados desde la notificación del presente oficio, para presentar sus descargos por escrito ante la Unidad Técnica, acompañando todos los antecedentes que estime pertinentes. Vencido dicho plazo sin descargos, se solicitará el decreto alcaldicio que aplica la multa (art. 178); presentados, la Unidad Técnica los resolverá dentro de veinte (20) días hábiles (art. 179). El presente oficio se notifica por el Libro de Servicio (Manifold N° ____, art. 180), por correo electrónico y en la ficha del contrato en www.mercadopublico.cl (art. 182); para el cómputo del plazo de descargos se considerará la última de estas notificaciones en practicarse.</p>';
   h += '<p>5. Sin perjuicio de lo anterior, se instruye a la empresa regularizar la autorización sanitaria de la acumulación de residuos industriales líquidos en su base de operaciones y acreditar ante esta Dirección, dentro del mismo plazo, el ingreso de la solicitud a la SEREMI de Salud de Tarapacá, junto con los certificados de retiro y disposición final de los residuos de la fosa.</p>';
   h += '<p>Saluda atentamente,</p><br><br><p style="text-align:center">______________________________<br>' + esc(caso.firmas.de) + '<br>' + esc(caso.firmas.cargoDe) + '<br>MUNICIPALIDAD DE ALTO HOSPICIO</p>';
   h += '<p style="font-size:9pt">' + esc(caso.firmas.iniciales) + '<br>Distribución: Empresa Cosemar SpA · Inspección Técnica del Servicio · Archivo DMAO</p>';

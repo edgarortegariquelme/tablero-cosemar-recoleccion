@@ -72,7 +72,7 @@
    "vence": null,
    "estado": "Cerrado",
    "cierre": "2026-11-30",
-   "nota": "No es un manifold aparte: es la solicitud interna de la ITS para el proceso del manifold 28 (REQ07), que sigue abierto.",
+   "nota": "No es un manifold aparte: es la solicitud interna de la ITS para el proceso del manifold 28 (PS07), que sigue abierto.",
    "caso": null,
    "respaldo": "https://mail.google.com/mail/u/0/#all/1a22de66e1af5f7c"
   },
@@ -178,7 +178,7 @@
    "estado": "Cerrado",
    "cierre": "2026-11-19",
    "nota": "Cosemar presentó descargos el 18-11; la ITS los acogió el 19-11 «en esta oportunidad».",
-   "caso": "PS07",
+   "caso": "PS08",
    "respaldo": null
   },
   {
@@ -193,7 +193,7 @@
    "estado": "Abierto",
    "cierre": null,
    "nota": "La ITS reiteró el 18-11. Cosemar respondió el 18-11 que inició el trámite (primero la patente comercial; documentos en revisión desde octubre) y que informará la próxima semana. Sigue sin resolución sanitaria. 27-11: borradores de informe técnico N° 7, cálculo de multa (BA 169 FA 7 y FA 3: 1.584 UTM) y oficio de inicio de proceso en Drive (REQ-07 PENDIENTE), para revisión y V°B° de Jurídico.",
-   "caso": "REQ07",
+   "caso": "PS07",
    "respaldo": "https://drive.google.com/file/d/1O6-c-ris6npxcUe7fRiRz6F1OO7imFxb/view"
   },
   {

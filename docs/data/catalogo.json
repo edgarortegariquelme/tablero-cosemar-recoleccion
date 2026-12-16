@@ -820,7 +820,7 @@
    "plazo": "—",
    "evidencia": "Inspección de instalaciones; resolución sanitaria",
    "criterio": "Vestuario, casilleros, servicios higiénicos y duchas",
-   "accion": "Manifold (requerimiento REQ07); multa BA 169",
+   "accion": "Manifold (requerimiento PS07); multa BA 169",
    "modulo": "Monitoreo",
    "cobertura": "ok",
    "vigencias": [
@@ -1044,13 +1044,13 @@
    "sector": "Flota",
    "carpeta": "6. CAMION NO INFORMADO EN PLAN TRABAJO"
   },
-  "REQ07": {
-   "titulo": "Requerimiento de resolución sanitaria de instalaciones",
+  "PS07": {
+   "titulo": "Resolución sanitaria de instalaciones (Manifold N° 28)",
    "obligacion": "OB-32",
    "sector": "Instalaciones",
    "carpeta": "7. RESOLUCION SANITARIA INSTALACIONES"
   },
-  "PS07": {
+  "PS08": {
    "titulo": "Observaciones de la visita técnica a instalaciones (30-09-2026)",
    "obligacion": "OB-30",
    "sector": "Instalaciones",

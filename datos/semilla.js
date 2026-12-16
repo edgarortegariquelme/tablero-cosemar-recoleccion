@@ -49,8 +49,9 @@ S('PS05','derivacion_cobro',null,'Memo 1732/2026 · instruye descuento en pago d
 S('PS06','manifold','2026-04-14','1. Gmail - Manifold 14-04-2026 equipo no asociado a contrato_.pdf',{fechaTipo:'Declarada',nota:'Fecha según el nombre del documento'});
 S('PS06','informe_tecnico','14-04-2026','2. INFORME DE FISCALIZACIÓN ITS.pdf'); S('PS06','respuesta_empresa','20-04-2026','3. RESPUESTA A INFORME - DESVIACIONES DETECTADAS.pdf');
 S('PS06','informe_evaluacion','22-04-2026','5. informe respuesta y descargos cosemar proceso 6.pdf');
-S('REQ07','manifold','05-06-2026','1. manifold 28 solicita res san instalaciones cosemar.pdf',{nota:'El diagnóstico del 09-10 fecha el requerimiento el 03-06: diferencia por cotejar'});
-S('REQ07','comunicacion_empresa','05-06-2026','2. mail requerimiento anexo a manifold 28.msg');
+S('PS07','manifold','05-06-2026','1. manifold 28 solicita res san instalaciones cosemar.pdf',{nota:'El diagnóstico del 09-10 fecha el requerimiento el 03-06: diferencia por cotejar'});
+S('PS07','requerimiento','05-06-2026','2. mail requerimiento anexo a manifold 28.msg',{plazo:5,nota:'Requerimiento con plazo (NOTIFICACIÓN, BA 144): no es la notificación de cargos del BA 176'});
+S('PS07','informe_tecnico','30-11-2026','1. INFORME TECNICO FUNDADO N°7-2026 (v3 corrige art. 190).docx',{numero:'7/2026',monto:1584,unidadMonto:'UTM',verificacion:'Por verificar',nota:'Redactado (v3, 16-12-2026) sin firma ni timbre de la Directora (BA 172): no acredita el hito hasta firmarse'});
 Object.keys(C.sanciones).forEach(function (id) { var m = C.sanciones[id];
   add({ clave: 'HAL|' + id, modulo: 'Hallazgo', entidad: id, hito: 'hallazgo', documento: m.titulo, respaldo: F.multas.u, obligacion: m.obligacion, sector: m.sector, patente: m.patente || null, origen: INV, detalle: 'Cláusula: ' + C.obligaciones.filter(function (o) { return o.id === m.obligacion; })[0].clausula + ' · Carpeta: ' + m.carpeta }); });
 

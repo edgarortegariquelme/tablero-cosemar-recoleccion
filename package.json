@@ -9,6 +9,7 @@
     "test:gmail": "node pruebas/t1_gmail_manifold.js",
     "test:cierres": "node pruebas/t2_cruce_cierres.js",
     "test:its": "node pruebas/t3_recordatorio_its.js",
+    "test:siguiente": "node pruebas/t4_paso_siguiente.js",
     "test:tablero": "node pruebas/harness_borrador.js",
     "mock": "node pruebas/mock.js",
     "test:e2e": "node pruebas/e2e.js",

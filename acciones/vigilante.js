@@ -19,8 +19,8 @@ function correoHTML(novedades, nuevas, abiertas) {
   return h + '<p style="color:#59636e;font-size:12px">Aviso automático del control contractual Cosemar (DMAO). Solo llega cuando hay algo nuevo.</p></div>';
 }
 
-async function enviar(asunto, html, ccExtra) {
-  const E = process.env, ccTodos = [E.AVISOS_CC, ccExtra].filter(Boolean).join(',');
+async function enviar(asunto, html, ccExtra, soloYo) {   // soloYo: sin AVISOS_CC ni copias (borradores para visado)
+  const E = process.env, ccTodos = soloYo ? '' : [E.AVISOS_CC, ccExtra].filter(Boolean).join(',');
   if (E.VIGILANTE_CORREO_PRUEBA) { fs.writeFileSync(E.VIGILANTE_CORREO_PRUEBA, JSON.stringify({ para: E.AVISOS_PARA, cc: ccTodos, asunto, html }, null, 1)); return 'prueba'; }
   if (E.GMAIL_PUENTE_URL) {   // el puente de Apps Script envía desde tu Gmail a ti mismo, con copia @maho.cl
     const r = await fetch(require('./gmail').puenteURL(), { method: 'POST', redirect: 'follow', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ asunto, html, cc: ccTodos }) });
@@ -69,13 +69,29 @@ async function enviar(asunto, html, ccExtra) {
     const abiertos = new Set(mfs.filter(m => m.estado === 'Abierto').map(m => m.id)); Object.keys(env).forEach(k => { if (!abiertos.has(k)) delete env[k]; });
     fs.writeFileSync(F, JSON.stringify(env, null, 1) + '\n');
   } catch (e) { informe.recordatorioITS = 'error: ' + e.message; console.error('Recordatorio ITS:', e.message); }
+  // Paso siguiente de cada proceso sancionatorio, redactado en borrador, solo a tu correo para visado (acciones/siguiente_sancion.js).
+  // Una vez por etapa nueva. Nada va a Cosemar ni a otras unidades, y los borradores no se guardan en el repositorio (es público).
+  try {
+    const SIG = require('./siguiente_sancion'), F = path.join(RAIZ, 'datos/auto/siguientes_san.json');
+    let env = {}; try { env = JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) {}
+    const props = SIG.proponer(SIG.libro(), hoyCL), sel = SIG.seleccionar(props, env, new Date()), hechos = [];
+    for (const p of sel.enviar) {
+      const id = await enviar('Cosemar · paso siguiente ' + p.id + ' · ' + p.accion.split(':')[0] + ' · borrador para tu visado', SIG.correo(p, APP), null, true);
+      if (!id) { informe.pasoSiguiente = 'no enviado: falta el secreto GMAIL_PUENTE_URL'; break; }
+      env[p.clave] = sel.hoy; hechos.push(p.id + ' ' + p.etapa);
+    }
+    if (!informe.pasoSiguiente) informe.pasoSiguiente = hechos.length ? 'enviado: ' + hechos.join(', ') : sel.motivo;
+    // Se olvidan las etapas que ya no están vigentes (el proceso avanzó o cerró).
+    const vivas = new Set(props.map(p => p.clave).filter(Boolean)); Object.keys(env).forEach(k => { if (!vivas.has(k)) delete env[k]; });
+    fs.mkdirSync(path.dirname(F), { recursive: true }); fs.writeFileSync(F, JSON.stringify(env, null, 1) + '\n');
+  } catch (e) { informe.pasoSiguiente = 'error: ' + e.message; console.error('Paso siguiente:', e.message); }
   // Se olvidan las alertas que ya no están, para avisar de nuevo si reaparecen.
   const vivas = new Set(todas.map(clave)); Object.keys(av).forEach(k => { if (!vivas.has(k)) delete av[k]; });
   fs.mkdirSync(path.dirname(AVISADOS), { recursive: true }); fs.writeFileSync(AVISADOS, JSON.stringify(av, null, 1) + '\n');
   // Registro de la corrida (sin contenido de correos) para revisar desde el repositorio que todo anduvo.
   const reg = { corrida: new Date().toISOString(), gmail: informe.gmail.error ? 'error: ' + informe.gmail.error : informe.gmail.omitido ? 'omitido: ' + informe.gmail.omitido : 'ok: ' + informe.gmail.mensajes + ' mensajes leídos' + (informe.gmail.aviso ? ' · ATENCIÓN: ' + informe.gmail.aviso : ''),
     drive: informe.drive.error ? 'error: ' + informe.drive.error : informe.drive.omitido ? 'omitido: ' + informe.drive.omitido : 'ok: ' + JSON.stringify(informe.drive.resumen),
-    novedades: informe.novedades, alertas: informe.alertas, correo: informe.correo, recordatorioITS: informe.recordatorioITS };
+    novedades: informe.novedades, alertas: informe.alertas, correo: informe.correo, recordatorioITS: informe.recordatorioITS, pasoSiguiente: informe.pasoSiguiente };
   fs.writeFileSync(path.join(RAIZ, 'datos/auto/ultima_corrida.json'), JSON.stringify(reg, null, 1) + '\n');
   console.log(JSON.stringify(informe, null, 1));
 })().catch(e => { console.error(e); process.exit(1); });

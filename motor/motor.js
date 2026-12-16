@@ -35,12 +35,16 @@
   // formal:true => el estado solo avanza si el hito trae respaldo (documento o enlace) y no está "Por verificar".
   M.HITOS_SAN = [
     ['manifold', 'Folio de manifold (hallazgo)', 'ITS (Hernán Gómez)', 'Comunicar el manifold foliado a Cosemar', true],
+    ['requerimiento', 'Requerimiento con plazo (NOTIFICACIÓN, BA 144)', 'ITS (Hernán Gómez)', 'Al vencer el plazo sin cumplimiento: ratificación (BA 145), informe fundado (BA 172) y oficio de cargos (BA 176). No es la notificación de cargos', true],
     ['comunicacion_empresa', 'Comunicación a Cosemar', 'ITS (Hernán Gómez)', 'Esperar descargos de la empresa (5 días hábiles, BA 177)', true],
     ['respuesta_empresa', 'Respuesta / descargos de Cosemar', 'ITS (Hernán Gómez)', 'Evaluar la respuesta e informar (20 días hábiles, BA 179)', true],
     ['informe_evaluacion', 'Informe que evalúa la respuesta', 'Unidad Técnica (Edgar Ortega)', 'Decidir: cierre respaldado o propuesta de multa', true],
     ['cierre_sin_multa', 'Cierre respaldado sin multa', 'Unidad Técnica (Edgar Ortega)', 'Sin acción: proceso cerrado', true],
     ['informe_tecnico', 'Informe técnico propone multa', 'ITS (Hernán Gómez)', 'Revisión de forma y fondo por Edgar', true],
-    ['revision_edgar', 'Revisión y visado de Edgar', 'Unidad Técnica (Edgar Ortega)', 'Emitir memo a Secretaría Municipal proponiendo la multa', true],
+    ['revision_edgar', 'Revisión y visado de Edgar', 'Unidad Técnica (Edgar Ortega)', 'Notificar los cargos: ratificación (BA 145) y oficio con infracción, hechos y monto (BA 176)', true],
+    ['ratificacion', 'RATIFICACIÓN en el Libro de Servicio (BA 145)', 'ITS / Unidad Técnica', 'Notificar los cargos por oficio (BA 176)', true],
+    ['oficio_cargos', 'Oficio que notifica infracción, hechos y monto (BA 176)', 'Unidad Técnica (Edgar Ortega)', 'Esperar descargos (5 días hábiles, BA 177)', true],
+    ['sin_descargos', 'Constancia: plazo de descargos vencido sin descargos', 'Unidad Técnica (Edgar Ortega)', 'Memo a Secretaría Municipal que solicita el decreto (BA 178)', true],
     ['memo_secmun', 'Memo que solicita decretar multa', 'Unidad Técnica (Edgar Ortega)', 'Obtener visado de Alcaldía', true],
     ['visado_alcaldia', 'Visado de Alcaldía', 'Alcaldía', 'Remitir a Secretaría Municipal', true],
     ['remision_secmun', 'Remisión a Secretaría Municipal', 'Secretaría Municipal', 'Borrador de decreto', true],
@@ -152,6 +156,8 @@
       else if (/INFORME/.test(n) && /CIERRE|SIN EFECTO|CONFORMIDAD/.test(n)) e.hito = 'cierre_sin_multa';
       else if (/INFORME/.test(n) && /DESCARGOS|ACOGE/.test(n)) e.hito = 'informe_evaluacion';
       else if (/INFORME/.test(n)) e.hito = 'informe_tecnico';
+      else if (/RATIFICA/.test(n)) e.hito = 'ratificacion';
+      else if (/OFICIO/.test(n) && /CARGOS|COMUNICA INFRACCION|INFORMA INICIO|INICIO PROCESO/.test(n)) e.hito = 'oficio_cargos';
       else if (/OFICIO/.test(n) && /MULTA|DECRETO/.test(n)) e.hito = 'notificacion';
       else if (/MANIFOLD/.test(n) && /DECRETO/.test(n)) e.hito = 'notificacion';
       else if (/MANIFOLD/.test(n)) e.hito = 'manifold';
@@ -210,14 +216,28 @@
         s.siguiente = 'Plazo de reposición vencido sin recurso (BA 184): solicitar el decreto que deja firme la multa (BA 187) y derivar a cobro en la factura más próxima (BA 188 a)';
         s.unidad = 'Unidad Técnica (Edgar Ortega) → Secretaría Municipal';
       }
-      if (ult && ult.hito === 'comunicacion_empresa' && s.plazo.estado === 'vencido') {
-        s.siguiente = 'Plazo de descargos vencido (BA 177): proponer la multa y solicitar el decreto que la aplica (BA 178)'; s.unidad = 'Unidad Técnica (Edgar Ortega)';
+      s.cargosNotificados = M.cargosNotificados(val);
+      if (ult && (ult.hito === 'comunicacion_empresa' || ult.hito === 'oficio_cargos') && s.plazo.estado === 'vencido') {
+        s.unidad = 'Unidad Técnica (Edgar Ortega)';
+        // BA 178 exige que los cargos (infracción, hechos y monto, BA 176) se hayan notificado y que hayan vencido los 5 días hábiles del BA 177.
+        s.siguiente = s.cargosNotificados ? 'Plazo de descargos vencido sin descargos (BA 177): constancia y memo a Secretaría Municipal que solicita el decreto (BA 178)'
+          : 'Plazo vencido de una comunicación SIN cargos notificados: no procede el decreto. Ratificación (BA 145), informe fundado (BA 172) y oficio con infracción, hechos y monto (BA 176)';
+      }
+      if (ult && ult.hito === 'requerimiento' && s.plazo.estado === 'vencido') {
+        s.unidad = 'Unidad Técnica (Edgar Ortega)';
+        s.siguiente = 'Plazo del requerimiento vencido (BA 144): verificar cumplimiento; si no consta, ratificación (BA 145), informe fundado (BA 172) y oficio de cargos (BA 176). Aún no procede el decreto';
       }
       // Multa firme sin cobro acreditado: el descuento es requisito del memo de pago de la factura en que se imputa.
       s.firme = !s.cerrada && !!s.montos.decretado && (s.reposicionVencida || ['decreto_final', 'rectificacion_decreto', 'comunicacion_final', 'sin_reposicion', 'decreto_firme', 'derivacion_cobro'].indexOf(ult && ult.hito) >= 0);
       s.cobroEn = (meta[id] && meta[id].cobroEn) || null;
       return s;
     });
+  };
+  // Cargos notificados (BA 176): hay oficio de cargos, o una comunicación a la empresa posterior a un informe técnico con monto.
+  M.cargosNotificados = function (val) {
+    if (val.some(function (e) { return e.hito === 'oficio_cargos'; })) return true;
+    var inf = val.filter(function (e) { return e.hito === 'informe_tecnico' && e.monto != null && e.fecha; }).map(function (e) { return e.fecha; }).sort()[0];
+    return !!inf && val.some(function (e) { return e.hito === 'comunicacion_empresa' && e.fecha && e.fecha >= inf; });
   };
   function unidadSiguiente(h) {
     var o = M.H_SAN[h].orden, nx = M.HITOS_SAN[o + 1];
@@ -250,8 +270,15 @@
     switch (ult.hito) {
       case 'manifold': return { estado: 'por verificar', regla: 'BA 176–177', falta: 'Falta la constancia de comunicación del manifold a Cosemar (inicio de los 5 días hábiles de descargos)' };
       case 'comunicacion_empresa': return p('BA 177 · 5 días hábiles para descargos', ult, 5, 'Empresa');
+      case 'requerimiento': return p('BA 144 · plazo del requerimiento (' + (ult.plazo || 5) + ' días hábiles)', ult, ult.plazo || 5, 'Empresa');
+      case 'ratificacion': return { estado: 'por verificar', regla: 'BA 176', falta: 'Falta el oficio que notifica la infracción, los hechos y el monto (inicio de los 5 días hábiles de descargos)' };
+      case 'oficio_cargos': return p('BA 177 · 5 días hábiles para descargos', ult, 5, 'Empresa');
+      case 'sin_descargos': return { estado: 'por verificar', regla: 'BA 178', falta: 'Falta el memo a Secretaría Municipal que solicita el decreto' };
       case 'respuesta_empresa': return p('BA 179 · 20 días hábiles para resolver los descargos', ult, 20, 'Unidad Técnica');
-      case 'informe_evaluacion': case 'informe_tecnico': case 'revision_edgar': case 'memo_secmun': case 'visado_alcaldia': case 'remision_secmun': case 'borrador_decreto': case 'revision_control':
+      case 'informe_tecnico': case 'revision_edgar':
+        if (!ultimo('respuesta_empresa')) return { estado: 'por verificar', regla: 'BA 176–177', falta: 'Faltan los cargos notificados: ratificación (BA 145) y oficio con infracción, hechos y monto (BA 176). Desde su notificación corren los 5 días hábiles de descargos' };
+        return p('BA 179 · 20 días hábiles desde la recepción de los descargos', ultimo('respuesta_empresa'), 20, 'Unidad Técnica / Secretaría Municipal');
+      case 'informe_evaluacion': case 'memo_secmun': case 'visado_alcaldia': case 'remision_secmun': case 'borrador_decreto': case 'revision_control':
         return p('BA 179 · 20 días hábiles desde la recepción de los descargos', ultimo('respuesta_empresa') || { hito: 'respuesta_empresa' }, 20, 'Unidad Técnica / Secretaría Municipal');
       case 'decreto_multa': return { estado: 'por verificar', regla: 'BA 184', falta: 'Falta la constancia de publicación en la ficha de contrato de Mercado Público o de notificación del decreto (inicio de los 5 días hábiles de reposición)' };
       case 'publicacion_mp': case 'notificacion': return p('BA 184 · 5 días hábiles para reposición', ult, 5, 'Empresa');
@@ -348,7 +375,7 @@
   // ---------- Cobertura de la matriz de obligaciones ----------
   M.cobertura = function (catalogo, eventos) {
     var conDato = {};
-    var HO = { manifold: 'OB-35', comunicacion_empresa: 'OB-35', respuesta_empresa: 'OB-36', informe_evaluacion: 'OB-37', cierre_sin_multa: 'OB-37', decreto_multa: 'OB-37', publicacion_mp: 'OB-37', notificacion: 'OB-37',
+    var HO = { manifold: 'OB-35', comunicacion_empresa: 'OB-35', requerimiento: 'OB-35', ratificacion: 'OB-35', oficio_cargos: 'OB-35', sin_descargos: 'OB-37', respuesta_empresa: 'OB-36', informe_evaluacion: 'OB-37', cierre_sin_multa: 'OB-37', decreto_multa: 'OB-37', publicacion_mp: 'OB-37', notificacion: 'OB-37',
       reposicion_recibida: 'OB-38', sin_reposicion: 'OB-38', decreto_firme: 'OB-38', analisis_reposicion: 'OB-39', memo_reposicion: 'OB-39', decreto_final: 'OB-39', rectificacion_decreto: 'OB-39', derivacion_cobro: 'OB-40', cobro_efectivo: 'OB-40',
       oc_aceptada: 'OB-02', revision_sanciones: 'OB-11', descuento_multa: 'OB-11' };
     eventos.forEach(function (e) {
