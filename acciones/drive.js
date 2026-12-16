@@ -36,12 +36,26 @@ function desdeLectura(st) {
 
 async function archivosPuente(desde) {
   const u = require('./gmail').puenteURL(); u.searchParams.set('accion', 'drive'); u.searchParams.set('desde', desde); u.searchParams.set('carpetas', Object.keys(CARPETAS).concat(extra || []).join(','));
-  const r = await fetch(u, { redirect: 'follow' }); if (!r.ok) throw new Error('Puente Drive respondió ' + r.status);
-  const j = await r.json();
-  if (j.error) throw new Error('Puente Drive: ' + j.error);
-  if (!Array.isArray(j.archivos)) throw new Error('el puente no tiene la función de Drive: hay que actualizar el script (nueva versión de la implementación)');
-  if (j.revisados >= 400) throw new Error('Revisión parcial de Drive. Se alcanzó el límite del puente.');
-  return j.archivos;
+  return leerPaginas(u);
+}
+
+// Los cursores son efímeros. Si una página falla se reintenta desde la última lectura completa.
+async function leerPaginas(u, solicitar = fetch) {
+  const acumulado = [], paginas = new Set();
+  for (;;) {
+    const r = await solicitar(u, { redirect: 'follow' });
+    if (!r.ok) throw new Error('Puente Drive respondió ' + r.status);
+    const j = await r.json();
+    if (j.error) throw new Error('El puente no completó la lectura de Drive.');
+    if (!Array.isArray(j.archivos) || !Number.isInteger(j.revisados) || j.revisados < j.archivos.length)
+      throw new Error('Respuesta de Drive incompleta.');
+    acumulado.push(...j.archivos);
+    if (j.siguiente === '' || (j.siguiente === undefined && j.revisados < 400)) return acumulado;
+    if (typeof j.siguiente !== 'string' || !/^[a-f0-9-]{36}$/i.test(j.siguiente) || paginas.has(j.siguiente) || paginas.size >= 24)
+      throw new Error('Revisión parcial de Drive. Sin continuación válida del puente.');
+    paginas.add(j.siguiente);
+    u.searchParams.set('pagina', j.siguiente);
+  }
 }
 
 async function ingestarDrive() {
@@ -97,5 +111,5 @@ function avisosPlazos(hoy) {
   return M.avisos(libro, null, hoy).filter(a => /^plazo_/.test(a.hito)).map(a => ({ nivel: a.hito === 'plazo_vencido' ? 'alta' : 'media', contrato: 'rec', texto: 'Proceso ' + a.documento, fecha: hoy, clave: a.clave }));
 }
 
-module.exports = { ingestarDrive, avisosPlazos, CARPETAS, desdeLectura };
+module.exports = { ingestarDrive, avisosPlazos, CARPETAS, desdeLectura, leerPaginas };
 if (require.main === module) ingestarDrive().then(r => console.log(JSON.stringify(r, null, 1)), e => { console.error(e); process.exit(1); });
