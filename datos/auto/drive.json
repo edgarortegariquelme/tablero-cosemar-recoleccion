@@ -13,11 +13,15 @@
   "aux-121b33d38bf2d18c6cd21437afe43ea7a32121d4bfcc824e0889e0a1d50572eb": "2026-12-16T13:25:21.152Z",
   "aux-1bcc52e16d7b06cfd04ac0c6ebd19654de1cd536387fdc611708da3f9f65d339": "2026-12-16T13:25:14.655Z",
   "aux-3c99da52f0317e07fe86331affc429de1c97ad98f18e0a5517213a3bbd81ec41": "2026-12-16T13:08:48.356Z",
-  "aux-3c1d71970ea8ff194e5aa44bb0dd528a2030c1d3263bc99cdab8df67b9a58118": "2026-12-16T13:08:46.948Z"
+  "aux-3c1d71970ea8ff194e5aa44bb0dd528a2030c1d3263bc99cdab8df67b9a58118": "2026-12-16T13:08:46.948Z",
+  "rev-790059d7ae10901a2c9ec0b5d9edc6db1d0c54135a05ca9d9fd8b8591eed335c": "2026-12-16T16:58:01.915Z",
+  "rev-8770e027d0dbfe7ba3a06846145de1249a985b9e04536b67a04b704b39faa42e": "2026-12-16T16:51:21.519Z",
+  "rev-73aa404d1eed1e2799ac704f3bce15c29bb2c180ae10b29683337a77eac7d41a": "2026-12-16T16:51:05.551Z",
+  "rev-5783ea21bfd7a1a94bea2614231b2617279873c145e1536ded52513f71150ffd": "2026-12-16T16:40:35.945Z"
  },
- "leido": "2026-12-16T16:37:32.118Z",
+ "leido": "2026-12-16T16:59:44.640Z",
  "resumen": {
-  "leidos": 4,
+  "leidos": 8,
   "crear": 0,
   "rectificar": 0,
   "revision": 0,
@@ -25,7 +29,7 @@
   "omitidos": 0,
   "errores": 0,
   "expediente": "configurado",
-  "revisar": 0
+  "revisar": 4
  },
- "inicio": "2026-12-16T16:35:58.598Z"
+ "inicio": "2026-12-16T16:58:15.728Z"
 }
