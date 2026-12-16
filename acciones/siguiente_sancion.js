@@ -37,7 +37,7 @@ function plantillaDe(s) {
   if ((h === 'sin_descargos' || (h === 'oficio_cargos' && venc)) && !s.puedeProponer178) return { p: 'revisar' };
   switch (h) {
     case 'manifold': return { p: 'comunicar', espera: false };
-    case 'requerimiento': return venc ? { p: 'inicio' } : { p: null, espera: true };
+    case 'requerimiento': return venc ? { p: 'inicio' } : s.plazo.estado === 'por verificar' ? { p: 'revisar' } : { p: null, espera: true };
     case 'comunicacion_empresa': if (!venc) return { p: null, espera: true }; return s.cargosNotificados ? { p: 'revisar' } : { p: 'inicio' };
     case 'informe_tecnico': case 'revision_edgar': case 'ratificacion':
       return M.H_SAN[h] && s.eventos.some(e => e.hito === 'respuesta_empresa') ? { p: 'memo179' } : { p: 'oficio' };

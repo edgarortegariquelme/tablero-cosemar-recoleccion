@@ -65,6 +65,8 @@ if(process.argv.includes('--corte-2026')) {
   assert.equal(df.diferencia,-2);assert.equal(df.sinMemo,175574673);
   assert.equal(p[1].deficit,260752512);assert.equal(p[2].deficit,1150626280);assert.equal(p[2].sinIPC,1083090286);
   const sanc=calc('c_sanciones'), alertas=calc('c_alertas');
+  const req=S.proponer(S.libro(),fecha).find(x=>x.id==='PS07');
+  assert.equal(req.etapa,'revisar'); assert.ok(!req.plazo.vence && !req.documentos.length);
   assert.ok(!sanc.find(s=>s.id==='PS03').firme);
   assert.match(sanc.find(s=>s.id==='PS05').siguiente,/onciliar/);
   assert.ok(!alertas.some(a=>/debe entregar el informe de noviembre|sin recurso|descontar la multa del proceso 3/.test(a.texto)));

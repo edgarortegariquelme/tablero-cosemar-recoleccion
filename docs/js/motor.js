@@ -249,6 +249,9 @@
         s.siguiente = s.puedeProponer178 ? 'Plazo de descargos vencido sin descargos (BA 177): constancia y memo a Secretaría Municipal que solicita el decreto (BA 178)'
           : 'Plazo vencido de una comunicación SIN cargos notificados: no procede el decreto. Ratificación (BA 145), informe fundado (BA 172) y oficio con infracción, hechos y monto (BA 176)';
       }
+      if (ult && ult.hito === 'requerimiento' && s.plazo.estado === 'por verificar') {
+        s.siguiente = 'Acreditar la notificación del requerimiento y su fecha antes de calcular el plazo. No iniciar cargos por una fecha de archivo';
+      }
       if (ult && ult.hito === 'requerimiento' && s.plazo.estado === 'vencido') {
         s.unidad = 'Unidad Técnica (Edgar Ortega)';
         s.siguiente = 'Plazo del requerimiento vencido (BA 144): verificar cumplimiento; si no consta, ratificación (BA 145), informe fundado (BA 172) y oficio de cargos (BA 176). Aún no procede el decreto';
@@ -288,10 +291,7 @@
     function p(regla, base, n, quien) {
       if (!base || !base.fecha) return { estado: 'por verificar', regla: regla, falta: 'Falta la fecha de ' + (base ? M.H_SAN[base.hito].nombre.toLowerCase() : 'inicio del cómputo') };
       if (base.fechaTipo !== 'Acto acreditado') {
-        // Solo el requerimiento admite una alerta orientativa por fecha de archivo.
-        if (base.hito === 'requerimiento' && base.fechaTipo === 'Fecha de archivo') { var vc = M.sumarHabiles(M.sumarDias(base.fecha, 1), n);
-          if (M.diasHabilesEntre(hoy, vc) < 0) return { estado: 'vencido', regla: regla, vence: vc, diasHabiles: M.diasHabilesEntre(hoy, vc), quien: quien, base: base.clave, cota: true,
-            nota: 'Fecha estimada ' + cl(vc) + ' según archivo. Confirmar la fecha del acto antes de avanzar' }; }
+        // La fecha de archivo no acredita la notificación ni fija un vencimiento.
         return { estado: 'por verificar', regla: regla, falta: 'La fecha disponible (' + base.fecha + ') es ' + (base.fechaTipo || 'no acreditada').toLowerCase() + ': falta la constancia de ' + M.H_SAN[base.hito].nombre.toLowerCase() + ' con fecha cierta', referencia: base.fecha };
       }
       var ini = M.sumarDias(base.fecha, 1); // BA 180 y 182: se entiende practicada 24 horas después
@@ -303,7 +303,9 @@
     switch (ult.hito) {
       case 'manifold': return { estado: 'por verificar', regla: 'BA 176–177', falta: 'Falta la constancia de comunicación del manifold a Cosemar (inicio de los 5 días hábiles de descargos)' };
       case 'comunicacion_empresa': return s.eventos.some(function(e){return e.hito === 'informe_tecnico' && e.monto != null;}) ? {estado:'por verificar', regla:'BA 176', falta:'Confirmar notificación de cargos. Una comunicación general no inicia el cómputo.'} : p('Plazo orientativo de comunicación', ult, 5, 'Empresa');
-      case 'requerimiento': return p('BA 144 · plazo del requerimiento (' + (ult.plazo || 5) + ' días hábiles)', ult, ult.plazo || 5, 'Empresa');
+      case 'requerimiento':
+        if (ult.fechaTipo === 'Acto acreditado' && !confirmado(ult)) return { estado: 'por verificar', regla: 'BA 144', falta: 'Falta acreditar la notificación del requerimiento' };
+        return p('BA 144 · plazo del requerimiento (' + (ult.plazo || 5) + ' días hábiles)', ult, ult.plazo || 5, 'Empresa');
       case 'ratificacion': return { estado: 'por verificar', regla: 'BA 176', falta: 'Falta el oficio que notifica la infracción, los hechos y el monto (inicio de los 5 días hábiles de descargos)' };
       case 'oficio_cargos': return p('BA 177 · 5 días hábiles para descargos', ult, 5, 'Empresa');
       case 'sin_descargos': return { estado: 'por verificar', regla: 'BA 178', falta: 'Falta el memo a Secretaría Municipal que solicita el decreto' };
@@ -341,7 +343,7 @@
       M.HITOS_PAGO.forEach(function (x) { p.hitos[x.id] = uno(x.id); });
       var ult = null; M.HITOS_PAGO.forEach(function (x) { if (p.hitos[x.id]) ult = x; });
       p.ultimo = ult ? { hito: ult, evento: p.hitos[ult.id] } : null;
-      p.siguiente = ult ? (M.HITOS_PAGO[ult.orden + 1] || { nombre: 'Sin acción: pago acreditado', unidad: '—' }) : M.HITOS_PAGO[0];
+      p.siguiente = ult ? (M.HITOS_PAGO[ult.orden + 1] || { nombre: 'Consultar la verificación del egreso de DAF', unidad: '—' }) : M.HITOS_PAGO[0];
       p.esperado = precio ? { valor: precio.bruto, acto: precio.acto, respaldo: precio.respaldo, nota: precio.nota || null } : (ajuste ? null : { valor: null, estado: 'sin antecedentes' });
       p.enEjecucion = enEjec ? enEjec.bruto : null;
       p.facturado = sumUnico('factura'); p.remitido = sumUnico('memo_pago'); p.pagado = sumUnico('pago'); p.solicitadoOC = sumUnico('memo_oc');

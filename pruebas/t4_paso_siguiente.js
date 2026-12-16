@@ -61,13 +61,21 @@ ok(true, '8 barrido sin memo178 prematuro');
 // 9. Datos reales
 const reales = S.proponer(S.libro(), '2026-12-16');
 const r = id => reales.find(x => x.id === id) || {};
-ok(r('PS07').etapa === 'inicio' && r('PS07').documentos.some(d => /1\.584 UTM/.test(d.titulo)), '9a PS07 → inicio con oficio de 1.584 UTM');
+// Aislar la prueba de la fórmula del estado cambiante del expediente.
+const simularReq = (fechaTipo, verificacion) => S.proponer(S.libro().map(e =>
+  e.entidad === 'PS07' && e.hito === 'requerimiento' ? {...e,fechaTipo,verificacion} : e
+), '2026-12-16').find(x=>x.id==='PS07');
+const archivo = simularReq('Fecha de archivo','Reportado');
+ok(archivo.etapa === 'revisar' && !archivo.plazo.vence && !archivo.documentos.length, '9a fecha de archivo sin vencimiento ni cargo');
+ok(simularReq('Acto acreditado','Reportado').etapa === 'revisar', '9a reporte sin acreditación requiere revisión');
+const notificado = simularReq('Acto acreditado','Acreditado');
+ok(notificado.etapa === 'inicio' && notificado.documentos.some(d => /1\.584 UTM/.test(d.titulo)), '9a requerimiento acreditado y vencido habilita borrador por 1.584 UTM');
 ok(!reales.some(x => x.etapa === 'memo178'), '9b ningún proceso real con memo178');
 ['PS01', 'PS02', 'PS04', 'PS06'].forEach(id => ok(r(id).etapa === 'cerrado', '9c ' + id + ' cerrado sin propuesta'));
 ok(reales.every(x => x.documentos.every(d => !/undefined|NaN|\[object/.test(d.html))), '9d borradores sin undefined/NaN');
 
 // 10. Selección: fuera de horario no envía; dedup por clave
-const t = reales.filter(x => x.documentos.length);
+const t = reales.filter(x => x.id !== 'PS07' && x.documentos.length).concat(notificado);
 ok(S.seleccionar(t, {}, '2026-12-19T15:00:00Z').enviar.length === 0, '10a sábado: no envía');
 ok(S.seleccionar(t, {}, '2026-12-16T15:00:00Z').enviar.length === t.length, '10b día hábil 12h: envía las nuevas');
 const env = {}; t.forEach(x => env[x.clave] = '2026-12-16');
