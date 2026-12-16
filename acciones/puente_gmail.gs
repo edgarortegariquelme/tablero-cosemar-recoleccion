@@ -35,7 +35,7 @@ function nuevaClave() {
 
 function doGet(e) {
   if (!autorizado_(e)) return salida_({ error: 'no autorizado' });
-  if (e.parameter.accion === 'drive') return salida_(drive_(e.parameter.desde, e.parameter.carpetas || ''));
+  if (e.parameter.accion === 'drive') return salida_(drive_(e.parameter.desde, e.parameter.carpetas || '', e.parameter.pagina || ''));
   var desde = String(e.parameter.desde || '').match(/^\d{4}-\d{2}-\d{2}$/) ? e.parameter.desde : Utilities.formatDate(new Date(Date.now() - 2 * 864e5), 'America/Santiago', 'yyyy-MM-dd');
   var limite = new Date(desde + 'T00:00:00-04:00'), out = [];
   GmailApp.search('after:' + desde.replace(/-/g, '/') + ' ' + BUSQUEDA, 0, 100).forEach(function (t) {
@@ -56,10 +56,19 @@ function doGet(e) {
 }
 
 /** Archivos modificados desde una fecha dentro de las carpetas del expediente (incluidas subcarpetas), con su ruta. */
-function drive_(desde, carpetas) {
+function drive_(desde, carpetas, pagina) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(desde || ''))) desde = Utilities.formatDate(new Date(Date.now() - 2 * 864e5), 'America/Santiago', 'yyyy-MM-dd');
   var raices = {}; String(carpetas).split(',').forEach(function (id) { if (id) raices[id] = true; });
-  var it = DriveApp.searchFiles("modifiedDate > '" + desde + "T00:00:00' and trashed = false and mimeType != 'application/vnd.google-apps.folder'");
+  var it, cachePaginas = CacheService.getScriptCache();
+  if (pagina) {
+    var guardado = /^[a-f0-9-]{36}$/i.test(pagina) && cachePaginas.get('drive:' + pagina);
+    if (!guardado) return { error: 'Página caducada. Reintentar la lectura completa.' };
+    var cursor = JSON.parse(guardado);
+    if (cursor.desde !== desde || cursor.carpetas !== carpetas) return { error: 'La consulta de Drive cambió.' };
+    it = DriveApp.continueFileIterator(cursor.token);
+  } else {
+    it = DriveApp.searchFiles("modifiedDate > '" + desde + "T00:00:00' and trashed = false and mimeType != 'application/vnd.google-apps.folder'");
+  }
   var out = [], cache = {}, n = 0;
   while (it.hasNext() && n < 400) {
     var f = it.next(); n++;
@@ -67,7 +76,12 @@ function drive_(desde, carpetas) {
     var r = ruta_(padres.next(), raices, cache, 0);
     if (r) out.push({ id: f.getId(), nombre: f.getName(), modificado: f.getLastUpdated().toISOString(), enlace: f.getUrl(), raiz: r.raiz, ruta: r.ruta });
   }
-  return { desde: desde, revisados: n, archivos: out };
+  var siguiente = '';
+  if (it.hasNext()) {
+    siguiente = Utilities.getUuid();
+    cachePaginas.put('drive:' + siguiente, JSON.stringify({ desde: desde, carpetas: carpetas, token: it.getContinuationToken() }), 600);
+  }
+  return { desde: desde, revisados: n, archivos: out, siguiente: siguiente };
 }
 function ruta_(carpeta, raices, cache, prof) {
   var id = carpeta.getId();

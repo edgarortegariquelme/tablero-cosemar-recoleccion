@@ -35,8 +35,8 @@ jobs:
       - name: Exportar libro de control desde Notion (si hay token)
         env: { NOTION_TOKEN: '${{ secrets.NOTION_TOKEN }}' }
         run: node datos/exportar_notion.js
-      - name: Pruebas del lector de Gmail (cierres de manifold, borradores)
-        run: node pruebas/t1_gmail_manifold.js && node pruebas/t2_cruce_cierres.js && node pruebas/t3_recordatorio_its.js && node pruebas/t4_paso_siguiente.js && node pruebas/t5_control.js
+      - name: Pruebas de Gmail, procesos, respaldos y paginación de Drive
+        run: node pruebas/t1_gmail_manifold.js && node pruebas/t2_cruce_cierres.js && node pruebas/t3_recordatorio_its.js && node pruebas/t4_paso_siguiente.js && node pruebas/t5_control.js && node pruebas/t6_drive.js
       - name: Gmail → datos → app → avisos
         env:
           GMAIL_PUENTE_URL: ${{ secrets.GMAIL_PUENTE_URL }}

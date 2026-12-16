@@ -22,21 +22,47 @@ const huella = id => crypto.createHash('sha256').update(id).digest('hex');
 
 function leerEstado() { try { return JSON.parse(fs.readFileSync(ESTADO, 'utf8')); } catch (e) { return { desde: '2026-11-20', vistos: {} }; } }
 
+// Ventana inclusiva por día chileno. La hora adicional protege el cruce de medianoche.
+// La marca se toma antes de leer y solo se persiste si el puente devolvió el lote completo.
+function diaLectura(inicio) {
+  const fecha = new Date(Date.parse(inicio) - 3600000);
+  return new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(fecha);
+}
+function desdeLectura(st) {
+  if (st.inicio) return diaLectura(st.inicio);
+  // Migrar la marca anterior sin saltar los días de una interrupción.
+  return st.leido ? diaLectura(st.leido) : st.desde;
+}
+
 async function archivosPuente(desde) {
   const u = require('./gmail').puenteURL(); u.searchParams.set('accion', 'drive'); u.searchParams.set('desde', desde); u.searchParams.set('carpetas', Object.keys(CARPETAS).concat(extra || []).join(','));
-  const r = await fetch(u, { redirect: 'follow' }); if (!r.ok) throw new Error('Puente Drive respondió ' + r.status);
-  const j = await r.json();
-  if (j.error) throw new Error('Puente Drive: ' + j.error);
-  if (!Array.isArray(j.archivos)) throw new Error('el puente no tiene la función de Drive: hay que actualizar el script (nueva versión de la implementación)');
-  if (j.revisados >= 400) throw new Error('Revisión parcial de Drive. Se alcanzó el límite del puente.');
-  return j.archivos;
+  return leerPaginas(u);
+}
+
+// Los cursores son efímeros. Si una página falla se reintenta desde la última lectura completa.
+async function leerPaginas(u, solicitar = fetch) {
+  const acumulado = [], paginas = new Set();
+  for (;;) {
+    const r = await solicitar(u, { redirect: 'follow' });
+    if (!r.ok) throw new Error('Puente Drive respondió ' + r.status);
+    const j = await r.json();
+    if (j.error) throw new Error('El puente no completó la lectura de Drive.');
+    if (!Array.isArray(j.archivos) || !Number.isInteger(j.revisados) || j.revisados < j.archivos.length)
+      throw new Error('Respuesta de Drive incompleta.');
+    acumulado.push(...j.archivos);
+    if (j.siguiente === '' || (j.siguiente === undefined && j.revisados < 400)) return acumulado;
+    if (typeof j.siguiente !== 'string' || !/^[a-f0-9-]{36}$/i.test(j.siguiente) || paginas.has(j.siguiente) || paginas.size >= 24)
+      throw new Error('Revisión parcial de Drive. Sin continuación válida del puente.');
+    paginas.add(j.siguiente);
+    u.searchParams.set('pagina', j.siguiente);
+  }
 }
 
 async function ingestarDrive() {
-  const st = leerEstado(), novedades = [];
+  const st = leerEstado(), novedades = [], inicio = new Date().toISOString();
   let archivos;
   if (process.env.DRIVE_PRUEBA) archivos = JSON.parse(fs.readFileSync(process.env.DRIVE_PRUEBA, 'utf8')).archivos;
-  else if (process.env.GMAIL_PUENTE_URL) archivos = await archivosPuente(st.desde);
+  else if (process.env.GMAIL_PUENTE_URL) archivos = await archivosPuente(desdeLectura(st));
   else return { omitido: 'falta el secreto GMAIL_PUENTE_URL', novedades };
   const nov = JSON.parse(fs.readFileSync(NOVEDADES, 'utf8'));
   const libro = M.normalizarLibro(require('../datos/semilla.js').concat(require('../pruebas/pagos_confirmados.json'), nov));
@@ -72,8 +98,7 @@ async function ingestarDrive() {
     novedades.push({ tipo: 'Drive', texto: 'Documento nuevo en «' + (f.ruta || CARPETAS[f.raiz] || 'Drive') + '»: ' + f.nombre + ' → ' + que + '.', enlace: f.enlace });
   });
   if (resumen.revisar) novedades.push({tipo:'Drive', texto: resumen.revisar + ' documento(s) para cotejo manual. Los archivos por sí solos no acreditan notificación ni pago.'});
-  const hoy = new Date().toISOString().slice(0, 10), d = new Date(hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 2);
-  st.desde = d.toISOString().slice(0, 10); st.leido = new Date().toISOString(); st.resumen = resumen;
+  st.inicio = inicio; st.desde = diaLectura(inicio); st.leido = new Date().toISOString(); st.resumen = resumen;
   const ids = Object.keys(st.vistos); if (ids.length > 5000) ids.slice(0, ids.length - 5000).forEach(k => delete st.vistos[k]);
   fs.mkdirSync(path.dirname(ESTADO), { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1) + '\n');
   if (resumen.crear || resumen.rectificar || resumen.revision) fs.writeFileSync(NOVEDADES, JSON.stringify(nov, null, 1) + '\n');
@@ -86,5 +111,5 @@ function avisosPlazos(hoy) {
   return M.avisos(libro, null, hoy).filter(a => /^plazo_/.test(a.hito)).map(a => ({ nivel: a.hito === 'plazo_vencido' ? 'alta' : 'media', contrato: 'rec', texto: 'Proceso ' + a.documento, fecha: hoy, clave: a.clave }));
 }
 
-module.exports = { ingestarDrive, avisosPlazos, CARPETAS };
+module.exports = { ingestarDrive, avisosPlazos, CARPETAS, desdeLectura, leerPaginas };
 if (require.main === module) ingestarDrive().then(r => console.log(JSON.stringify(r, null, 1)), e => { console.error(e); process.exit(1); });

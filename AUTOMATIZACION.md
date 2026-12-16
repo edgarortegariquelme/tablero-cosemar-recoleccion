@@ -7,6 +7,9 @@ Cada hora, GitHub Actions (`.github/workflows/actualizar-app.yml`) corre `accion
    - **Manifolds**: se detectan por un adjunto o un asunto que diga «manifold N». Entran como «Abierto» para que revises el motivo y el plazo.
    - **Revisiones técnicas**: se detectan por el asunto «Revisión Técnica M-922». El certificado PDF se lee, con OCR si es escaneado; la fecha «válida hasta» se carga en Flota y la imagen se guarda en `docs/fotos/`.
 1b. **Lee Drive** (`acciones/drive.js` + función `drive_` del puente): archivos nuevos o modificados en las carpetas del expediente (Licitación, Multas, Pagos 2026, Pólizas, Fiscalización, con subcarpetas). Los clasifica con el mismo motor que usaba n8n (memo de OC, OC, factura, informe GPS, recepción conforme, pago, hitos de multas, pólizas y documentos vehiculares) y los agrega al libro de control (`datos/libro_novedades.json`), sin duplicar.
+   - La consulta parte del día chileno en que comenzó la última lectura completa, con una hora de margen al cambiar la fecha. Drive entrega lotes de hasta 400 archivos de la cuenta y el puente selecciona los del expediente. La continuación dura hasta diez minutos. Si falla una página, el sistema conserva el punto de control anterior. La web muestra el error de esa fuente.
+   - Con el secreto opcional `COSEMAR_EXPEDIENTE_ID`, el lector coteja también el expediente ordenado. Para estos archivos guarda solo una huella del identificador y la fecha de modificación. El aviso indica cuántos requieren revisión. El cotejo por sí solo no acredita un pago, una notificación ni un cierre.
+   - Para probar la paginación sin conexión ni envíos, ejecutar `node pruebas/t6_drive.js`. Al actualizar el puente, conservar la implementación existente y comprobar que el enlace siga siendo el mismo.
 2. **Regenera los datos y la app** (`datos/operacion.js` y `datos/construir_app.js`). Lo curado a mano en `datos/operacion.js` siempre manda sobre lo automático (`datos/auto/gmail.json`).
 3. **Calcula las alertas** (`acciones/alertas.js`). Es el mismo cálculo que muestra la app: OC atrasadas, facturas y pagos fuera de plazo, RT por vencer, manifolds vencidos y correos urgentes.
 4. **Envía un solo correo, y solo si hay algo nuevo.** Recibes novedades de Gmail más las alertas que no se habían avisado (`datos/auto/avisados.json`). Si no hay nada nuevo, no llega correo.
@@ -33,7 +36,7 @@ Sin secretos la app igual se reconstruye cada hora; solo se omiten la lectura de
 ## Autonomía: cómo se evita que la sincronización se detenga (27-11-2026)
 - **Cadena propia de corridas:** cada corrida programa la siguiente unos 20 minutos después (job `siguiente` en `actualizar-app.yml`). No depende del horario de GitHub, que en la práctica descartaba la mayoría de las corridas programadas (solo 2 a 4 por día).
 - **Horarios de respaldo** (minutos 17 y 47 de cada hora): reinician la cadena si algo la corta. La concurrencia del grupo `app-cosemar` evita corridas duplicadas.
-- **Vigía de pausas:** si entre dos corridas pasan más de 6 horas, el correo siguiente lo informa. La lectura de Gmail y Drive retoma desde la última corrida, así que no se pierde nada del período detenido.
+- Si entre dos corridas pasan más de 6 horas, el siguiente correo informa de la pausa. Para comprobar la recuperación, revisar por separado el estado de Gmail y el de Drive en la última corrida.
 - **Marca de sincronización:** cada corrida escribe una fila «Sistema» en el libro de control. Los paneles de salud la leen; sin ella mostraban «detenida» aunque el sistema funcionara.
 - **Mantenimiento automático de Claude** (tarea programada «Mantenimiento tablero Cosemar», 07:23 y 19:23 hora de Chile):
   - revisa la frescura y las fallas de GitHub, reactiva la cadena y repara el código si hace falta;
