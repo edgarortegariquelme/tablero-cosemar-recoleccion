@@ -90,11 +90,24 @@
    "rendidoAprobado": 60739606,
    "memoControl": "Memo Control 1332/2026 (30-10-2026), aprobado con observaciones",
    "saldoPorRendir": 13246460,
-   "pendientes": [
-    "Rendición oficial consolidada de Cosemar",
-    "Original del recibo de octubre",
-    "Respaldo de 4 finiquitados por $463.358",
-    "Conciliación de fondos y devolución del sobrante, si corresponde"
+   "cierre": {
+    "fecha": "2026-11-27",
+    "memo": "Memo DMAO 2344/2026 (27-11-2026) a Control, con copia a DAF",
+    "rendicion": "Rendición Anual Final 2026 de Cosemar (20-11-2026)",
+    "pagado": 70234505,
+    "devuelto": 3751561,
+    "devolucionFecha": "2026-11-19",
+    "devolucionDetalle": "Transferencia a la cuenta corriente municipal, folio 460271004",
+    "sobranteCuotas": 3519877,
+    "noPagado": 231684,
+    "noPagadoDetalle": "2 ex trabajadores que no firmaron la recepción",
+    "respaldo": "https://drive.google.com/file/d/18MKKrTWt7pUkA5ynayDLMQZsozjf9Vcv/view",
+    "respaldoRendicion": "https://drive.google.com/file/d/10aHDUnO8Ybn9votEFThKpgTVp7QJVopW/view"
+   },
+   "pendientes": [],
+   "pendientesDAF": [
+    "Verificar el ingreso de los $3.751.561 y reintegrarlos a SUBDERE con el Formulario 112 de la Tesorería",
+    "Registrar la rendición municipal en el SISREC de la Contraloría"
    ],
    "fuente": "https://drive.google.com/file/d/1__P0Qfz6DuyiTLO2SaaoTngifd2KxSyT/view"
   },

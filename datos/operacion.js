@@ -6,6 +6,8 @@
 const fs = require('fs'), path = require('path'), M = require('../motor/motor.js');
 // Lo que llega solo desde Gmail (acciones/gmail.js); lo curado a mano en este archivo siempre manda.
 let AUTO = { correos: {}, manifolds: {}, rt: {} }; try { AUTO = JSON.parse(fs.readFileSync(path.join(__dirname, 'auto/gmail.json'), 'utf8')); } catch (e) {}
+// Documentos que el lector de Drive registró (para el cruce de cierres).
+const DOCS_DRIVE = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'libro_novedades.json'), 'utf8')).filter(e => e.vigente !== false && /drive:/.test(e.origen || '') && e.documento).map(e => ({ documento: e.documento, fecha: e.fecha, respaldo: e.respaldo })); } catch (e) { return []; } })();
 const OUT = path.join(__dirname, '../tablero/store'), D = 'https://drive.google.com/file/d/', G = 'https://mail.google.com/mail/u/0/#all/';
 const hab = (f, n) => M.sumarHabiles(f, n), cor = (f, n) => M.sumarDias(f, n);
 const RES = []; // resúmenes de una fila por tema (tablero/store/resumenes.json)
@@ -47,6 +49,9 @@ const MF = [
 ];
 // Manifolds nuevos desde Gmail: se agregan si la página del año no está ya en la lista curada.
 Object.values(AUTO.manifolds || {}).forEach(m => { if (!MF.some(r => (m.pagina !== '?' ? r[2] === m.pagina && r[1].slice(0, 4) === m.fecha.slice(0, 4) : r[0] === m.id))) MF.unshift([m.id, m.fecha, m.pagina, m.motivo, m.tipo, m.plazoDias || null, m.plazoUnidad || null, m.estado, m.cierre || null, m.nota, null, m.respaldo, null]); });
+// Cruce de cierres también para manifolds abiertos (la nota lo indica; el estado lo confirma el encargado).
+{ const ab = MF.filter(r => r[7] === 'Abierto'), pc = require('../acciones/cruce_cierres.js').posiblesCierres(ab.map(r => ({ id: r[0], texto: r[3], fecha: r[1] })), DOCS_DRIVE);
+  ab.forEach(r => { const m = pc[r[0]]; if (m) r[9] = 'Posible cierre en Drive: «' + m.documento + '» (' + (m.fecha || 's/f') + '). Confirma y ciérralo. ' + (r[9] || ''); }); }
 MF.sort((x, y) => (y[1] > x[1] ? 1 : y[1] < x[1] ? -1 : 0));
 w('manifolds.json', MF.map(r => {
   const [id, fecha, pagina, motivo, tipo, dias, unidad, estado, cierre, nota, caso, respaldo, venceFijo] = r;
@@ -116,6 +121,7 @@ const CIERRES = {
   '1a241d633b9ca9fd': ['2026-12-07', 'Cerrado', 'Informe de noviembre recibido; Edgar acusó recibo el 07-12. La OC de noviembre está en espera presupuestaria hasta enero de 2027.'],
   '1a22de66e1af5f7c': ['2026-11-30', 'En curso', 'La ITS pidió iniciar el proceso de multa por la resolución sanitaria (manifold 28); Edgar respondió «se procederá». Borradores del informe, cálculo y oficio en Drive (REQ-07).'],
   '1a23ce41f95b738e': ['2026-12-10', 'En curso', 'Folio 4 de disposición final: medición de peso de control realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12.'],
+  '1a1c29bbb937e6e1': ['2026-11-27', 'Cerrado', 'Rendición final de Cosemar recibida el 20-11 y saldo de $3.751.561 devuelto el 19-11; DMAO cerró el proceso con el memo 2344/2026 del 27-11.'],
   '1a2415008ae89c0c': ['2026-12-10', 'Cerrado', 'Encuesta de satisfacción del relleno Santa Inés respondida (confirmado por Edgar el 10-12-2026).'],
   '1a13c43cc48e7b29': ['2026-12-10', 'Cerrado', 'Informe comparativo de sueldos base revisado por Edgar (confirmado el 10-12-2026).'],
   '1a2385f6d67acaed': ['2026-12-02', 'Cerrado', 'Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.']
@@ -125,6 +131,10 @@ const EXCLUIR = new Set(['1a2394f05935bec9', '1a242bb8b1386231', '1a25008aa9af97
 for (let i = C.length - 1; i >= 0; i--) { const r = C[i], k = CIERRES[r[8]];
   if (EXCLUIR.has(r[8])) { C.splice(i, 1); continue; }
   if (k && !(r[2] === 'Cosemar' && r[0] > k[0])) { C[i] = [r[0], r[1], r[2], r[3], r[4], r[5], k[1], k[2], r[8]]; } }
+// Cruce de cierres: un documento de Drive que indica cierre de un tema abierto lo marca «Revisar cierre» (acciones/cruce_cierres.js).
+{ const abiertos = C.filter(r => !['Cerrado', 'Informativo'].includes(r[6]));
+  const pc = require('../acciones/cruce_cierres.js').posiblesCierres(abiertos.map(r => ({ id: r[8], texto: r[3], fecha: r[0] })), DOCS_DRIVE);
+  abiertos.forEach(r => { const m = pc[r[8]]; if (m) { r[6] = 'Revisar cierre'; r[7] = 'Posible cierre en Drive: «' + m.documento + '» (' + (m.fecha || 's/f') + '). Confirma y ciérralo. ' + r[7]; } }); }
 // Reportes operativos (programas de recolección, ampliroll, operativos de rucos, talleres ambientales, detalle de ingresos del relleno): informativos.
 C.forEach(r => { if (['Revisar', 'En curso'].includes(r[6]) && /programa de recolecci|servicio de ampliroll|operativo de rucos|taller huerto|informes de actividades|detalle de ingresos/i.test(r[3])) { r[6] = 'Informativo'; r[5] = 'Baja'; } });
 C.sort((x, y) => (y[0] > x[0] ? 1 : y[0] < x[0] ? -1 : 0));
@@ -190,19 +200,26 @@ w('imposiciones.json', IM.map(r => ({ periodo: r[0], cotizaciones: r[1] ? D + r[
   { f30: [{ fecha: '2026-02-17', doc: 'F30-1 · certificado de cumplimiento laboral', enlace: D + '1ruhCHJ-FbRLFvBLwofJk5FT_007TH3Rd/view' }, { fecha: '2026-03-09', doc: 'F30', enlace: D + '1q1zbq5fek52IHzrqs5G6kKjnBZBmYzJ7/view' },
     { fecha: '2026-05-25', doc: 'F30', enlace: D + '13g8Jz0Zc8LvjhTpVPTazmb4q6eAphxbi/view' }, { fecha: '2026-06-10', doc: 'F30', enlace: D + '1UJe-ynMUcyPaxPwdLFLJohFIR3dMHl1K/view' }] });
 
-// ---------- Bono SUBDERE 2026 (cotejo del 09-11-2026) ----------
+// ---------- Bono SUBDERE 2026 (cotejo del 09-11-2026; cerrado con la rendición final del 20-11 y el memo 2344/2026 del 27-11) ----------
 w('subdere.json', [
   { concepto: 'Contratados: pago anual', trabajadores: 51, nominal: 57171051, respaldado: 57171051, fecha: '2026-05-18', estado: 'Firmado' },
   { concepto: 'Plazo fijo: ingreso a abril', trabajadores: 12, nominal: 3568555, respaldado: 3568555, fecha: '2026-05-16', estado: 'Firmado' },
   { concepto: 'Plazo fijo: mayo', trabajadores: 12, nominal: 1330262, respaldado: 1330262, fecha: '2026-06-02', estado: 'Firmado' },
-  { concepto: 'Plazo fijo: junio', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-07-01', estado: 'Firmado; remitido a Control el 30-09' },
-  { concepto: 'Plazo fijo: julio', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-08-01', estado: 'Firmado; remitido a Control el 30-09' },
-  { concepto: 'Plazo fijo: agosto', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-09-01', estado: 'Firmado; remitido a Control el 30-09' },
-  { concepto: 'Plazo fijo: septiembre', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-10-01', estado: 'Firmado; sin aprobación localizada' },
-  { concepto: 'Plazo fijo: octubre', trabajadores: 12, nominal: 1345212, respaldado: 1345212, fecha: '2026-11-01', estado: 'Copia firmada; falta el original' },
-  { concepto: 'Finiquitados: proporcional', trabajadores: 8, nominal: 1670309, respaldado: 1206951, fecha: '2026-06-01', estado: 'Solo 4 de 8 firmados' }
+  { concepto: 'Plazo fijo: junio', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-07-01', estado: 'Rendido (rendición final 20-11)' },
+  { concepto: 'Plazo fijo: julio', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-08-01', estado: 'Rendido (rendición final 20-11)' },
+  { concepto: 'Plazo fijo: agosto', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-09-01', estado: 'Rendido (rendición final 20-11)' },
+  { concepto: 'Plazo fijo: septiembre', trabajadores: 12, nominal: 1345200, respaldado: 1345200, fecha: '2026-10-01', estado: 'Rendido (rendición final 20-11)' },
+  { concepto: 'Plazo fijo: octubre', trabajadores: 12, nominal: 1345212, respaldado: 1345212, fecha: '2026-11-01', estado: 'Rendido (rendición final 20-11)' },
+  { concepto: 'Finiquitados: proporcional', trabajadores: 8, nominal: 1670309, respaldado: 1206951, fecha: '2026-06-01', estado: 'Rendido; lo no firmado se devolvió' }
 ], { asignacion: 73986066, resolucion: 'Resolución SUBDERE 22/2026 (09-03-2026), 66 beneficiarios', ingreso: '2026-04-24', rendidoAprobado: 60739606, memoControl: 'Memo Control 1332/2026 (30-10-2026), aprobado con observaciones',
-  saldoPorRendir: 13246460, pendientes: ['Rendición oficial consolidada de Cosemar', 'Original del recibo de octubre', 'Respaldo de 4 finiquitados por $463.358', 'Conciliación de fondos y devolución del sobrante, si corresponde'],
+  saldoPorRendir: 13246460,
+  // Cierre: rendición anual final de Cosemar (20-11-2026) y memo DMAO 2344/2026 (27-11-2026) a Control con copia a DAF.
+  cierre: { fecha: '2026-11-27', memo: 'Memo DMAO 2344/2026 (27-11-2026) a Control, con copia a DAF', rendicion: 'Rendición Anual Final 2026 de Cosemar (20-11-2026)',
+    pagado: 70234505, devuelto: 3751561, devolucionFecha: '2026-11-19', devolucionDetalle: 'Transferencia a la cuenta corriente municipal, folio 460271004',
+    sobranteCuotas: 3519877, noPagado: 231684, noPagadoDetalle: '2 ex trabajadores que no firmaron la recepción',
+    respaldo: D + '18MKKrTWt7pUkA5ynayDLMQZsozjf9Vcv/view', respaldoRendicion: D + '10aHDUnO8Ybn9votEFThKpgTVp7QJVopW/view' },
+  pendientes: [],
+  pendientesDAF: ['Verificar el ingreso de los $3.751.561 y reintegrarlos a SUBDERE con el Formulario 112 de la Tesorería', 'Registrar la rendición municipal en el SISREC de la Contraloría'],
   fuente: D + '1__P0Qfz6DuyiTLO2SaaoTngifd2KxSyT/view' });
 
 // ---------- Antecedentes, comentarios y hechos por subsanar ----------

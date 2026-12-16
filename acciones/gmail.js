@@ -8,6 +8,7 @@ const RAIZ = path.join(__dirname, '..'), ESTADO = process.env.GMAIL_ESTADO || pa
 // Qué correos son del contrato: Cosemar (grupo EBI), la ITS y asuntos con los ID de las licitaciones.
 const BUSQUEDA = '(from:grupoebi.cl OR to:grupoebi.cl OR cc:grupoebi.cl OR from:hgomez@maho.cl OR subject:cosemar OR "3447-86-LR23" OR "3447-187-LR24" OR subject:manifold)';
 // Informes de las tareas programadas de Claude a Edgar: «Agente Cosemar · 28-11 · …», «Mantenimiento tablero Cosemar · …».
+const AUTOINFORME = /^(?:re:\s*)?(?:informe\s+)?(?:agente\s+)?cosemar\s*·|\bagente\s+cosemar\b|\binforme\s+agente\b/i;
 const INFORME_PROPIO = /^(?:re:\s*)?(?:informe\s+)?(agente|mantenimiento|resumen semanal)\b[^·]{0,40}\bcosemar\s*·/i;
 // Versión mínima del puente de Apps Script: las anteriores entregan los borradores de Gmail como si fueran correos enviados.
 const PUENTE_VERSION = 2;
@@ -83,6 +84,8 @@ function clasificar(m, st, novedades) {
   if (empresaDe(m.de.correo) === 'Otro' || /noreply|no-reply|notifications@/i.test(m.de.correo)) return;
   if (/^Control Cosemar$/i.test(m.de.nombre || '') || /^Cosemar · \d/.test(m.asunto || '')) return;   // los propios avisos del sistema
   if (empresaDe(m.de.correo) === 'DMAO' && INFORME_PROPIO.test(limpiarAsunto(m.asunto))) return;   // informes que las tareas de Claude se envían a Edgar (no son correos del contrato)
+  // Informes que Edgar se envía a sí mismo desde su Gmail (tareas de Claude): «Cosemar · Informe 15-12 · …», «Cosemar · Urgente: …».
+  if (/@gmail\.com$/i.test(m.de.correo) && (AUTOINFORME.test(limpiarAsunto(m.asunto)) || (typeof m.para === 'string' && m.para !== '' && m.para.split(',').map(x => x.trim()).filter(Boolean).every(x => x.toLowerCase() === m.de.correo)))) return;
   const hoy = fechaCL(m.fecha), asunto = limpiarAsunto(m.asunto), emp = empresaDe(m.de.correo), contrato = DF.test(asunto + ' ' + m.de.correo) ? 'Disposición final' : 'Recolección';
   const enlace = 'https://mail.google.com/mail/u/0/#all/' + m.hilo;
   // 1) Revisión técnica: «Revisión Técnica M-922»

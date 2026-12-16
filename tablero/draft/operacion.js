@@ -152,6 +152,7 @@
       mf.filter(function (m) { return m.estado === 'Abierto' && m.vence && m.vence >= hoy; }).forEach(function (m) { var d = dc(hoy, m.vence);
         a('media', 'rec', 'Manifold ' + (m.pagina && m.pagina !== '?' ? m.pagina : 'sin página') + ' del ' + fCL(m.fecha) + ': Cosemar debe responder a más tardar el ' + fCL(m.vence) + (d === 0 ? ' (hoy)' : d === 1 ? ' (mañana)' : ' (en ' + d + ' días)') + '. ' + m.motivo + '.', m.vence); });
       mf.filter(function (m) { return m.estado === 'Abierto' && m.vence && m.vence < hoy; }).forEach(function (m) { a('alta', 'rec', 'Manifold ' + m.pagina + ' del ' + fCL(m.fecha) + ' sigue abierto con el plazo vencido el ' + fCL(m.vence) + ': ' + m.motivo + '.', m.vence); });
+      cor.filter(function (c) { return c.estado === 'Revisar cierre'; }).forEach(function (c) { a('media', c.contrato === 'Disposición final' ? 'df' : 'rec', 'Posible cierre en Drive de «' + c.tema + '»: ' + c.nota.split('. Confirma')[0].replace('Posible cierre en Drive: ', '') + '. Confírmalo para cerrarlo.', c.fecha); });
       cor.filter(function (c) { return c.urgencia === 'Alta' && c.estado === 'Responder'; }).forEach(function (c) { a('alta', c.contrato === 'Disposición final' ? 'df' : 'rec', 'Correo de ' + c.contacto + ' del ' + fCL(c.fecha) + ' sin responder: ' + c.tema + '.', c.fecha); });
       (vig || []).forEach(function (v) { if (v.alerta) a(v.alerta.nivel, v.contrato, v.alerta.texto, v.alerta.fecha); });
       // Procesos sancionatorios con plazo de Cosemar vencido: la acción pasa a la Unidad Técnica.
@@ -420,7 +421,9 @@
   dash.draw('vp2_pend', function (el) {
     if (!listo(el, ['resumenes'])) return;
     var r = filas('resumenes').filter(function (x) { return x.clave === 'personal'; })[0] || {};
-    el.replaceChildren.apply(el, (r.pendientes || []).map(function (t) { return h('li', { text: t }); }));
+    var p = (r.pendientes || []).map(function (t) { return h('li', { text: t }); });
+    if (r.cierre && !p.length) p = [h('li', { text: 'Cosemar no tiene pendientes: rendición cerrada y saldo devuelto (' + r.cierre.memo + ').' })].concat((r.pendientesDAF || []).map(function (t) { return h('li', { cls: 'va-muted', text: 'Gestión de DAF: ' + t }); }));
+    el.replaceChildren.apply(el, p);
   });
 
 
@@ -446,15 +449,19 @@
     function card(eb, big, txt, cls) { return h('div', { cls: 'va-card' }, [h('div', { cls: 'va-eyebrow', text: eb }), h('div', { cls: 'va-big' + (cls ? ' ' + cls : ''), text: big }), h('div', { cls: 'va-muted', text: txt })]); }
     el.replaceChildren(h('div', { cls: 'va-cards' }, [card('Asignado por SUBDERE', clp(r.asignacion), (r.resolucion || '') + '. Ingresó al municipio el ' + fCL(r.ingreso) + '.'),
       card('Pagado según planillas', clp(nom), clp(resp) + ' con firma o recibo (' + pct(resp / r.asignacion) + ' de lo asignado). Diferencia con lo asignado: ' + clp(r.asignacion - nom) + '.'),
-      card('Rendido y aprobado', clp(r.rendidoAprobado), r.memoControl + '.'), card('Saldo formal por rendir', clp(r.saldoPorRendir), 'No es saldo de caja ni monto a devolver.', 'va-ipc')]));
+      r.cierre ? card('Pagado a los trabajadores', clp(r.cierre.pagado), 'Según la ' + r.cierre.rendicion + '.') : card('Rendido y aprobado', clp(r.rendidoAprobado), r.memoControl + '.'),
+      r.cierre ? card('Devuelto al municipio', clp(r.cierre.devuelto), fCL(r.cierre.devolucionFecha) + ' · ' + clp(r.cierre.sobranteCuotas) + ' de cuotas no ejecutadas y ' + clp(r.cierre.noPagado) + ' no pagados (' + r.cierre.noPagadoDetalle + '). Proceso cerrado: ' + r.cierre.memo + '.')
+        : card('Saldo formal por rendir', clp(r.saldoPorRendir), 'No es saldo de caja ni monto a devolver.', 'va-ipc')]));
   });
   dash.draw('vs_tabla', function (el) {
     if (!listo(el, ['subdere'])) return;
-    el.replaceChildren.apply(el, filas('subdere').map(function (x) { return h('tr', null, [h('td', { text: x.concepto }), h('td', { cls: 'va-r', text: String(x.trabajadores) }), h('td', { cls: 'va-r', text: clp(x.nominal) }), h('td', { cls: 'va-r', text: clp(x.respaldado) }), h('td', { text: fCL(x.fecha) }), h('td', null, [chip(x.estado, x.nominal === x.respaldado ? (/falta|sin/i.test(x.estado) ? 'warn' : 'ok') : 'bad')])]); }));
+    el.replaceChildren.apply(el, filas('subdere').map(function (x) { return h('tr', null, [h('td', { text: x.concepto }), h('td', { cls: 'va-r', text: String(x.trabajadores) }), h('td', { cls: 'va-r', text: clp(x.nominal) }), h('td', { cls: 'va-r', text: clp(x.respaldado) }), h('td', { text: fCL(x.fecha) }), h('td', null, [chip(x.estado, /rendido/i.test(x.estado) ? 'ok' : x.nominal === x.respaldado ? (/falta|sin/i.test(x.estado) ? 'warn' : 'ok') : 'bad')])]); }));
   });
   dash.draw('vs_pend', function (el) {
     if (!listo(el, ['resumenes'])) return;
     var r = filas('resumenes').filter(function (x) { return x.clave === 'subdere'; })[0] || {};
-    el.replaceChildren.apply(el, (r.pendientes || []).map(function (t) { return h('li', { text: t }); }));
+    var p = (r.pendientes || []).map(function (t) { return h('li', { text: t }); });
+    if (r.cierre && !p.length) p = [h('li', { text: 'Cosemar no tiene pendientes: rendición cerrada y saldo devuelto (' + r.cierre.memo + ').' })].concat((r.pendientesDAF || []).map(function (t) { return h('li', { cls: 'va-muted', text: 'Gestión de DAF: ' + t }); }));
+    el.replaceChildren.apply(el, p);
   });
 })();

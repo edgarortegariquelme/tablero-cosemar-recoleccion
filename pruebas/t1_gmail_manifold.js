@@ -107,5 +107,12 @@ const st9 = { correos: {}, manifolds: {}, rt: {}, vistos: [] };
 clasificar({ id: 'a1', hilo: 'hag', fecha: '2026-12-04T10:00:00Z', de: { nombre: 'edgar ortega riquelme', correo: 'edgar.ortega.riquelme@gmail.com' }, asunto: 'Informe agente Cosemar · 04-12-2026 · medición', adjuntos: [], texto: 'Resumen del agente' }, st9, []);
 clasificar({ id: 'a2', hilo: 'hag2', fecha: '2026-12-07T10:00:00Z', de: { nombre: 'edgar ortega riquelme', correo: 'edgar.ortega.riquelme@gmail.com' }, asunto: 'Agente Cosemar · informe 07-12-2026', adjuntos: [], texto: 'Resumen del agente' }, st9, []);
 caso('los informes del agente no entran como correos', () => { assert.deepStrictEqual(Object.keys(st9.correos), []); });
+// Informes del agente con asunto «Cosemar · …» enviados desde el Gmail de Edgar a sí mismo (14 y 15-12-2026)
+const st10 = { correos: {}, manifolds: {}, rt: {}, vistos: [] }, YO2 = { nombre: 'edgar ortega riquelme', correo: 'encargado@gmail.com' };
+['Cosemar · Informe 15-12 · viraje (plazo lunes 21-12)', 'Cosemar · Urgente: manifold por viraje, plazo lunes 21-12-2026', 'Cosemar · decisión hoy: reemplazo del 940', 'Cosemar · informe agente 14-12-2026 (solo lectura)'].forEach((a, i) =>
+  clasificar({ id: 'q' + i, hilo: 'hq' + i, fecha: '2026-12-15T10:00:00Z', de: YO2, asunto: a, adjuntos: [], texto: 'Edgar, informe de la ejecución. Manifold pág. 30, plazo de 5 días.' }, st10, []));
+caso('los informes «Cosemar · …» del agente no entran como correos ni manifolds', () => { assert.deepStrictEqual(st10.correos, {}); assert.deepStrictEqual(st10.manifolds, {}); });
+clasificar({ id: 'q9', hilo: 'hq9', fecha: '2026-12-15T10:00:00Z', de: YO2, para: 'jchinchayan@grupoebi.cl', asunto: 'Consulta sobre autorización de acceso a datos del sistema GPS', adjuntos: [], texto: 'Estimado, solicitamos confirmar.' }, st10, []);
+caso('un correo de Edgar a Cosemar sí se registra', () => { assert.ok(st10.correos.hq9); });
 if (fallas) { console.log(fallas + ' falla(s)'); process.exit(1); } else console.log('todas las pruebas del lector de Gmail pasan');
 }

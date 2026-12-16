@@ -31,7 +31,7 @@
    "nominal": 1345200,
    "respaldado": 1345200,
    "fecha": "2026-07-01",
-   "estado": "Firmado; remitido a Control el 30-09"
+   "estado": "Rendido (rendición final 20-11)"
   },
   {
    "concepto": "Plazo fijo: julio",
@@ -39,7 +39,7 @@
    "nominal": 1345200,
    "respaldado": 1345200,
    "fecha": "2026-08-01",
-   "estado": "Firmado; remitido a Control el 30-09"
+   "estado": "Rendido (rendición final 20-11)"
   },
   {
    "concepto": "Plazo fijo: agosto",
@@ -47,7 +47,7 @@
    "nominal": 1345200,
    "respaldado": 1345200,
    "fecha": "2026-09-01",
-   "estado": "Firmado; remitido a Control el 30-09"
+   "estado": "Rendido (rendición final 20-11)"
   },
   {
    "concepto": "Plazo fijo: septiembre",
@@ -55,7 +55,7 @@
    "nominal": 1345200,
    "respaldado": 1345200,
    "fecha": "2026-10-01",
-   "estado": "Firmado; sin aprobación localizada"
+   "estado": "Rendido (rendición final 20-11)"
   },
   {
    "concepto": "Plazo fijo: octubre",
@@ -63,7 +63,7 @@
    "nominal": 1345212,
    "respaldado": 1345212,
    "fecha": "2026-11-01",
-   "estado": "Copia firmada; falta el original"
+   "estado": "Rendido (rendición final 20-11)"
   },
   {
    "concepto": "Finiquitados: proporcional",
@@ -71,7 +71,7 @@
    "nominal": 1670309,
    "respaldado": 1206951,
    "fecha": "2026-06-01",
-   "estado": "Solo 4 de 8 firmados"
+   "estado": "Rendido; lo no firmado se devolvió"
   }
  ]
 }
