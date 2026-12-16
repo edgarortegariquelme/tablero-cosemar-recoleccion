@@ -55,6 +55,11 @@ if(process.argv.includes('--corte-2026')) {
   assert.equal(ciclos.find(x=>x.clave==='df|2026-11').ocLimite,null);
   assert.ok(!ciclos.some(x=>x.egreso));
   const egresos=calc('c_egresos');
+  const matriz=calc('c_matriz_pagos');
+  assert.equal(matriz.filter(x=>x.pago===1 && /^2026-0[1-9]$/.test(x.periodo)).length,9);
+  assert.ok(!matriz.some(x=>x.pago===2));
+  assert.equal(matriz.find(x=>x.periodo==='2026-10').pago,0);
+  assert.equal(matriz.find(x=>x.periodo==='2026-11').informe_trabajos,2);
   assert.equal(egresos.length,48); assert.equal(egresos.filter(x=>x.verificado).length,0);
   const df=calc('c_df_resumen')[0], p=calc('c_presupuesto');
   assert.equal(df.diferencia,-2);assert.equal(df.sinMemo,175574673);

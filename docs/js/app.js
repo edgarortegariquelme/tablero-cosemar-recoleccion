@@ -558,12 +558,37 @@
   });
 
   // ---------- 2 · dónde está detenido cada pago ----------
+  dash.calc('c_matriz_pagos', {
+    inputs: ['c_pagos', 'c_eventos', 'c_egresos', 'c_ciclo'], title: 'Hitos de recolección por mes',
+    description: 'El pago efectivo usa la misma verificación de DAF que la tabla de respaldos.',
+    fn: function (pagos, eventos, egresos, ciclos) {
+      var ev = eventos.filter(function (e) { return e.vigente && e.modulo === 'Pago'; });
+      var meses = pagos.filter(function (p) { return !p.ajuste && p.periodo >= '2026-01'; }).map(function (p) { return p.periodo; });
+      var rec = ciclos.filter(function (c) { return c.contrato === 'rec'; });
+      rec.forEach(function (c) { if (meses.indexOf(c.periodo) < 0) meses.push(c.periodo); });
+      return meses.sort().map(function (periodo) {
+        var p = rec.find(function (c) { return c.periodo === periodo; }) || { periodo: periodo, pasos: {} };
+        var fila = { periodo: p.periodo };
+        window.Motor.HITOS_PAGO.forEach(function (hito) {
+          var es = ev.filter(function (e) { return e.entidad === p.periodo && e.hito === hito.id; });
+          if (hito.id === 'pago') {
+            var eg = egresos.find(function (e) { return e.contrato === 'rec' && e.periodo === p.periodo; });
+            fila.pago = eg && eg.verificado ? 2 : (eg || es.length ? 1 : 0);
+          } else if (hito.id === 'informe_trabajos' && p.pasos.informe_trabajos) {
+            var informe = p.pasos.informe_trabajos;
+            fila[hito.id] = informe.fecha && (informe.documento || informe.respaldo) ? 2 : 1;
+          } else {
+            fila[hito.id] = !es.length ? 0 : es.some(function (e) { return e.verificacion !== 'Por verificar' && (e.respaldo || e.documento); }) ? 2 : 1;
+          }
+        });
+        return fila;
+      });
+    }
+  });
   dash.draw('va_cadena', function (el) {
-    if (!listo(el, ['c_pagos', 'c_eventos'])) return;
-    var ps = filas('c_pagos').filter(function (p) { return !p.ajuste && p.periodo >= '2026-01'; }).map(function (p) { return p.periodo; });
-    var ev = filas('c_eventos').filter(function (e) { return e.vigente && e.modulo === 'Pago'; });
+    if (!listo(el, ['c_matriz_pagos'])) return;
+    var matriz = filas('c_matriz_pagos'), ps = matriz.map(function (fila) { return fila.periodo; });
     var hs = M.HITOS_PAGO;
-    function estado(per, hid) { var es = ev.filter(function (e) { return e.entidad === per && e.hito === hid; }); if (!es.length) return 0; return es.some(function (e) { return e.verificacion !== 'Por verificar' && (e.respaldo || e.documento); }) ? 2 : 1; }
     el.replaceChildren();
     var w = Math.max(560, el.clientWidth || 640), lw = 190, cw = (w - lw - 8) / ps.length, rh = 22, H = hs.length * rh + 30;
     var box = d3.select(el).append('div').attr('class', 'va-box va-scroll');
@@ -571,7 +596,7 @@
     svg.append('g').selectAll('text').data(ps).join('text').attr('class', 'va-axlab').attr('x', function (p, i) { return lw + i * cw + cw / 2; }).attr('y', 14).attr('text-anchor', 'middle').text(mesTxt);
     svg.append('g').selectAll('text').data(hs).join('text').attr('class', 'va-axlab').attr('x', lw - 8).attr('y', function (d, i) { return 24 + i * rh + rh / 2 + 4; }).attr('text-anchor', 'end').text(function (d) { return d.nombre.length > 30 ? d.nombre.slice(0, 29) + '…' : d.nombre; });
     var t = tip(box), cells = [];
-    hs.forEach(function (hh, i) { ps.forEach(function (p, j) { cells.push({ i: i, j: j, per: p, hito: hh, s: estado(p, hh.id) }); }); });
+    hs.forEach(function (hh, i) { ps.forEach(function (p, j) { cells.push({ i: i, j: j, per: p, hito: hh, s: matriz[j][hh.id] }); }); });
     var fill = ['var(--color-panel)', 'var(--color-warn)', 'var(--color-ok)'];
     svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', function (c) { return lw + c.j * cw + 2; }).attr('y', function (c) { return 24 + c.i * rh + 2; }).attr('width', cw - 4).attr('height', rh - 4).attr('rx', 3)
       .style('fill', function (c) { return fill[c.s]; }).style('opacity', function (c) { return c.s === 1 ? 0.55 : c.s === 2 ? 0.8 : 1; }).style('stroke', 'var(--color-border-line)')
