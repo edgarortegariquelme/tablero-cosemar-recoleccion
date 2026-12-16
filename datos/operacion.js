@@ -122,6 +122,7 @@ const CIERRES = {
   '1a22de66e1af5f7c': ['2026-11-30', 'En curso', 'La ITS pidió iniciar el proceso de multa por la resolución sanitaria (manifold 28); Edgar respondió «se procederá». Borradores del informe, cálculo y oficio en Drive (REQ-07).'],
   '1a23ce41f95b738e': ['2026-12-10', 'En curso', 'Folio 4 de disposición final: medición de peso de control realizada el 09-12-2026 (confirmado por Edgar); el informe se finiquita el 10-12.'],
   '1a1c29bbb937e6e1': ['2026-11-27', 'Cerrado', 'Rendición final de Cosemar recibida el 20-11 y saldo de $3.751.561 devuelto el 19-11; DMAO cerró el proceso con el memo 2344/2026 del 27-11.'],
+  '1a2756b63450fe7e': ['2026-12-14', 'Cerrado', 'Revisión técnica del M-938 registrada en Flota (vigente al 12-06-2027).'],
   '1a2415008ae89c0c': ['2026-12-16', 'Cerrado', 'Encuesta de satisfacción del relleno Santa Inés (disposición final, enero a diciembre 2026) enviada respondida y firmada a Rodrigo Barril el 16-12-2026; punto terminado.'],
   '1a13c43cc48e7b29': ['2026-12-10', 'Cerrado', 'Informe comparativo de sueldos base revisado por Edgar (confirmado el 10-12-2026).'],
   '1a2385f6d67acaed': ['2026-12-02', 'Cerrado', 'Constancia interna del inspector del relleno (folio 4 de disposición final); Edgar instruyó la fiscalización en la romana el 02-12.']
