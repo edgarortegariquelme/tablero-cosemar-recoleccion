@@ -4,6 +4,18 @@
   {
    "id": "C01",
    "fecha": "2026-12-16",
+   "contacto": "edgar ortega riquelme",
+   "empresa": "DMAO",
+   "tema": "Encuesta de Satisfacción al Cliente, Relleno Sanitario Santa Ines",
+   "contrato": "Disposición final",
+   "urgencia": "Media",
+   "estado": "Cerrado",
+   "nota": "Encuesta de satisfacción del relleno Santa Inés (disposición final, enero a diciembre 2026) enviada respondida y firmada a Rodrigo Barril el 16-12-2026; punto terminado.",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a2415008ae89c0c"
+  },
+  {
+   "id": "C02",
+   "fecha": "2026-12-16",
    "contacto": "Hernán Gómez (ITS)",
    "empresa": "DMAO",
    "tema": "SOLICITUD DE AUTORIZACIÓN - SERVICIO DE AMPLIROL",
@@ -14,7 +26,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a266ac68a7df9b5"
   },
   {
-   "id": "C02",
+   "id": "C03",
    "fecha": "2026-12-15",
    "contacto": "Administrativo RSI",
    "empresa": "Cosemar",
@@ -26,7 +38,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
-   "id": "C03",
+   "id": "C04",
    "fecha": "2026-12-15",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -38,7 +50,7 @@
    "enlace": "https://mail.google.com/mail/u/0/#all/1a275f28888b6168"
   },
   {
-   "id": "C04",
+   "id": "C05",
    "fecha": "2026-12-14",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
@@ -48,18 +60,6 @@
    "estado": "Informativo",
    "nota": "Hernan Se envía lo solicitado. Saludos",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a23d39ccd1cd89e"
-  },
-  {
-   "id": "C05",
-   "fecha": "2026-12-14",
-   "contacto": "Rodrigo Barril",
-   "empresa": "Cosemar",
-   "tema": "Encuesta de Satisfacción al Cliente, Relleno Sanitario Santa Ines",
-   "contrato": "Disposición final",
-   "urgencia": "Media",
-   "estado": "Cerrado",
-   "nota": "Encuesta de satisfacción del relleno Santa Inés (disposición final, enero a diciembre 2026) enviada respondida y firmada a Rodrigo Barril el 16-12-2026; punto terminado.",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a2415008ae89c0c"
   },
   {
    "id": "C06",
