@@ -1,12 +1,13 @@
 {
- "corrida": "2026-12-16T13:19:14.418Z",
- "gmail": "ok: 29 mensajes leídos",
+ "corrida": "2026-12-16T13:41:13.942Z",
+ "gmail": "ok: 31 mensajes leídos",
  "drive": "ok: {\"leidos\":0,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0}",
- "novedades": 1,
+ "novedades": 0,
  "alertas": {
   "total": 24,
-  "nuevas": 0
+  "nuevas": 1
  },
- "correo": "enviado: Cosemar · 1 novedad",
- "recordatorioITS": "enviado: MF-2026-28"
+ "correo": "enviado: Cosemar · 1 alerta nueva",
+ "recordatorioITS": "sin manifolds por recordar",
+ "pasoSiguiente": "enviado: PS03 firmeza, PS07 inicio"
 }
