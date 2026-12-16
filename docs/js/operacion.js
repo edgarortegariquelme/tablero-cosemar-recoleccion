@@ -31,13 +31,29 @@
     df: { ref: 5200000000, meses: 60, inicio: '2025-01', txt: 'Bases art. 37: $5.200 millones por 5 años.' } };
 
   // ---------- cálculos ----------
+  function egresoVerificado(p) {
+    return !!(p.pagado && p.egresoVerificado === true && p.folioEgreso &&
+      M.esFecha(p.fechaComprobante || '') && /^https:\/\/drive\.google\.com\/file\/d\//.test(p.comprobanteRespaldo || '') &&
+      p.comprobanteRespaldo !== p.respaldo);
+  }
+  dash.calc('c_egresos', {
+    inputs: ['pagos_contrato','df_pagos'], title: 'Control de egresos',
+    description: 'Los pagos informados se distinguen de los egresos cotejados con fecha, folio y documento.',
+    fn: function(rec,df) {
+      return [rec,df].reduce(function(lista, pagos, i){
+        return lista.concat(pagos.filter(function(p){return p.pagado;}).map(function(p){
+          return {contrato:i?'df':'rec', periodo:p.periodo, verificado:egresoVerificado(p)};
+        }));
+      },[]);
+    }
+  });
   dash.calc('c_ciclo', {
     inputs: ['c_eventos', 'pagos_contrato', 'df_pagos', 'ciclo_fechas', 'c_sanciones'], title: 'Ciclo de pago de cada mes de servicio',
     description: 'Para cada contrato y mes de servicio desde enero de 2026: documentos de los 11 pasos con su fecha, y las ventanas del ciclo (informe de Cosemar del 1 al 5, OC hasta 7 días después del memo, factura del 15 al 20, pago a 30 días de la factura) con su estado frente a hoy.',
     fn: function (eventos, rec, df, extra, san) {
       var hoy = hoyCL(), out = [];
       function base(k, p, monto, estado, pagado) {
-        var m1 = sig(p.periodo); return { clave: k + '|' + p.periodo, contrato: k, periodo: p.periodo, monto: monto == null ? p.debido : monto, estimado: monto == null && p.debido != null, egreso: !!(p.egresoVerificado === true && p.fechaComprobante && p.folioEgreso && p.comprobanteRespaldo && !/folders\//.test(p.comprobanteRespaldo) && p.comprobanteRespaldo !== p.respaldo), estado: estado, pagado: !!pagado, pasos: {}, infoDesde: m1 + '-01', infoHasta: m1 + '-0' + R.infoHasta, facDesde: m1 + '-' + R.facDesde, facHasta: m1 + '-' + R.facHasta };
+        var m1 = sig(p.periodo); return { clave: k + '|' + p.periodo, contrato: k, periodo: p.periodo, monto: monto == null ? p.debido : monto, estimado: monto == null && p.debido != null, egreso: egresoVerificado(p), estado: estado, pagado: !!pagado, pasos: {}, infoDesde: m1 + '-01', infoHasta: m1 + '-0' + R.infoHasta, facDesde: m1 + '-' + R.facDesde, facHasta: m1 + '-' + R.facHasta };
       }
       function poner(o, hito, fecha, doc, resp) { if (!doc && !fecha) return; var a = o.pasos[hito]; if (!a || (fecha && (!a.fecha || fecha > a.fecha))) o.pasos[hito] = { fecha: fecha || (a && a.fecha) || null, documento: doc || (a && a.documento) || null, respaldo: resp || (a && a.respaldo) || null }; }
       rec.filter(function (p) { return p.periodo >= '2026-01'; }).forEach(function (p) {
@@ -307,7 +323,7 @@
     });
 
     dash.draw('op_cifras_' + k, function (el) {
-      if (!listo(el, ['c_presupuesto'])) return;
+      if (!listo(el, ['c_presupuesto','c_egresos'])) return;
       var ps = filas('c_presupuesto'), r = ps.filter(function (x) { return x.contrato === k; })[0], t = ps.filter(function (x) { return x.contrato === 'total'; })[0];
       function card(eb, big, txt, cls) { return h('div', { cls: 'va-card' }, [h('div', { cls: 'va-eyebrow', text: eb }), h('div', { cls: 'va-big' + (cls ? ' ' + cls : ''), text: big }), h('div', { cls: 'va-muted', text: txt })]); }
       el.replaceChildren(h('div', { cls: 'va-cards' }, [
@@ -316,6 +332,9 @@
         card('Proyección hacia 2027', mill(r.deficit), 'Servicios pendientes, incluidos los valorizados sin trámite (' + mill(r.mensualidades) + (r.mesesEstimados ? ', ' + r.mesesEstimados + ' estimadas' : '') + ')' + (r.diferencias ? ' más diferencias por decreto y bases (' + mill(r.diferencias) + ')' : '') + '.', 'va-deuda'),
         card('Proyección conjunta hacia 2027', clp(t.deficit), 'Incluye ' + clp(t.ipc) + ' de IPC sin decreto. Sin ese componente: ' + clp(t.sinIPC) + '. Saldo presupuestario por confirmar con DAF.')
       ]));
+      var pagos = filas('c_egresos').filter(function(p){return p.contrato === k;});
+      var verificados = pagos.filter(function(p){return p.verificado;}).length;
+      el.appendChild(h('p', {cls:'va-muted', text: 'Control DAF · ' + pagos.length + ' meses con pago informado. ' + verificados + ' con egreso verificado y ' + (pagos.length - verificados) + ' por cotejar. Se requiere fecha efectiva, folio y comprobante verificado por factura.'}));
     });
 
     dash.draw('op_ant_' + k, function (el) {
