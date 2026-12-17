@@ -4,6 +4,18 @@
   {
    "id": "C01",
    "fecha": "2026-12-17",
+   "contacto": "Administrativo RSI",
+   "empresa": "Cosemar",
+   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
+   "contrato": "Disposición final",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 16-12-2026 Saludos. [cid:image001.png@01DD8E10.1DD19BC",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
+  },
+  {
+   "id": "C02",
+   "fecha": "2026-12-17",
    "contacto": "Jesús Maria Chinchayan",
    "empresa": "Cosemar",
    "tema": "SOLICITUD DE AUTORIZACIÓN - SERVICIO DE AMPLIROL",
@@ -12,18 +24,6 @@
    "estado": "Revisar",
    "nota": "Hernan Se informa que el servicio de ampliroll será realizado por el móvil 979, se comenta que el 940 fue entregado el dia de ayer por taller, pero tuvo que ingresar a taller externo wintata por mantención de chasis. Sal",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a266ac68a7df9b5"
-  },
-  {
-   "id": "C02",
-   "fecha": "2026-12-16",
-   "contacto": "Administrativo RSI",
-   "empresa": "Cosemar",
-   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
-   "contrato": "Disposición final",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 15-12-2026 Saludos. [cid:image001.png@01DD8D51.6C0E0B3",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
    "id": "C03",
