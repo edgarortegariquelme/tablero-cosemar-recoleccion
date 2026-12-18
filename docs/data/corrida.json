@@ -1,13 +1,13 @@
 {
- "corrida": "2026-12-18T02:41:47.143Z",
+ "corrida": "2026-12-18T03:04:15.875Z",
  "gmail": "ok: 33 mensajes leídos",
  "drive": "ok: {\"leidos\":0,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0,\"expediente\":\"configurado\",\"revisar\":0}",
  "novedades": 0,
  "alertas": {
-  "total": 22,
-  "nuevas": 0
+  "total": 23,
+  "nuevas": 1
  },
- "correo": "sin novedades: no se envía nada",
+ "correo": "enviado: Cosemar · 1 alerta nueva",
  "recordatorioITS": "fuera de horario hábil",
- "pasoSiguiente": "fuera de horario hábil (2026-12-17 23 h)"
+ "pasoSiguiente": "fuera de horario hábil (2026-12-18 0 h)"
 }
