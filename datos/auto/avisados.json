@@ -22,5 +22,6 @@
  "info|rec|Del 01-01-2027 al 05-01-2027 Cosemar debe entregar el informe de diciembre de 2026 para pedir la OC.": "2026-12-16",
  "info|rec|OC, factura y pago de noviembre de 2026 en espera presupuestaria hasta 31-01-2027.": "2026-12-16",
  "media|rec|Móvil 972 (TPPW36-4): la revisión técnica vence el 17-01-2027.": "2026-12-18",
- "media|rec|Móvil 976 (TPPW32-1): la revisión técnica vence el 18-01-2027.": "2026-12-19"
+ "media|rec|Móvil 976 (TPPW32-1): la revisión técnica vence el 18-01-2027.": "2026-12-19",
+ "media|df|Falta la factura de noviembre de 2026 (ventana del 15-12-2026 al 20-12-2026).": "2026-12-21"
 }
