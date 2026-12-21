@@ -1,6 +1,6 @@
 {
- "corrida": "2026-12-21T11:10:26.538Z",
- "gmail": "ok: 3 mensajes leídos",
+ "corrida": "2026-12-21T11:31:48.656Z",
+ "gmail": "ok: 4 mensajes leídos",
  "drive": "ok: {\"leidos\":0,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0,\"expediente\":\"configurado\",\"revisar\":0}",
  "novedades": 0,
  "alertas": {
@@ -8,6 +8,6 @@
   "nuevas": 0
  },
  "correo": "sin novedades: no se envía nada",
- "recordatorioITS": "enviado: MF-2026-32, MF-2026-X6168",
+ "recordatorioITS": "sin manifolds por recordar",
  "pasoSiguiente": "sin pasos nuevos"
 }
