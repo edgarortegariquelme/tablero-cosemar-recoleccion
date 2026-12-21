@@ -418,6 +418,17 @@
    "estado": "En curso",
    "nota": "[ANTES DE ENVIAR: adjuntar en PDF el Oficio N° 37/2026 firmado y el Informe Técnico Fundado N° 7/2026 (versión 14 UTM). Borrar esta línea.] Estimado Jesús: Junto con saludar, y conforme al artículo 176 de las Bases Admin",
    "hilo": "1a27fbfd08d6f24d"
+  },
+  "1958c1f88cc947c0": {
+   "fecha": "2026-12-21",
+   "contacto": "Hernán Gómez (ITS)",
+   "empresa": "DMAO",
+   "tema": "Cambio horario apoyo ruta nocturna las americas",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "En curso",
+   "nota": "Robert Buenas tardes, junto con saludar y en relación con la modalidad de apoyo implementada en el sector Las Américas, se informa que se suspenderá dicho refuerzo, retomando la modalidad de trabajo y horario habitual. L",
+   "hilo": "1958c1f88cc947c0"
   }
  },
  "manifolds": {
@@ -812,7 +823,9 @@
   "1a2984badda954c3",
   "1a29864967748b41",
   "1a29869d138b09e9",
-  "1a2990f9623bb028"
+  "1a2990f9623bb028",
+  "1a29a42bb696b0ed",
+  "1a29a480da2afd20"
  ],
- "leido": "2026-12-21T20:09:33.475Z"
+ "leido": "2026-12-21T20:31:24.682Z"
 }
