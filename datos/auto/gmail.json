@@ -451,6 +451,17 @@
    "estado": "En curso",
    "nota": "Estimada, Junto con saludar , solicito confirmar si la factura N° 56193, se encuentra cedida a factoring. En caso de encontrarse cedida, agradeceré enviar los datos del factoring correspondiente, a fin de contar con la i",
    "hilo": "1a2a49abd8b2606c"
+  },
+  "1a2c23d52aead729": {
+   "fecha": "2026-12-29",
+   "contacto": "Teresa Donoso",
+   "empresa": "Cosemar",
+   "tema": "Revision Tecnica M-970",
+   "contrato": "Recolección",
+   "urgencia": "Media",
+   "estado": "Revisar",
+   "nota": "Estimado Hernan: Muy buenos días, junto con saludar adjunto actualización de la Revisión Técnica M-970 Esta para sus registros Mis saludos, [cid:e45cbb17-fb98-4e50-b899-2b61ce57ed35]",
+   "hilo": "1a2c23d52aead729"
   }
  },
  "manifolds": {
@@ -609,6 +620,12 @@
    "recibido": "2026-11-30",
    "vence": "2027-05-28",
    "hilo": "1a22c50a35316c9a",
+   "imagen": true
+  },
+  "970": {
+   "recibido": "2026-12-29",
+   "vence": "2027-06-29",
+   "hilo": "1a2c23d52aead729",
    "imagen": true
   }
  },
@@ -875,7 +892,8 @@
   "1a2bc5f6c1eb48c8",
   "1a2bc762efb08514",
   "1a2be097afa732f6",
-  "1a2be60948bf6a16"
+  "1a2be60948bf6a16",
+  "1a2c23d52aead729"
  ],
- "leido": "2026-12-29T14:34:20.278Z"
+ "leido": "2026-12-29T14:56:44.184Z"
 }
