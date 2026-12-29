@@ -4,6 +4,18 @@
   {
    "id": "C01",
    "fecha": "2026-12-29",
+   "contacto": "Administrativo RSI",
+   "empresa": "Cosemar",
+   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
+   "contrato": "Disposición final",
+   "urgencia": "Baja",
+   "estado": "Informativo",
+   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 28-12-2026 Saludos. [cid:image001.png@01DD9783.7C94A81",
+   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
+  },
+  {
+   "id": "C02",
+   "fecha": "2026-12-29",
    "contacto": "Teresa Donoso",
    "empresa": "Cosemar",
    "tema": "Revision Tecnica M-970",
@@ -12,18 +24,6 @@
    "estado": "Revisar",
    "nota": "Estimado Hernan: Muy buenos días, junto con saludar adjunto actualización de la Revisión Técnica M-970 Esta para sus registros Mis saludos, [cid:e45cbb17-fb98-4e50-b899-2b61ce57ed35]",
    "enlace": "https://mail.google.com/mail/u/0/#all/1a2c23d52aead729"
-  },
-  {
-   "id": "C02",
-   "fecha": "2026-12-28",
-   "contacto": "Administrativo RSI",
-   "empresa": "Cosemar",
-   "tema": "Ingresos I. M. de Alto Hospicio y Ticket Diciembre 2026; Relleno Sanitario Santa Inés",
-   "contrato": "Disposición final",
-   "urgencia": "Baja",
-   "estado": "Informativo",
-   "nota": "Estimados Buenas tardes, les adjunto detalle de los ingresos a disponer residuos, por parte de la I. M. de Alto Hospicio, en el Relleno Sanitario Santa Inés, del día 27-12-2026 Saludos. [cid:image001.png@01DD96E6.DE46CF9",
-   "enlace": "https://mail.google.com/mail/u/0/#all/1a23771d106373f0"
   },
   {
    "id": "C03",
