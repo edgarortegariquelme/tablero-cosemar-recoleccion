@@ -1,6 +1,6 @@
 {
- "corrida": "2027-01-02T13:52:06.555Z",
- "gmail": "ok: 4 mensajes leídos",
+ "corrida": "2027-01-02T14:12:45.386Z",
+ "gmail": "ok: 5 mensajes leídos",
  "drive": "ok: {\"leidos\":0,\"crear\":0,\"rectificar\":0,\"revision\":0,\"duplicado\":0,\"omitidos\":0,\"errores\":0,\"expediente\":\"configurado\",\"revisar\":0}",
  "novedades": 0,
  "alertas": {
@@ -9,5 +9,5 @@
  },
  "correo": "sin novedades: no se envía nada",
  "recordatorioITS": "fuera de horario hábil",
- "pasoSiguiente": "fuera de horario hábil (2027-01-02 10 h)"
+ "pasoSiguiente": "fuera de horario hábil (2027-01-02 11 h)"
 }
